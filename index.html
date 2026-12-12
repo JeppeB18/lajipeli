@@ -3,133 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lajintuntemus – metsästäjätutkinto</title>
-<meta name="claude:search" content="Harjoituspeli metsästäjätutkintoon: lajintunnistus, teoriakysymykset kaikista tutkinnon aiheista ja 60 kysymyksen koesimulaatio. Pelaaja tunnistaa valokuvista ja riistalajeja ja niiden näköislajeja vähitellen paljastuvista vihjeistä ja vastaa pikavisan kysymyksiin lajien biologiasta. Tummanvihreä metsäteema, oranssi huomioväri, pistelaskuri ja virheiden kertaus. Muistuttaa tietovisaa tai muistikortteja.">
+<title>Metsästäjätutkinto – harjoittelu</title>
+<meta name="claude:search" content="Harjoitussovellus metsästäjätutkintoon: lajintunnistus valokuvista ja vihjeistä, pikavisa, teoriakysymykset kaikista tutkinnon aiheista ja 60 kysymyksen koesimulaatio hyväksytty/hylätty-tuloksella. Tummanvihreä metsäteema ja oranssi huomioväri, pelimuotokortit, virheiden kertaus ja kuvien suurennus. Muistuttaa tietovisaa tai muistikortteja.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#0e1a14);--ink:light-dark(#14211a,#e9efe9);--deep:#173a2a;--card:light-dark(#fff,#16261d);--line:light-dark(#d9dccf,#2a3d32);--acc:#ff6a13;--ok:#2f8f4e;--bad:#c8372d;--mute:light-dark(#5b665e,#9fb0a5)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#0e1a14);--ink:light-dark(#14211a,#e9efe9);--deep:#173a2a;--card:light-dark(#fff,#16261d);--soft:light-dark(#f7f6f1,#1c2f24);--line:light-dark(#d9dccf,#2a3d32);--acc:#ff6a13;--accink:light-dark(#b8460a,#ff8a45);--ok:#2f8f4e;--bad:#c8372d;--mute:light-dark(#5b665e,#9fb0a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid transparent}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;color:inherit;background:none}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:var(--deep);color:#f3f1ea;padding:22px 16px 26px;position:relative;overflow:hidden}
+header{background:var(--deep);color:#f3f1ea;padding:22px 16px 24px;position:relative;overflow:hidden;transition:padding .2s}
 header .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
-header h1{font-size:clamp(32px,8vw,48px);font-weight:800}
-header p{margin:6px 0 0;color:#bcd0c2;max-width:52ch}
+header h1{font-size:clamp(34px,8vw,50px);font-weight:800}
+header p{margin:6px 0 0;color:#bcd0c2;max-width:50ch}
 header svg{position:absolute;right:-10px;bottom:0;height:100%;opacity:.35}
-.stats{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:#bcd0c2}
-.stats b{color:#fff;font-size:18px}
+.stats{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:#bcd0c2}
+.stats b{color:#fff;font-size:18px;margin-left:4px}
+body.playing header{padding:10px 16px}
+body.playing header h1{font-size:24px}
+body.playing header p,body.playing .stats{display:none}
 </style>
 <header>
 <svg viewBox="0 0 200 120" aria-hidden="true"><g fill="#0b2418"><path d="M30 120 50 20 70 120Z"/><path d="M70 120 95 0 120 120Z"/><path d="M115 120 140 30 165 120Z"/><path d="M150 120 175 15 200 120Z"/></g></svg>
 <div class="in">
-<h1>Lajintuntemus</h1>
-<p>Harjoittele metsästäjätutkintoa: lajintunnistus kuvista ja vihjeistä, teoriakysymykset kaikista tutkinnon aiheista ja 60 kysymyksen koesimulaatio.</p>
-<div class="stats"><span>Paras tulos <b id="best">–</b></span><span>Pelattu <b id="played">0</b></span></div>
+<h1>Metsästäjätutkinto</h1>
+<p>Harjoittele lajintuntemusta kuvista, kertaa tutkinnon teoria ja kokeile, menisitkö kokeesta läpi.</p>
+<div class="stats"><span>Pelattu<b id="played">0</b></span><span>Koesimulaatioita<b id="exams">–</b></span></div>
 </div>
 </header>
 
 <style>
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{background:transparent;border-color:var(--line);color:var(--ink);padding:8px 14px;flex:1 1 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 8px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.modes button{display:grid;gap:2px;text-align:left;padding:12px 14px;background:var(--soft);border-color:var(--line);align-content:start}
+.modes button b{font-size:17px}
+.modes button span{font-size:13px;color:var(--mute);line-height:1.35}
+.modes button em{font-style:normal;font-size:12px;font-weight:600;color:var(--accink);margin-top:4px}
+.modes button:hover{border-color:var(--mute)}
+.modes button[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff4ec,#2a2116)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border-color:var(--line);padding:8px 16px;flex:1 1 auto;background:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.lbl{font-size:13px;color:var(--mute);margin:16px 0 6px}
-.go{background:var(--acc);color:#1a0d04;font-weight:600;padding:12px 22px;margin-top:20px;width:100%;font-size:18px}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.go{background:var(--acc);color:#1a0d04;font-weight:600;padding:12px 22px;width:100%;font-size:18px}
 .go:hover{filter:brightness(1.07)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.q{font-size:clamp(24px,5.5vw,32px);font-weight:600;margin-bottom:12px}
-.clues{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
-.clues li{background:var(--bg);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 10px 10px 0;animation:in .3s}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opts button{background:var(--bg);border-color:var(--line);color:var(--ink);padding:10px;text-align:center;font-weight:600}
-.opts button:hover:not(:disabled){border-color:var(--acc)}
-.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
-.more{background:transparent;border-color:var(--line);color:var(--ink);padding:8px 14px;margin-top:10px}
-.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);display:none}
-.fb.show{display:block}
-.fb h3{margin:0 0 4px;font-size:16px}
-.fb ul{margin:6px 0 0;padding-left:18px;font-size:15px}
-.next{background:var(--deep);color:#fff;padding:10px 20px;margin-top:12px;width:100%}
-.score{font-size:64px;font-weight:800;color:var(--acc)}
-.miss{border-top:1px solid var(--line);padding:10px 0}
-.miss b{display:block}
-.miss small{color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin-top:18px}
-.pic{background:#0b1a12;border-radius:12px;overflow:hidden;aspect-ratio:4/3;margin-bottom:10px;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:contain;display:block}
-.thumbs{display:flex;gap:6px;margin:-2px 0 12px}
-.thumbs button{padding:0;width:64px;height:48px;min-height:0;overflow:hidden;border-color:var(--line);background:#0b1a12}
-.thumbs button[aria-pressed=true]{border-color:var(--acc)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0 4px;padding-bottom:4px}
-.gal figure{flex:0 0 min(78%,320px);margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0b1a12}
-.gal figcaption,.cred{font-size:12px;color:var(--mute);line-height:1.35;margin-top:4px}
-.gal a,.cred a{color:inherit}
-select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.tag{display:inline-block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.pass{font-size:22px;font-weight:600}
-details.src{margin-top:18px;font-size:13px;color:var(--mute)}
-details.src li{margin:2px 0}
-@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+.ghost{border-color:var(--line);padding:10px 16px;width:100%}
+.ghost:hover{border-color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.startrow{margin-top:20px}
 </style>
 <main>
 <section class="panel" id="menu">
-<h2 class="big" style="font-size:30px">Valitse peli</h2>
+<h2 class="big" style="font-size:30px">Valitse harjoitus</h2>
 <div class="lbl">Pelimuoto</div>
-<div class="row seg" id="mode">
-<button data-v="img" aria-pressed="true">Kuvat</button>
-<button data-v="id" aria-pressed="false">Vihjeet</button>
-<button data-v="fact" aria-pressed="false">Pikavisa</button>
-<button data-v="mix" aria-pressed="false">Sekoitus</button>
-<button data-v="theory" aria-pressed="false">Teoria</button>
-<button data-v="exam" aria-pressed="false">Koe (60)</button>
-</div>
-<div id="toprow" hidden><div class="lbl">Teorian aihe</div>
-<select id="topic"><option value="all">Kaikki aiheet</option></select></div>
+<div class="modes" id="mode"></div>
+<div id="toprow" hidden><div class="lbl">Aihe</div><select id="topic"><option value="all">Kaikki aiheet</option></select></div>
 <div id="grprow"><div class="lbl">Lajiryhmä</div>
-<div class="row seg" id="grp">
-<button data-v="all" aria-pressed="true">Kaikki</button>
-<button data-v="n" aria-pressed="false">Nisäkkäät</button>
-<button data-v="l" aria-pressed="false">Linnut</button>
-</div>
-</div>
+<div class="seg" id="grp"><button data-v="all">Kaikki</button><button data-v="n">Nisäkkäät</button><button data-v="l">Linnut</button></div></div>
 <div id="lenrow"><div class="lbl">Kysymyksiä</div>
-<div class="row seg" id="len">
-<button data-v="10" aria-pressed="true">10</button>
-<button data-v="20" aria-pressed="false">20</button>
-<button data-v="40" aria-pressed="false">40</button>
-</div>
-</div>
-<p class="note" id="examnote" hidden>Koesimulaatio jäljittelee oikeaa tutkintoa: 60 kysymystä, joista 15 on lajintunnistusta kuvista, ja hyväksyttyyn suoritukseen saa olla enintään 8 virhettä. Lisäkuvia ei voi avata.</p>
-<button class="go" id="start">Aloita</button>
-<p class="note">Kuvat: tunnista laji valokuvasta, ja lisäkuva maksaa pisteen (3/2/1 p). Vihjeet: vastaa yhden vihjeen jälkeen = 3 p, kahden = 2 p, kolmen = 1 p. Pikavisa: oikea vastaus = 2 p. Mukana myös rauhoitettuja näköislajeja (esim. kiljuhanhi, lumikko), koska ne sekoittuvat helposti riistalajeihin.</p>
+<div class="seg" id="len"><button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div></div>
+<p class="note" id="modenote"></p>
+<div class="startrow"><button class="go" id="start">Aloita</button></div>
 </section>
 
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.top .quit{min-height:36px;padding:4px 12px;border-color:var(--line);font-size:14px}
+.top .quit.arm{border-color:var(--bad);color:var(--bad)}
+.top .sp{flex:1}
+.top b{color:var(--ink)}
+.streak{color:var(--accink);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accink);margin-bottom:6px}
+.q{font-size:clamp(22px,5.2vw,30px);font-weight:600;line-height:1.25;margin-bottom:14px}
+.clues{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.clues li{background:var(--soft);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 10px 10px 0;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.pic{position:relative;background:#0b1a12;border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin-bottom:10px}
+.pic img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.pic .zoom{position:absolute;right:8px;bottom:8px;min-height:36px;padding:4px 10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;border-radius:999px}
+.thumbs{display:flex;gap:6px;margin:0 0 12px}
+.thumbs button{padding:0;width:64px;height:48px;min-height:0;overflow:hidden;border-color:var(--line);background:#0b1a12}
+.thumbs button[aria-pressed=true]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opts button{position:relative;background:var(--soft);border-color:var(--line);padding:10px 12px;font-weight:600;text-align:center;line-height:1.3}
+.opts.long button{text-align:left;padding-left:44px}
+.opts button kbd{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;display:none}
+.opts.long button kbd{display:inline-block}
+@media (hover:hover){.opts:not(.long) button{padding-left:36px}.opts button kbd{display:inline-block}.opts button:hover:not(:disabled){border-color:var(--acc)}}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.opts button.ok kbd,.opts button.bad kbd{color:#fff;border-color:rgba(255,255,255,.5)}
+.opts button:disabled:not(.ok):not(.bad){opacity:.55}
+.more{border-color:var(--line);padding:8px 14px;margin-top:10px;font-size:15px}
+.more:hover{border-color:var(--mute)}
+.fb{margin-top:14px;padding:14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--ok);animation:in .25s}
+.fb.no{border-left-color:var(--bad)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb p{margin:4px 0 0}
+.fb ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0 4px;padding-bottom:4px}
+.gal figure{flex:0 0 min(78%,300px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0b1a12;cursor:zoom-in}
+.gal figcaption{font-size:12px;color:var(--mute);line-height:1.35;margin-top:4px}
+.gal a{color:inherit}
+.nextbar{position:sticky;bottom:0;margin:14px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 18px 18px}
+.next{background:var(--deep);color:#fff;padding:10px 20px;width:100%;font-weight:600}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:6px;display:none}
+@media (hover:hover) and (min-width:700px){.hint{display:block}}
+</style>
 <section class="panel" id="game" hidden>
-<div class="top"><span id="cnt"></span><span>Pisteet <b id="pts">0</b></span></div>
+<div class="top"><button class="quit" id="quit">Lopeta</button><span id="cnt"></span><span class="sp"></span><span class="streak" id="streak"></span><span>Pisteet <b id="pts">0</b></span></div>
 <div class="bar"><i id="prog"></i></div>
 <div id="qa"></div>
 </section>
 
+<style>
+.res{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
+.score{font-size:68px;font-weight:800;color:var(--accink)}
+.pass{font-size:clamp(40px,10vw,60px);font-weight:800}
+.pass.y{color:var(--ok)}.pass.n{color:var(--bad)}
+.meter{height:12px;border-radius:6px;background:var(--line);position:relative;margin:10px 0 4px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok)}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.btns{display:grid;gap:8px;margin:18px 0 6px}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss b{display:block}
+.miss small{color:var(--mute);display:block;margin-top:2px}
+.bytop{display:grid;gap:6px;margin:12px 0}
+.bytop div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bytop i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bytop i u{display:block;height:100%;background:var(--ok)}
+</style>
 <section class="panel" id="end" hidden></section>
-<p class="note">Teoriakysymykset on tarkistettu metsästyslaista, metsästysasetuksesta ja viranomaislähteistä joulukuussa 2026. Säännöt, metsästysajat ja rauhoitukset muuttuvat, joten tarkista ne ajantasaisesta lähteestä (riista.fi) ja Metsästäjän oppaasta. Peli ei ole Suomen riistakeskuksen virallinen materiaali.</p>
+
+<style>
+.foot{font-size:13px;color:var(--mute);margin-top:18px}
+details.src{margin-top:10px;font-size:13px;color:var(--mute)}
+details.src summary{cursor:pointer;min-height:32px}
+details.src li{margin:2px 0}
+details.src a{color:inherit}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:50;padding:16px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;background:rgba(255,255,255,.15);color:#fff;padding:6px 14px}
+</style>
+<p class="foot">Teoriakysymykset on tarkistettu metsästyslaista, metsästysasetuksesta ja viranomaislähteistä joulukuussa 2026. Säännöt, metsästysajat ja rauhoitukset muuttuvat, joten tarkista ne riista.fi:stä ja Metsästäjän oppaasta. Peli ei ole Suomen riistakeskuksen virallinen materiaali.</p>
 <details class="src"><summary>Kuvalähteet (Wikimedia Commons)</summary><ul id="srcl"></ul></details>
 </main>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button id="lbx">Sulje</button></div>
 
 <script>
 {
@@ -233,114 +268,165 @@ const IMG={"Hirvi": [["img/00a.jpg", "Badzil", "CC BY-SA 3.0", "https://commons.
 const $=id=>document.getElementById(id);
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cfg={mode:"img",grp:"all",len:10},st;
-let store={best:0,played:0};
-try{store=Object.assign(store,JSON.parse(localStorage.getItem("lajipeli")||"{}"))}catch(e){}
+const MODES=[
+ {v:"img",n:"Kuvat",d:"Tunnista laji valokuvasta. Lisäkuva maksaa pisteen."},
+ {v:"id",n:"Vihjeet",d:"Laji paljastuu vihje kerrallaan."},
+ {v:"fact",n:"Pikavisa",d:"Lajien biologiaa: nimitykset, kiima-ajat, erot."},
+ {v:"theory",n:"Teoria",d:"Laki, turvallisuus, aseet, etiikka ja muut tutkinnon aiheet."},
+ {v:"mix",n:"Sekoitus",d:"Kuvia, vihjeitä ja pikavisaa sekaisin."},
+ {v:"exam",n:"Koesimulaatio",d:"60 kysymystä, joista 15 lajintunnistusta. Enintään 8 virhettä."}];
+const NOTES={img:"Mukana on myös rauhoitettuja näköislajeja, kuten kiljuhanhi ja lumikko, koska ne sekoittuvat helposti riistalajeihin.",id:"Vastaa yhden vihjeen jälkeen 3 p, kahden 2 p ja kolmen 1 p.",fact:"Oikea vastaus 2 p.",theory:`${T.length} kysymystä seitsemästä aiheesta. Jokaisen vastauksen jälkeen näet perustelun.`,mix:"Pisteytys kuten kussakin pelimuodossa.",exam:"Jäljittelee oikeaa tutkintoa. Lisäkuvia ei voi avata, ja tulos on hyväksytty tai hylätty."};
+const LETTERS=["1","2","3","4"];
+let store={played:0,bests:{},exams:{n:0,p:0},cfg:{mode:"img",grp:"all",len:10,topic:"all"}};
+try{const o=JSON.parse(localStorage.getItem("lajipeli")||"{}");store=Object.assign(store,o);store.bests=store.bests||{};store.exams=store.exams||{n:0,p:0};store.cfg=Object.assign({mode:"img",grp:"all",len:10,topic:"all"},o.cfg||{})}catch(e){}
 const save=()=>{try{localStorage.setItem("lajipeli",JSON.stringify(store))}catch(e){}};
-const showStats=()=>{$("best").textContent=store.best?store.best+" %":"–";$("played").textContent=store.played};
-showStats();
-for(const k of ["mode","grp","len"]){
-  $(k).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-    for(const x of $(k).children)x.setAttribute("aria-pressed",x===b);
-    cfg[k]=k==="len"?+b.dataset.v:b.dataset.v;if(k==="mode")modeUI()});
+const cfg=store.cfg;let st;
+function stats(){$("played").textContent=store.played;$("exams").textContent=store.exams.n?`${store.exams.p}/${store.exams.n} hyväksytty`:"–"}
+function bestTxt(v){if(v==="exam")return store.exams.n?`Hyväksytty ${store.exams.p}/${store.exams.n}`:"";const b=store.bests[v];return b!=null?`Paras ${b} %`:""}
+function menu(){
+  $("mode").innerHTML=MODES.map(m=>`<button data-v="${m.v}" aria-pressed="${cfg.mode===m.v}"><b>${m.n}</b><span>${m.d}</span>${bestTxt(m.v)?`<em>${bestTxt(m.v)}</em>`:""}</button>`).join("");
+  for(const k of ["grp","len"])for(const b of $(k).children)b.setAttribute("aria-pressed",String(b.dataset.v)===String(cfg[k]));
+  $("topic").value=cfg.topic;
+  const m=cfg.mode;$("toprow").hidden=m!=="theory";$("grprow").hidden=m==="theory"||m==="exam";$("lenrow").hidden=m==="exam";
+  $("modenote").textContent=NOTES[m]||"";
+  $("start").textContent=m==="exam"?"Aloita koe":"Aloita";
+  stats();
 }
 $("topic").innerHTML+=Object.entries(TOP).map(([k,v])=>`<option value="${k}">${esc(v)} (${T.filter(t=>t[0]===k).length})</option>`).join("");
-$("topic").addEventListener("change",e=>{cfg.topic=e.target.value});
-function modeUI(){const m=cfg.mode;$("toprow").hidden=m!=="theory";$("grprow").hidden=m==="theory"||m==="exam";$("lenrow").hidden=m==="exam";$("examnote").hidden=m!=="exam"}
+$("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cfg.mode=b.dataset.v;save();menu()});
+for(const k of ["grp","len"])$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cfg[k]=k==="len"?+b.dataset.v:b.dataset.v;save();menu()});
+$("topic").addEventListener("change",e=>{cfg.topic=e.target.value;save()});
+
 function idQ(s){
   const same=S.filter(x=>x!==s&&x[2]===s[2]),other=S.filter(x=>x!==s&&x[1]===s[1]&&x[2]!==s[2]);
-  const wrong=sh(same).slice(0,3);
-  for(const x of sh(other)){if(wrong.length>=3)break;wrong.push(x)}
+  const wrong=sh(same).slice(0,3);for(const x of sh(other)){if(wrong.length>=3)break;wrong.push(x)}
   return {t:"id",s,opts:sh([s[0],...wrong.map(w=>w[0])]),ans:s[0]};
 }
+const hasImg=s=>IMG[s[0]]&&IMG[s[0]].length;
 function imgQ(s){const q=idQ(s);q.t="img";return q}
 function tQ(t){return {t:"theory",T:t,opts:sh([t[2],...t[3]]),ans:t[2]}}
 function factQ(f){return {t:"fact",f,opts:sh([f[1],...f[2]]),ans:f[1]}}
 function build(){
-  if(cfg.mode==="exam"){
-    const im=sh(S.filter(s=>IMG[s[0]]&&IMG[s[0]].length)).slice(0,15).map(s=>{const q=imgQ(s);q.exam=true;return q});
-    return sh([...im,...sh(T).slice(0,45).map(tQ)]);
-  }
-  if(cfg.mode==="theory")return sh(T.filter(t=>!cfg.topic||cfg.topic==="all"||t[0]===cfg.topic)).slice(0,cfg.len).map(tQ);
-  const g=cfg.grp, sp=S.filter(s=>g==="all"||s[1]===g), fq=F.filter(f=>g==="all"||f[3]===g);
-  let pool=[];
   const m=cfg.mode;
-  if(m==="img"||m==="mix")pool.push(...sp.filter(s=>IMG[s[0]]&&IMG[s[0]].length).map(imgQ));
+  if(m==="exam"){const im=sh(S.filter(hasImg)).slice(0,15).map(s=>Object.assign(imgQ(s),{exam:true}));return sh([...im,...sh(T).slice(0,45).map(tQ)])}
+  if(m==="theory")return sh(T.filter(t=>cfg.topic==="all"||t[0]===cfg.topic)).slice(0,cfg.len).map(tQ);
+  const g=cfg.grp,sp=S.filter(s=>g==="all"||s[1]===g),fq=F.filter(f=>g==="all"||f[3]===g);
+  let pool=[];
+  if(m==="img"||m==="mix")pool.push(...sp.filter(hasImg).map(imgQ));
   if(m==="id"||m==="mix")pool.push(...sp.map(idQ));
   if(m==="fact"||m==="mix")pool.push(...fq.map(factQ));
   pool=sh(pool);
   while(pool.length<cfg.len&&pool.length)pool.push(...sh(pool).slice(0,cfg.len-pool.length));
   return pool.slice(0,cfg.len);
 }
-function start(){
-  st={qs:build(),i:0,pts:0,max:0,miss:[],exam:cfg.mode==="exam"};
-  $("menu").hidden=true;$("end").hidden=true;$("game").hidden=false;show();
+function fresh(q){const n=Object.assign({},q,{opts:sh(q.opts),done:false,ok:false,shown:1,cur:0});return n}
+function view(id){for(const v of ["menu","game","end"])$(v).hidden=v!==id;document.body.classList.toggle("playing",id==="game");window.scrollTo(0,0)}
+function start(qs,review){
+  st={qs:(qs||build()).map(fresh),i:0,pts:0,max:0,miss:[],streak:0,exam:!review&&cfg.mode==="exam",mode:cfg.mode,review:!!review};
+  view("game");show();
 }
 function show(){
-  const q=st.qs[st.i];q.shown=1;q.done=false;
-  $("cnt").textContent=`Kysymys ${st.i+1}/${st.qs.length}`;
+  const q=st.qs[st.i];
+  $("cnt").textContent=`${st.i+1} / ${st.qs.length}`;
   $("pts").textContent=st.pts;
+  $("streak").textContent=st.streak>=3?`Putki ${st.streak}`:"";
   $("prog").style.width=(st.i/st.qs.length*100)+"%";
   render();
+  const n=st.qs[st.i+1];if(n&&n.t==="img"){const im=new Image();im.src=IMG[n.s[0]][0][0]}
 }
 function render(){
-  const q=st.qs[st.i];
-  let h="";
+  const q=st.qs[st.i];let h="";
   if(q.t==="img"){
-    const ims=IMG[q.s[0]];if(!q.cur)q.cur=0;
-    h=`<div class="q">Mikä laji?</div><div class="pic"><img src="${esc(ims[q.cur][0])}" alt="Tunnistettava laji"></div>`;
+    const ims=IMG[q.s[0]];
+    h=`<div class="q">Mikä laji?</div><div class="pic"><img src="${esc(ims[q.cur][0])}" alt="Tunnistettava laji" data-zoom><button class="zoom" data-zoombtn>Suurenna</button></div>`;
     if(q.shown>1)h+=`<div class="thumbs">${ims.slice(0,q.shown).map((m,i)=>`<button data-k="${i}" aria-pressed="${i===q.cur}" aria-label="Kuva ${i+1}"><img src="${esc(m[0])}" alt=""></button>`).join("")}</div>`;
   }else if(q.t==="id"){
     h=`<div class="q">Mikä laji?</div><ul class="clues">${q.s[3].slice(0,q.shown).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
   }else if(q.t==="theory"){
     h=`<span class="tag">${esc(TOP[q.T[0]])}</span><div class="q">${esc(q.T[1])}</div>`;
-  }else h=`<div class="q">${esc(q.f[0])}</div>`;
-  h+=`<div class="opts">${q.opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
-  if(q.t==="id"&&q.shown<3)h+=`<button class="more" id="more">Näytä seuraava vihje (−1 p)</button>`;
-  if(q.t==="img"&&!q.exam&&q.shown<Math.min(3,IMG[q.s[0]].length))h+=`<button class="more" id="more">Näytä toinen kuva (−1 p)</button>`;
-  h+=`<div class="fb" id="fb"></div>`;
+  }else h=`<span class="tag">Pikavisa</span><div class="q">${esc(q.f[0])}</div>`;
+  const long=q.opts.some(o=>o.length>22);
+  h+=`<div class="opts${long?" long":""}">${q.opts.map((o,i)=>`<button data-i="${i}"><kbd>${LETTERS[i]}</kbd>${esc(o)}</button>`).join("")}</div>`;
+  const canMore=!q.done&&(q.t==="id"&&q.shown<3||q.t==="img"&&!q.exam&&q.shown<Math.min(3,IMG[q.s[0]].length));
+  if(canMore)h+=`<button class="more" id="more">${q.t==="img"?"Näytä toinen kuva":"Näytä seuraava vihje"} (−1 p)</button>`;
+  h+=`<div id="fbwrap"></div>`;
   $("qa").innerHTML=h;
   $("qa").querySelector(".opts").addEventListener("click",pick);
-  const m=$("more");if(m)m.addEventListener("click",()=>{q.shown++;if(q.t==="img")q.cur=q.shown-1;render()});
+  const m=$("more");if(m)m.addEventListener("click",more);
   const th=$("qa").querySelector(".thumbs");if(th)th.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;q.cur=+b.dataset.k;render()});
 }
+function more(){const q=st.qs[st.i];if(q.done)return;const max=q.t==="img"?Math.min(3,IMG[q.s[0]].length):3;if(q.shown>=max||q.exam)return;q.shown++;if(q.t==="img")q.cur=q.shown-1;render()}
 function pick(e){
-  const b=e.target.closest("button");const q=st.qs[st.i];if(!b||q.done)return;
-  q.done=true;const v=q.opts[+b.dataset.i],ok=v===q.ans;
+  const b=e.target.closest("button");if(!b)return;choose(+b.dataset.i);
+}
+function choose(i){
+  const q=st.qs[st.i];if(q.done||i>=q.opts.length)return;
+  q.done=true;const ok=q.opts[i]===q.ans;q.ok=ok;
   const pic=q.t==="img"||q.t==="id",worth=st.exam?1:pic?4-q.shown:2;st.max+=st.exam?1:pic?3:2;
-  if(ok)st.pts+=worth;else st.miss.push(q);
-  for(const x of $("qa").querySelectorAll(".opts button")){x.disabled=true;
-    if(q.opts[+x.dataset.i]===q.ans)x.classList.add("ok");else if(x===b)x.classList.add("bad")}
+  if(ok){st.pts+=worth;st.streak++}else{st.miss.push(q);st.streak=0}
+  for(const x of $("qa").querySelectorAll(".opts button")){x.disabled=true;const v=q.opts[+x.dataset.i];
+    if(v===q.ans)x.classList.add("ok");else if(+x.dataset.i===i)x.classList.add("bad")}
   const m=$("more");if(m)m.remove();
-  const fb=$("fb");fb.classList.add("show");
-  let h=`<h3>${ok?`Oikein! +${worth} p`:`Väärin – oikea vastaus: ${esc(q.ans)}`}</h3>`;
-  if(q.t==="theory")h+=`<p style="margin:6px 0 0">${esc(q.T[4])}</p>`;
+  let h=`<div class="fb${ok?"":" no"}" id="fb"><h3>${ok?`Oikein! +${worth} p`:`Väärin. Oikea vastaus: ${esc(q.ans)}`}</h3>`;
+  if(q.t==="theory")h+=`<p>${esc(q.T[4])}</p>`;
   const s=q.t==="theory"?null:q.t!=="fact"?q.s:S.find(x=>x[0]===q.ans||q.ans.startsWith(x[0].slice(0,-1)));
-  if(s){h+=`<b>${esc(s[0])}</b>`+gal(s[0])+`<ul>${s[3].map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`}
-  h+=`<button class="next" id="nx">${st.i+1<st.qs.length?"Seuraava":"Katso tulos"}</button>`;
-  fb.innerHTML=h;$("pts").textContent=st.pts;
-  $("nx").addEventListener("click",()=>{st.i++;st.i<st.qs.length?show():end()});
-  $("nx").focus();
+  if(s)h+=`<p><b>${esc(s[0])}</b></p>`+gal(s[0])+`<ul>${s[3].map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
+  h+=`</div><div class="nextbar"><button class="next" id="nx">${st.i+1<st.qs.length?"Seuraava":"Katso tulos"}</button><div class="hint">Näppäimet: 1–4 vastaa, Enter jatkaa${st.exam?"":", V lisävihje/kuva"}</div></div>`;
+  $("fbwrap").innerHTML=h;
+  $("pts").textContent=st.pts;$("streak").textContent=st.streak>=3?`Putki ${st.streak}`:"";
+  $("nx").addEventListener("click",next);
+  $("nx").focus({preventScroll:true});
+  $("fb").scrollIntoView({block:"nearest",behavior:"smooth"});
 }
+function next(){st.i++;st.i<st.qs.length?show():end()}
 function gal(n){const ims=IMG[n]||[];if(!ims.length)return "";
-  return `<div class="gal">${ims.map(m=>`<figure><img src="${esc(m[0])}" alt="${esc(n)}" loading="lazy"><figcaption>Kuva: ${esc(m[1])} · ${esc(m[2])} · <a href="${esc(m[3])}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`).join("")}</div>`}
+  return `<div class="gal">${ims.map(m=>`<figure><img src="${esc(m[0])}" alt="${esc(n)}" loading="lazy" data-zoom><figcaption>Kuva: ${esc(m[1])} · ${esc(m[2])} · <a href="${esc(m[3])}" target="_blank" rel="noopener">Commons</a></figcaption></figure>`).join("")}</div>`}
+function topicOf(q){return q.t==="theory"?TOP[q.T[0]]:q.t==="fact"?"Pikavisa":"Lajintunnistus"}
 function end(){
-  const pct=st.max?Math.round(st.pts/st.max*100):0;
-  const wrong=st.miss.length,passed=wrong<=8;
-  store.played++;if(pct>store.best)store.best=pct;save();showStats();
-  $("game").hidden=true;
-  const msg=pct>=85?"Erinomainen – lajit ovat hallussa.":pct>=65?"Hyvä! Kertaa alla olevat lajit.":"Kertaa virheet ja pelaa uudestaan.";
-  const head=st.exam?`<div class="pass" style="color:${passed?"var(--ok)":"var(--bad)"}">${passed?"Hyväksytty":"Hylätty"}</div><p>${60-wrong}/60 oikein, ${wrong} virhettä (raja enintään 8).</p>`:`<div class="big score">${pct} %</div><p>${st.pts}/${st.max} pistettä. ${msg}</p>`;
-  $("end").innerHTML=`<h2 class="big" style="font-size:30px">Tulos</h2>${head}
-  ${st.miss.length?`<h3>Kerrattavat (${st.miss.length})</h3>`+st.miss.map(q=>q.t==="theory"?`<div class="miss"><b>${esc(q.T[1])}</b><small>Oikea vastaus: ${esc(q.T[2])}. ${esc(q.T[4])}</small></div>`:q.t!=="fact"?`<div class="miss"><b>${esc(q.s[0])}</b>${gal(q.s[0])}<small>${esc(q.s[3].join(" "))}</small></div>`:`<div class="miss"><b>${esc(q.f[0])}</b><small>Oikea vastaus: ${esc(q.f[1])}</small></div>`).join(""):""}
-  <div class="row"><button class="go" id="again">Pelaa uudestaan</button><button class="more" id="back" style="width:100%">Takaisin valikkoon</button></div>`;
-  $("end").hidden=false;
-  $("again").addEventListener("click",start);
-  $("back").addEventListener("click",()=>{$("end").hidden=true;$("menu").hidden=false});
-  window.scrollTo(0,0);
+  const n=st.qs.length,wrong=st.miss.length,right=n-wrong;
+  const pct=st.max?Math.round(st.pts/st.max*100):0,passed=wrong<=8;
+  if(!st.review){store.played++;if(st.exam){store.exams.n++;if(passed)store.exams.p++}else store.bests[st.mode]=Math.max(store.bests[st.mode]||0,pct);save()}
+  let h=`<h2 class="big" style="font-size:30px">${st.review?"Kertaus valmis":"Tulos"}</h2>`;
+  if(st.exam){
+    h+=`<div class="res"><span class="big pass ${passed?"y":"n"}">${passed?"Hyväksytty":"Hylätty"}</span><span>${right}/${n} oikein, ${wrong} virhettä</span></div>
+    <div class="meter" role="img" aria-label="${right} oikein 60:stä, hyväksymisraja 52"><i style="width:${right/n*100}%"></i><s style="left:${52/60*100}%"></s></div>
+    <p class="note" style="margin-top:4px">Viiva näyttää hyväksymisrajan: vähintään 52 oikein eli enintään 8 virhettä.</p>`;
+  }else{
+    const msg=pct>=85?"Erinomainen!":pct>=65?"Hyvä. Kertaa alla olevat kohdat.":"Kertaa virheet ja yritä uudelleen.";
+    h+=`<div class="res"><span class="big score">${pct} %</span><span>${st.pts}/${st.max} pistettä · ${right}/${n} oikein</span></div><p>${msg}</p>`;
+  }
+  const by={};for(const q of st.qs){const k=topicOf(q);by[k]=by[k]||[0,0];by[k][1]++;if(q.ok)by[k][0]++}
+  if(Object.keys(by).length>1)h+=`<div class="lbl">Aiheittain</div><div class="bytop">${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[r,t]])=>`<div><span>${esc(k)}</span><span>${r}/${t}</span><i><u style="width:${r/t*100}%"></u></i></div>`).join("")}</div>`;
+  h+=`<div class="btns">${wrong?`<button class="go" id="rev">Kertaa virheet (${wrong})</button>`:""}<button class="${wrong?"ghost":"go"}" id="again">Pelaa uudestaan</button><button class="ghost" id="back">Valikkoon</button></div>`;
+  if(wrong)h+=`<div class="lbl">Virheet</div>`+st.miss.map(q=>q.t==="theory"?`<div class="miss"><b>${esc(q.T[1])}</b><small>Oikea vastaus: ${esc(q.T[2])}. ${esc(q.T[4])}</small></div>`:q.t!=="fact"?`<div class="miss"><b>${esc(q.s[0])}</b>${gal(q.s[0])}<small>${esc(q.s[3].join(" "))}</small></div>`:`<div class="miss"><b>${esc(q.f[0])}</b><small>Oikea vastaus: ${esc(q.f[1])}</small></div>`).join("");
+  $("end").innerHTML=h;view("end");
+  const missed=st.miss.slice();
+  if($("rev"))$("rev").addEventListener("click",()=>start(sh(missed),true));
+  $("again").addEventListener("click",()=>start());
+  $("back").addEventListener("click",()=>{menu();view("menu")});
 }
-$("start").addEventListener("click",start);
+let qt;
+$("quit").addEventListener("click",()=>{const b=$("quit");
+  if(b.classList.contains("arm")){clearTimeout(qt);b.classList.remove("arm");b.textContent="Lopeta";menu();view("menu");return}
+  b.classList.add("arm");b.textContent="Lopetetaanko?";qt=setTimeout(()=>{b.classList.remove("arm");b.textContent="Lopeta"},3000)});
+function openLb(src){$("lbimg").src=src;$("lb").hidden=false;$("lbx").focus()}
+function closeLb(){$("lb").hidden=true;$("lbimg").removeAttribute("src")}
+document.addEventListener("click",e=>{
+  const z=e.target.closest("[data-zoom]");if(z){openLb(z.src);return}
+  if(e.target.closest("[data-zoombtn]")){const im=e.target.closest(".pic").querySelector("img");openLb(im.src)}
+});
+$("lb").addEventListener("click",closeLb);
+document.addEventListener("keydown",e=>{
+  if(!$("lb").hidden){if(e.key==="Escape"){e.preventDefault();closeLb()}return}
+  if($("game").hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const q=st&&st.qs[st.i];if(!q)return;
+  if(/^[1-4]$/.test(e.key)&&!q.done){e.preventDefault();const btn=$("qa").querySelectorAll(".opts button")[+e.key-1];if(btn)choose(+btn.dataset.i)}
+  else if(e.key==="Enter"&&q.done&&document.activeElement.id!=="nx"){e.preventDefault();next()}
+  else if((e.key==="v"||e.key==="V")&&!q.done)more();
+});
+$("start").addEventListener("click",()=>start());
 $("srcl").innerHTML=Object.entries(IMG).map(([n,l])=>`<li><b>${esc(n)}:</b> ${l.map(m=>`<a href="${esc(m[3])}" target="_blank" rel="noopener">${esc(m[1])}</a> (${esc(m[2])})`).join(", ")}</li>`).join("");
+menu();
 }
 </script>
 </body>
