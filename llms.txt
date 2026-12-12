@@ -1,0 +1,13 @@
+# Lajipeli
+
+> Lajipeli
+
+## Canonical Site
+- https://p2h6hpykyihldopu7rfdbba5.harborweb.eu/
+
+## Important URLs
+- https://p2h6hpykyihldopu7rfdbba5.harborweb.eu/
+
+## Notes
+- Keep this file in sync with the live site content and navigation.
+- This file is advisory and does not control crawler permissions.
