@@ -8,8 +8,6 @@ Pelimuodot:
 - **Vihjeet**: tunnista laji vähitellen paljastuvista vihjeistä
 - **Pikavisa**: faktakysymyksiä lajien biologiasta
 - **Sekoitus**: kaikkia edellisiä
-- **Teoria**: 56 kysymystä tutkinnon aiheista (turvallisuus, lainsäädäntö, etiikka, aseet, pyyntivälineet, riistanhoito, saaliin käsittely)
-- **Koe (60)**: simulaatio – 15 lajintunnistusta + 45 teoriakysymystä, enintään 8 virhettä
 
 Paikallinen esikatselu: `npx serve .` tai avaa `index.html` selaimessa.
 
