@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lajipeli</title>
-<meta name="claude:search" content="Harjoitussovellus metsästäjätutkinnon lajintuntemusosioon: lajintunnistus valokuvista ja vihjeistä sekä pikavisa lajien biologiasta. Tummanvihreä metsäteema ja oranssi huomioväri, pelimuotokortit, virheiden kertaus ja kuvien suurennus. Muistuttaa tietovisaa tai muistikortteja.">
+<meta name="claude:search" content="Harjoitussovellus metsästäjätutkinnon lajintuntemusosioon: lajintunnistus valokuvista ja vihjeistä, pikavisa lajien biologiasta sekä lajikohtainen tilasto, joka näyttää heikoimmat lajit. Tummanvihreä metsäteema ja oranssi huomioväri, pelimuotokortit, virheiden kertaus ja kuvien suurennus. Muistuttaa tietovisaa tai muistikortteja.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -92,7 +92,7 @@ select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;b
 <div id="lenrow"><div class="lbl">Kysymyksiä</div>
 <div class="seg" id="len"><button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div></div>
 <p class="note" id="modenote"></p>
-<div class="startrow"><button class="go" id="start">Aloita</button></div>
+<div class="startrow"><button class="go" id="start">Aloita</button><button class="ghost" id="openstat" style="margin-top:8px">Lajitilasto</button></div>
 </section>
 
 <style>
@@ -168,6 +168,21 @@ select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;b
 .bytop i u{display:block;height:100%;background:var(--ok)}
 </style>
 <section class="panel" id="end" hidden></section>
+<style>
+.sum{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0 4px}
+.sum b{display:block;font:800 34px/1 "Barlow Condensed",Impact,sans-serif}
+.sum span{font-size:13px;color:var(--mute)}
+.splist{display:grid;gap:2px;margin-top:6px}
+.sprow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sprow img,.sprow .ph{width:48px;height:36px;border-radius:6px;object-fit:cover;background:var(--line);grid-row:span 2}
+.sprow b{font-size:15px}
+.sprow small{font-size:13px;color:var(--mute);text-align:right}
+.sprow i{grid-column:2/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.sprow i u{display:block;height:100%}
+.sprow.unseen b{color:var(--mute);font-weight:400}
+.reset.arm{border-color:var(--bad);color:var(--bad)}
+</style>
+<section class="panel" id="spv" hidden></section>
 
 <style>
 .foot{font-size:13px;color:var(--mute);margin-top:18px}
@@ -288,11 +303,15 @@ const MODES=[
  {v:"img",n:"Kuvat",d:"Tunnista laji valokuvasta. Lisäkuva maksaa pisteen."},
  {v:"id",n:"Vihjeet",d:"Laji paljastuu vihje kerrallaan."},
  {v:"fact",n:"Pikavisa",d:"Lajien biologiaa: nimitykset, kiima-ajat, erot."},
- {v:"mix",n:"Sekoitus",d:"Kuvia, vihjeitä ja pikavisaa sekaisin."}];
-const NOTES={img:"Mukana on myös rauhoitettuja näköislajeja, kuten kiljuhanhi ja lumikko, koska ne sekoittuvat helposti riistalajeihin.",id:"Vastaa yhden vihjeen jälkeen 3 p, kahden 2 p ja kolmen 1 p.",fact:"Oikea vastaus 2 p.",mix:"Pisteytys kuten kussakin pelimuodossa."};
+ {v:"mix",n:"Sekoitus",d:"Kuvia, vihjeitä ja pikavisaa sekaisin."},
+ {v:"weak",n:"Heikoimmat",d:"Lajit, joissa olet heikoin tai joita et ole vielä nähnyt."}];
+const NOTES={img:"Mukana on myös rauhoitettuja näköislajeja, kuten kiljuhanhi ja lumikko, koska ne sekoittuvat helposti riistalajeihin.",id:"Vastaa yhden vihjeen jälkeen 3 p, kahden 2 p ja kolmen 1 p.",fact:"Oikea vastaus 2 p.",mix:"Pisteytys kuten kussakin pelimuodossa.",weak:"Valinta perustuu lajitilastoosi. Lajit kysytään kuvina, ja eniten virheitä tuottaneet tulevat ensin."};
+const rec=(n,ok)=>{const a=store.sp[n]||[0,0];a[1]++;if(ok)a[0]++;store.sp[n]=a;save()};
+const weakScore=n=>{const a=store.sp[n];return !a||!a[1]?0.4:(a[0]+0.5)/(a[1]+1)};
+const accCol=p=>p>=.8?"var(--ok)":p>=.5?"var(--acc)":"var(--bad)";
 const LETTERS=["1","2","3","4"];
-let store={played:0,bests:{},cfg:{mode:"img",grp:"all",len:10,topic:"all"}};
-try{const o=JSON.parse(localStorage.getItem("lajipeli")||"{}");store=Object.assign(store,o);store.bests=store.bests||{};store.cfg=Object.assign({mode:"img",grp:"all",len:10,topic:"all"},o.cfg||{})}catch(e){}
+let store={played:0,bests:{},sp:{},cfg:{mode:"img",grp:"all",len:10,topic:"all"}};
+try{const o=JSON.parse(localStorage.getItem("lajipeli")||"{}");store=Object.assign(store,o);store.bests=store.bests||{};store.sp=store.sp||{};store.cfg=Object.assign({mode:"img",grp:"all",len:10,topic:"all"},o.cfg||{})}catch(e){}
 const save=()=>{try{localStorage.setItem("lajipeli",JSON.stringify(store))}catch(e){}};
 const cfg=store.cfg;let st;
 function stats(){$("played").textContent=store.played}
@@ -314,12 +333,13 @@ function idQ(s){
   return {t:"id",s,opts:sh([s[0],...wrong.map(w=>w[0])]),ans:s[0]};
 }
 const hasImg=s=>IMG[s[0]]&&IMG[s[0]].length;
-function imgQ(s){const q=idQ(s);q.t="img";return q}
+function imgQ(s){const q=idQ(s);q.t="img";q.order=sh(IMG[s[0]].map((_,i)=>i));return q}
 function factQ(f){return {t:"fact",f,opts:sh([f[1],...f[2]]),ans:f[1]}}
 function build(){
   const m=cfg.mode;
   const g=cfg.grp,sp=S.filter(s=>g==="all"||s[1]===g),fq=F.filter(f=>g==="all"||f[3]===g);
   let pool=[];
+  if(m==="weak")return sp.map(s=>[s,weakScore(s[0])+Math.random()*0.08]).sort((a,b)=>a[1]-b[1]).slice(0,cfg.len).map(([s])=>hasImg(s)?imgQ(s):idQ(s));
   if(m==="img"||m==="mix")pool.push(...sp.filter(hasImg).map(imgQ));
   if(m==="id"||m==="mix")pool.push(...sp.map(idQ));
   if(m==="fact"||m==="mix")pool.push(...fq.map(factQ));
@@ -327,8 +347,8 @@ function build(){
   while(pool.length<cfg.len&&pool.length)pool.push(...sh(pool).slice(0,cfg.len-pool.length));
   return pool.slice(0,cfg.len);
 }
-function fresh(q){const n=Object.assign({},q,{opts:sh(q.opts),done:false,ok:false,shown:1,cur:0});return n}
-function view(id){for(const v of ["menu","game","end"])$(v).hidden=v!==id;document.body.classList.toggle("playing",id==="game");window.scrollTo(0,0)}
+function fresh(q){const n=Object.assign({},q,{opts:sh(q.opts),done:false,ok:false,shown:1,cur:0});if(n.t==="img")n.order=sh(IMG[n.s[0]].map((_,i)=>i));return n}
+function view(id){for(const v of ["menu","game","end","spv"])$(v).hidden=v!==id;document.body.classList.toggle("playing",id==="game");window.scrollTo(0,0)}
 function start(qs,review){
   st={qs:(qs||build()).map(fresh),i:0,pts:0,max:0,miss:[],streak:0,mode:cfg.mode,review:!!review};
   view("game");show();
@@ -340,14 +360,14 @@ function show(){
   $("streak").textContent=st.streak>=3?`Putki ${st.streak}`:"";
   $("prog").style.width=(st.i/st.qs.length*100)+"%";
   render();
-  const n=st.qs[st.i+1];if(n&&n.t==="img"){const im=new Image();im.src=IMG[n.s[0]][0][0]}
+  const n=st.qs[st.i+1];if(n&&n.t==="img"){const im=new Image();im.src=IMG[n.s[0]][n.order[0]][0]}
 }
 function render(){
   const q=st.qs[st.i];let h="";
   if(q.t==="img"){
     const ims=IMG[q.s[0]];
-    h=`<div class="q">Mikä laji?</div><div class="pic"><img src="${esc(ims[q.cur][0])}" alt="Tunnistettava laji" data-zoom><button class="zoom" data-zoombtn>Suurenna</button></div>`;
-    if(q.shown>1)h+=`<div class="thumbs">${ims.slice(0,q.shown).map((m,i)=>`<button data-k="${i}" aria-pressed="${i===q.cur}" aria-label="Kuva ${i+1}"><img src="${esc(m[0])}" alt=""></button>`).join("")}</div>`;
+    h=`<div class="q">Mikä laji?</div><div class="pic"><img src="${esc(ims[q.order[q.cur]][0])}" alt="Tunnistettava laji" data-zoom><button class="zoom" data-zoombtn>Suurenna</button></div>`;
+    if(q.shown>1)h+=`<div class="thumbs">${q.order.slice(0,q.shown).map(k=>ims[k]).map((m,i)=>`<button data-k="${i}" aria-pressed="${i===q.cur}" aria-label="Kuva ${i+1}"><img src="${esc(m[0])}" alt=""></button>`).join("")}</div>`;
   }else if(q.t==="id"){
     h=`<div class="q">Mikä laji?</div><ul class="clues">${q.s[3].slice(0,q.shown).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
   }else h=`<span class="tag">Pikavisa</span><div class="q">${esc(q.f[0])}</div>`;
@@ -370,12 +390,14 @@ function choose(i){
   q.done=true;const ok=q.opts[i]===q.ans;q.ok=ok;
   const pic=q.t==="img"||q.t==="id",worth=pic?4-q.shown:2;st.max+=pic?3:2;
   if(ok){st.pts+=worth;st.streak++}else{st.miss.push(q);st.streak=0}
+  if(q.t!=="fact")rec(q.s[0],ok);
   for(const x of $("qa").querySelectorAll(".opts button")){x.disabled=true;const v=q.opts[+x.dataset.i];
     if(v===q.ans)x.classList.add("ok");else if(+x.dataset.i===i)x.classList.add("bad")}
   const m=$("more");if(m)m.remove();
   let h=`<div class="fb${ok?"":" no"}" id="fb"><h3>${ok?`Oikein! +${worth} p`:`Väärin. Oikea vastaus: ${esc(q.ans)}`}</h3>`;
   const s=q.t!=="fact"?q.s:S.find(x=>x[0]===q.ans||q.ans.startsWith(x[0].slice(0,-1)));
-  if(s)h+=`<p><b>${esc(s[0])}</b></p>`+gal(s[0])+`<ul>${s[3].map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
+  const ss=q.t!=="fact"&&store.sp[q.s[0]];
+  if(s)h+=`<p><b>${esc(s[0])}</b>${ss?` <span style="color:var(--mute);font-size:14px">· tilastosi ${ss[0]}/${ss[1]} oikein</span>`:""}</p>`+gal(s[0])+`<ul>${s[3].map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
   h+=`</div><div class="nextbar"><button class="next" id="nx">${st.i+1<st.qs.length?"Seuraava":"Katso tulos"}</button><div class="hint">Näppäimet: 1–4 vastaa, Enter jatkaa, V lisävihje/kuva</div></div>`;
   $("fbwrap").innerHTML=h;
   $("pts").textContent=st.pts;$("streak").textContent=st.streak>=3?`Putki ${st.streak}`:"";
@@ -399,14 +421,37 @@ function end(){
   }
   const by={};for(const q of st.qs){const k=topicOf(q);by[k]=by[k]||[0,0];by[k][1]++;if(q.ok)by[k][0]++}
   if(Object.keys(by).length>1)h+=`<div class="lbl">Aiheittain</div><div class="bytop">${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[r,t]])=>`<div><span>${esc(k)}</span><span>${r}/${t}</span><i><u style="width:${r/t*100}%"></u></i></div>`).join("")}</div>`;
-  h+=`<div class="btns">${wrong?`<button class="go" id="rev">Kertaa virheet (${wrong})</button>`:""}<button class="${wrong?"ghost":"go"}" id="again">Pelaa uudestaan</button><button class="ghost" id="back">Valikkoon</button></div>`;
+  h+=`<div class="btns">${wrong?`<button class="go" id="rev">Kertaa virheet (${wrong})</button>`:""}<button class="${wrong?"ghost":"go"}" id="again">Pelaa uudestaan</button><button class="ghost" id="tostat">Lajitilasto</button><button class="ghost" id="back">Valikkoon</button></div>`;
   if(wrong)h+=`<div class="lbl">Virheet</div>`+st.miss.map(q=>q.t!=="fact"?`<div class="miss"><b>${esc(q.s[0])}</b>${gal(q.s[0])}<small>${esc(q.s[3].join(" "))}</small></div>`:`<div class="miss"><b>${esc(q.f[0])}</b><small>Oikea vastaus: ${esc(q.f[1])}</small></div>`).join("");
   $("end").innerHTML=h;view("end");
   const missed=st.miss.slice();
   if($("rev"))$("rev").addEventListener("click",()=>start(sh(missed),true));
   $("again").addEventListener("click",()=>start());
   $("back").addEventListener("click",()=>{menu();view("menu")});
+  $("tostat").addEventListener("click",()=>{spg=cfg.grp;spView();view("spv")});
 }
+let spg="all";
+function spView(){
+  const list=S.filter(s=>spg==="all"||s[1]===spg).map(s=>{const a=store.sp[s[0]]||[0,0];return {s,r:a[0],t:a[1],p:a[1]?a[0]/a[1]:null}});
+  const seen=list.filter(x=>x.t),R=seen.reduce((a,x)=>a+x.r,0),Tt=seen.reduce((a,x)=>a+x.t,0);
+  seen.sort((a,b)=>a.p-b.p||b.t-a.t);
+  const weak=seen.filter(x=>x.p<.5).length,good=seen.filter(x=>x.p>=.8&&x.t>=3).length;
+  const row=x=>{const im=IMG[x.s[0]]&&IMG[x.s[0]][0];return `<div class="sprow${x.t?"":" unseen"}">${im?`<img src="${esc(im[0])}" alt="" loading="lazy">`:`<span class="ph"></span>`}<b>${esc(x.s[0])}</b><small>${x.t?`${x.r}/${x.t} · ${Math.round(x.p*100)} %`:"Ei vielä kysytty"}</small><i>${x.t?`<u style="width:${x.p*100}%;background:${accCol(x.p)}"></u>`:""}</i></div>`};
+  let h=`<h2 class="big" style="font-size:30px">Lajitilasto</h2>
+  <div class="sum"><div><b>${seen.length}/${list.length}</b><span>lajia kysytty</span></div><div><b>${Tt?Math.round(R/Tt*100)+" %":"–"}</b><span>oikein yhteensä</span></div><div><b style="color:var(--ok)">${good}</b><span>hallussa (≥ 80 %)</span></div><div><b style="color:var(--bad)">${weak}</b><span>kerrattavaa (< 50 %)</span></div></div>
+  <div class="seg" id="spgrp" style="margin-top:12px">${[["all","Kaikki"],["n","Nisäkkäät"],["l","Linnut"]].map(([v,n])=>`<button data-v="${v}" aria-pressed="${spg===v}">${n}</button>`).join("")}</div>
+  <div class="btns"><button class="go" id="trainweak">Harjoittele heikoimpia</button><button class="ghost" id="spback">Takaisin</button></div>`;
+  if(seen.length)h+=`<div class="lbl">Heikoimmat ensin</div><div class="splist">${seen.map(row).join("")}</div>`;
+  const un=list.filter(x=>!x.t);
+  if(un.length)h+=`<div class="lbl">Ei vielä kysytty (${un.length})</div><div class="splist">${un.map(row).join("")}</div>`;
+  if(Tt)h+=`<button class="ghost reset" id="spreset" style="margin-top:16px">Nollaa lajitilasto</button>`;
+  $("spv").innerHTML=h;
+  $("spgrp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;spg=b.dataset.v;spView()});
+  $("trainweak").addEventListener("click",()=>{cfg.mode="weak";cfg.grp=spg;save();start()});
+  $("spback").addEventListener("click",()=>{menu();view("menu")});
+  const rs=$("spreset");if(rs)rs.addEventListener("click",()=>{if(rs.classList.contains("arm")){store.sp={};save();spView();return}rs.classList.add("arm");rs.textContent="Nollataanko? Paina uudelleen";setTimeout(()=>{if(rs.isConnected){rs.classList.remove("arm");rs.textContent="Nollaa lajitilasto"}},3000)});
+}
+$("openstat").addEventListener("click",()=>{spg=cfg.grp;spView();view("spv")});
 let qt;
 $("quit").addEventListener("click",()=>{const b=$("quit");
   if(b.classList.contains("arm")){clearTimeout(qt);b.classList.remove("arm");b.textContent="Lopeta";menu();view("menu");return}
