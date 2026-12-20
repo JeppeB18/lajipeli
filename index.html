@@ -71,6 +71,7 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 .steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft)}
 .steps li b{width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;flex:none}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
+.warn{margin:-4px 0 12px;padding:10px 14px;border-radius:12px;border:2px solid var(--coral);font-size:15px}
 .shot{margin:-4px 0 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--sand) 35%,var(--card));font-weight:600}
 .nm{display:block;font-weight:600;margin:4px 0 6px}
 .nmin{width:100%;font:inherit;font-size:18px;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
@@ -88,7 +89,9 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 <div class="kick">5 stationer · 1 kodlås</div>
 <h2>Vem är snabbast i jul?</h2>
 <p class="lead">Ta dig i mål på kortast möjliga tid. Lös uppgifterna i tur och ordning: varje station gömmer en siffra, och med alla fyra öppnar du kodlåset på slutet. Klockan går från start till mål.</p>
+<p class="warn"><strong>Obs! Stanna kvar i spelet.</strong> Om du byter app eller flik, låser skärmen, laddar om eller stänger sidan börjar spelet om från början.</p>
 <p class="shot">När du har kommit i mål: ta en skärmdump och skicka den i Compleanno.</p>
+<div class="msg bad" id="restartmsg" hidden style="margin:0 0 14px">Spelet startade om eftersom du lämnade det. Börja om från station 1.</div>
 <ol class="steps">
 <li><b>1</b>Korsord</li><li><b>2</b>Sudoku</li><li><b>3</b>Frågesport</li><li><b>4</b>Chiffer</li><li><b>5</b>Kodlåset</li>
 </ol>
@@ -215,6 +218,8 @@ const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/6
 let S={};
 const blank=()=>({recorded:null,name:"",stage:-1,start:0,end:0,pen:0,cw:{},sd:null,qi:0,qmiss:0,shift:0,solved:[false,false,false,false]});
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem("julskattjakt")||"{}"))}catch(e){S=blank()}
+let restarted=false;
+if(S.stage>=0&&S.stage<5){S=blank();restarted=true;try{localStorage.setItem("julskattjakt",JSON.stringify(S))}catch(e){}}
 let RES=[];try{RES=JSON.parse(localStorage.getItem("julskattjakt-res")||"[]")}catch(e){}
 let best=RES.length?Math.min(...RES.map(r=>r.t)):null;
 function board(meIdx){const top=RES.map((r,i)=>({...r,i})).sort((a,b)=>a.t-b.t).slice(0,5);if(!top.length)return "";
@@ -392,7 +397,7 @@ function confetti(){
 function render(){
   trail();tick();
   const playing=S.stage>=0;$("intro").hidden=playing;$("stage").hidden=!playing;$("restart").hidden=!playing||S.stage===5;
-  if(!playing){$("board").innerHTML=board(-1);return}
+  if(!playing){$("board").innerHTML=board(-1);$("restartmsg").hidden=!restarted;return}
   [cwRender,sdRender,qzRender,cpRender,lkRender,winRender][S.stage]();
   window.scrollTo(0,0);
 }
@@ -400,11 +405,14 @@ let lastName="";try{lastName=localStorage.getItem("julskattjakt-name")||""}catch
 $("name").value=lastName;$("startbtn").disabled=!lastName.trim();
 $("name").addEventListener("input",()=>{$("startbtn").disabled=!$("name").value.trim()});
 $("name").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("name").value.trim()){e.preventDefault();$("startbtn").click()}});
-$("startbtn").addEventListener("click",()=>{const n=$("name").value.trim().slice(0,30);if(!n){$("name").focus();return}
+$("startbtn").addEventListener("click",()=>{restarted=false;const n=$("name").value.trim().slice(0,30);if(!n){$("name").focus();return}
   try{localStorage.setItem("julskattjakt-name",n)}catch(e){}S=blank();S.name=n;S.stage=0;S.start=Date.now();save();render()});
 let rt;$("restart").addEventListener("click",()=>{const b=$("restart");
   if(b.classList.contains("arm")){clearTimeout(rt);b.classList.remove("arm");b.textContent="Börja om";S=blank();save();dials=[0,0,0,0];render();return}
   b.classList.add("arm");b.textContent="Säker? Tryck igen för att börja om";rt=setTimeout(()=>{b.classList.remove("arm");b.textContent="Börja om"},3000)});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&S.stage>=0&&S.stage<5){S=blank();save();dials=[0,0,0,0];restarted=true;render()}
+});
 render();
 }
 </script>
