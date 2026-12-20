@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Julskattjakten</title>
-<meta name="claude:search" content="Digital julskattjakt för mobilen där spelaren löser fem stationer i tur och ordning: korsord, sudoku, frågesport, chiffer och ett kodlås. Varje station ger en siffra till kodlåset, och i slutet visas spelarens tid och ett grattismeddelande. Jultema med granskog, snöfall, rött och guld samt finländska jultraditioner i frågorna, stigkarta över stationerna. Liknar ett escape room eller en tipspromenad.">
+<meta name="claude:search" content="Digital julskattjakt för mobilen där spelaren skriver sitt namn och löser fem stationer i tur och ordning: korsord, sudoku, frågesport, chiffer och ett kodlås med blandade allmänbildningsfrågor. Varje station ger en siffra till kodlåset, och i mål visas tiden, ett grattismeddelande och en topplista. Jultema med granskog, snöfall, rött och guld samt en drinkillustration i mål, stigkarta över stationerna. Liknar ett escape room eller en tipspromenad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -71,17 +71,29 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 .steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft)}
 .steps li b{width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;flex:none}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
+.nm{display:block;font-weight:600;margin:4px 0 6px}
+.nmin{width:100%;font:inherit;font-size:18px;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.nmin:focus{outline:none;border-color:var(--coral)}
+.board{margin-top:18px}
+.board h3{font-size:18px;margin-bottom:6px}
+.board ol{margin:0;padding:0;list-style:none;counter-reset:b}
+.board li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);counter-increment:b}
+.board li::before{content:counter(b);font:700 16px Fredoka,sans-serif;color:var(--coral);width:20px}
+.board li span{flex:1}.board li b{font-family:Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.board li.me{background:color-mix(in srgb,var(--sand) 30%,var(--card));border-radius:8px}
 </style>
 <main>
 <section class="card" id="intro">
 <div class="kick">5 stationer · 1 kodlås</div>
-<h2>Hjälp tomten hitta julklappen</h2>
-<p class="lead">Tomten har låst in den sista julklappen i en kista och glömt koden. Lös uppgifterna i tur och ordning: varje station gömmer en siffra, och med alla fyra öppnar du kistan. Klockan går från start till mål.</p>
+<h2>Vägen till julfesten</h2>
+<p class="lead">Julfesten väntar, men dörren dit är låst med ett kodlås. Lös uppgifterna i tur och ordning: varje station gömmer en siffra, och med alla fyra tar du dig i mål. Klockan går från start till mål.</p>
 <ol class="steps">
 <li><b>1</b>Korsord</li><li><b>2</b>Sudoku</li><li><b>3</b>Frågesport</li><li><b>4</b>Chiffer</li><li><b>5</b>Kodlåset</li>
 </ol>
-<button class="go" id="startbtn">Starta julskattjakten</button>
-<p class="note" id="bestline"></p>
+<label class="nm" for="name">Ditt namn</label>
+<input class="nmin" id="name" maxlength="30" autocomplete="given-name" enterkeyhint="go" placeholder="Skriv ditt namn">
+<button class="go" id="startbtn" disabled>Starta julskattjakten</button>
+<div id="board"></div>
 </section>
 <section class="card" id="stage" hidden></section>
 
@@ -177,16 +189,18 @@ canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 
 <script>
 {
-const CROSS={"h": 11, "w": 10, "words": [{"n": 1, "r": 0, "c": 1, "d": "D", "w": "TOMTE", "clue": "Kommer med julklapparna"}, {"n": 2, "r": 0, "c": 3, "d": "A", "w": "BASTU", "clue": "Många finländare badar den på julafton"}, {"n": 3, "r": 0, "c": 5, "d": "D", "w": "STJÄRNA", "clue": "Sitter i toppen av granen"}, {"n": 4, "r": 2, "c": 4, "d": "A", "w": "LJUS", "clue": "Tänds i adventsljusstaken"}, {"n": 5, "r": 3, "c": 8, "d": "D", "w": "SKINKA", "clue": "Huvudrätten på det finländska julbordet"}, {"n": 6, "r": 4, "c": 0, "d": "A", "w": "PEPPARKAKA", "clue": "Kryddig kaka som bakas till jul"}, {"n": 7, "r": 6, "c": 0, "d": "A", "w": "JULGRAN", "clue": "Granen som pyntas inomhus"}, {"n": 8, "r": 6, "c": 3, "d": "D", "w": "GLÖGG", "clue": "Varm kryddad dryck"}, {"n": 9, "r": 8, "c": 1, "d": "A", "w": "SNÖ", "clue": "Vit och kall, faller från himlen"}, {"n": 10, "r": 8, "c": 5, "d": "A", "w": "RENAR", "clue": "Drar tomtens släde"}]};
+const CROSS={"h": 12, "w": 10, "words": [{"n": 1, "r": 0, "c": 1, "d": "D", "w": "OLYMPOS", "clue": "De grekiska gudarnas berg"}, {"n": 2, "r": 1, "c": 0, "d": "A", "w": "GLÖGG", "clue": "Varm kryddad dryck i december"}, {"n": 3, "r": 3, "c": 1, "d": "A", "w": "MOZART", "clue": "Komponerade Trollflöjten"}, {"n": 4, "r": 5, "c": 6, "d": "D", "w": "NILEN", "clue": "Floden som rinner genom Kairo"}, {"n": 5, "r": 6, "c": 1, "d": "A", "w": "SIBELIUS", "clue": "Tonsättaren bakom Finlandia"}, {"n": 6, "r": 6, "c": 3, "d": "D", "w": "BASTU", "clue": "Där finländare kastar löyly"}, {"n": 7, "r": 6, "c": 8, "d": "D", "w": "SAHARA", "clue": "Världens största heta öken"}, {"n": 8, "r": 8, "c": 0, "d": "D", "w": "ATOM", "clue": "Den minsta delen av ett grundämne"}, {"n": 9, "r": 9, "c": 0, "d": "A", "w": "TOMTE", "clue": "Delar ut julklappar på julafton"}, {"n": 10, "r": 11, "c": 4, "d": "A", "w": "KOPPAR", "clue": "Metall med kemiskt tecken Cu"}]};
 const SUD={"p": [[0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 2, 5], [3, 2, 4, 0, 5, 6], [5, 0, 1, 0, 0, 2], [0, 0, 5, 2, 3, 0], [0, 1, 0, 0, 0, 4]], "s": [[4, 5, 2, 6, 1, 3], [1, 3, 6, 4, 2, 5], [3, 2, 4, 1, 5, 6], [5, 6, 1, 3, 4, 2], [6, 4, 5, 2, 3, 1], [2, 1, 3, 5, 6, 4]]};
 const GOLD=[0,0];
 const QUIZ=[
- ["Var bor Joulupukki enligt finländsk tradition?","Korvatunturi",["Kebnekaise","Halti","Saana"]],
- ["I vilken stad utlyses julfreden i Finland?","Åbo",["Helsingfors","Borgå","Vasa"]],
- ["I vilken stad ligger Jultomtens by vid polcirkeln?","Rovaniemi",["Kittilä","Uleåborg","Kuopio"]],
- ["Vilket datum firas Lucia?","13 december",["6 december","1 december","24 december"]],
- ["Vilken av dessa lådor görs på kålrot?","Kålrotslåda",["Morotslåda","Potatislåda","Leverlåda"]],
- ["Vilken dag firar Finland självständighetsdagen?","6 december",["13 december","1 maj","24 juni"]]];
+ ["Vem målade Mona Lisa?","Leonardo da Vinci",["Michelangelo","Rafael","Botticelli"]],
+ ["Vilket kemiskt tecken har natrium?","Na",["N","So","Nt"]],
+ ["Vilket år föll Berlinmuren?","1989",["1987","1991","1985"]],
+ ["Hur många hjärtan har en bläckfisk?","3",["1","2","4"]],
+ ["Vilket år blev Finland självständigt?","1917",["1918","1905","1920"]],
+ ["Vilken är solsystemets största planet?","Jupiter",["Saturnus","Neptunus","Uranus"]],
+ ["På vilket fjäll ligger Finlands högsta punkt?","Halti",["Saana","Pallastunturi","Ylläs"]],
+ ["I vilken stad utlyses julfreden i Finland?","Åbo",["Helsingfors","Borgå","Vasa"]]];
 const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
 const CIPHER="VLIIUDQ BU WYA";
 const CODE=[2,SUD.s[GOLD[0]][GOLD[1]],1,2];
@@ -197,9 +211,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):String(m).padStart(2,"0"))+":"+String(x).padStart(2,"0")};
 let S={};
-const blank=()=>({stage:-1,start:0,end:0,pen:0,cw:{},sd:null,qi:0,qmiss:0,shift:0,solved:[false,false,false,false]});
+const blank=()=>({recorded:null,name:"",stage:-1,start:0,end:0,pen:0,cw:{},sd:null,qi:0,qmiss:0,shift:0,solved:[false,false,false,false]});
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem("julskattjakt")||"{}"))}catch(e){S=blank()}
-let best=null;try{best=+localStorage.getItem("julskattjakt-best")||null}catch(e){}
+let RES=[];try{RES=JSON.parse(localStorage.getItem("julskattjakt-res")||"[]")}catch(e){}
+let best=RES.length?Math.min(...RES.map(r=>r.t)):null;
+function board(meIdx){const top=RES.map((r,i)=>({...r,i})).sort((a,b)=>a.t-b.t).slice(0,5);if(!top.length)return "";
+  return `<div class="board"><h3>Topplista på den här enheten</h3><ol>${top.map(r=>`<li class="${r.i===meIdx?"me":""}"><span>${esc(r.n)}</span><b>${fmt(r.t)}</b></li>`).join("")}</ol></div>`}
 const save=()=>{try{localStorage.setItem("julskattjakt",JSON.stringify(S))}catch(e){}};
 const elapsed=()=>((S.end||Date.now())-S.start)+S.pen*1000;
 function tick(){if(S.stage>=0)$("clock").textContent=fmt(elapsed());$("pen").textContent=S.pen?`+${S.pen} s straff`:""}
@@ -214,7 +231,7 @@ function penalty(){S.pen+=PEN;save();tick()}
 function found(i){return `<div class="found"><b>${CODE[i]}</b><p><strong>Du hittade siffra ${i+1} av 4.</strong><br>Kom ihåg den, du behöver den vid kodlåset.</p></div>`}
 function nextBtn(){return `<button class="go" id="nextst" style="margin-top:14px">Vidare till station ${S.stage+2}: ${STATIONS[S.stage+1]}</button>`}
 function bindNext(){$("nextst").addEventListener("click",()=>{S.stage++;save();render()})}
-function head(k,t,l){return `<div class="kick">Station ${S.stage+1} av 5 · ${k}</div><h2>${t}</h2><p class="lead">${l}</p>`}
+function head(k,t,l){return `<div class="kick">Station ${S.stage+1} av 5 · ${k} · ${esc(S.name||"")}</div><h2>${t}</h2><p class="lead">${l}</p>`}
 
 /* ---------- 1 KORSORD ---------- */
 const cells={};CROSS.words.forEach((w,wi)=>{for(let i=0;i<w.w.length;i++){const r=w.d==="A"?w.r:w.r+i,c=w.d==="A"?w.c+i:w.c,k=r+","+c;cells[k]=cells[k]||{ch:w.w[i],ws:[]};cells[k].ws.push(wi)}});
@@ -229,7 +246,7 @@ function cwRender(){
     g+=`<div data-k="${k}">${nums[k]?`<small>${nums[k]}</small>`:""}<input maxlength="2" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Ruta" data-k="${k}" value="${esc(S.cw[k]||"")}" ${solved?"readonly":""}></div>`}
   g+=`</div>`;
   const list=d=>CROSS.words.map((w,i)=>[w,i]).filter(([w])=>w.d===d).map(([w,i])=>`<li data-wi="${i}"><b>${w.n}</b>${esc(w.clue)} (${w.w.length})</li>`).join("");
-  $("stage").innerHTML=head("Korsord","Lös korsordet","Tryck på en ruta och skriv. Tryck igen på samma ruta för att byta riktning. Alla ord har med julen att göra.")+
+  $("stage").innerHTML=head("Korsord","Lös korsordet","Tryck på en ruta och skriv. Tryck igen på samma ruta för att byta riktning. Blandad allmänbildning med en gnutta jul.")+
    `<div class="clue" id="clue"></div>${g}<div class="clues"><div><h3>Vågrätt</h3><ol>${list("A")}</ol></div><div><h3>Lodrätt</h3><ol>${list("D")}</ol></div></div>
    <div class="row" style="margin-top:14px"><button class="ghost" id="cwcheck">Kontrollera</button></div><div id="cwmsg"></div><div id="cwdone"></div>`;
   const cw=$("cw");
@@ -303,7 +320,7 @@ let qOpts=null;
 function qzRender(){
   if(S.solved[2]){$("stage").innerHTML=head("Frågesport","Frågesporten är klar","Bra jobbat!")+`<div id="qzdone"></div>`;qzDone();return}
   const q=QUIZ[S.qi];qOpts=qOpts&&qOpts.q===S.qi?qOpts:{q:S.qi,o:sh([q[1],...q[2]])};
-  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Frågor om julen i Finland. Varje fel svar ger ${PEN} sekunders straff, men du får försöka igen.`)+
+  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Blandade frågor om allt mellan himmel och jord. Varje fel svar ger ${PEN} sekunders straff, men du får försöka igen.`)+
    `<div class="qz"><div class="dots">${QUIZ.map((_,i)=>`<i class="${i<S.qi?"ok":i===S.qi?"on":""}"></i>`).join("")}</div><div class="q">${esc(q[0])}</div><div class="opts" id="qo">${qOpts.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div><div id="qzmsg"></div>`;
   $("qo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
     if(b.textContent===q[1]){b.classList.add("ok");$("qo").querySelectorAll("button").forEach(x=>x.disabled=true);
@@ -333,30 +350,30 @@ function cpDone(){$("ci").value="2";$("ci").disabled=true;$("cpmsg").innerHTML=`
 /* ---------- 5 KODLÅS ---------- */
 let dials=[0,0,0,0];
 function lkRender(){
-  $("stage").innerHTML=head("Kodlås","Öppna skattkistan","Ställ in de fyra siffrorna du hittat, i stationernas ordning. Fel kod ger "+PEN+" sekunders straff. Psst: koden är ett datum som alla barn väntar på.")+
+  $("stage").innerHTML=head("Kodlås","Lås upp dörren till julfesten","Ställ in de fyra siffrorna du hittat, i stationernas ordning. Fel kod ger "+PEN+" sekunders straff. Psst: koden är ett datum som alla barn väntar på.")+
    `<div class="bag" id="bag">${STATIONS.slice(0,4).map((n,i)=>`<button data-i="${i}" ${S.rev&&S.rev[i]?"disabled":""}>${i+1}. ${n}<b>${S.rev&&S.rev[i]?CODE[i]:"?"}</b></button>`).join("")}</div>
    <div class="lock" id="lock">${dials.map((d,i)=>`<div class="dial"><button data-i="${i}" data-d="1" aria-label="Siffra ${i+1} upp">▲</button><b id="d${i}">${d}</b><button data-i="${i}" data-d="-1" aria-label="Siffra ${i+1} ner">▼</button></div>`).join("")}</div>
-   <button class="go" id="open">Öppna kistan</button><div id="lkmsg"></div>
+   <button class="go" id="open">Lås upp</button><div id="lkmsg"></div>
    <p class="note">Glömt en siffra? Tryck på stationen ovan för att visa den, men det kostar ${PEN} sekunder.</p>`;
   $("bag").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.rev=S.rev||[];S.rev[+b.dataset.i]=true;penalty();lkRender()});
   $("lock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;dials[i]=(dials[i]+ +b.dataset.d+10)%10;$("d"+i).textContent=dials[i]});
   $("open").addEventListener("click",()=>{
     if(dials.every((d,i)=>d===CODE[i])){S.end=Date.now();S.stage=5;save();render()}
-    else{penalty();const l=$("lock");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("lkmsg").innerHTML=`<div class="msg bad">Kistan är fortfarande låst. +${PEN} s.</div>`}});
+    else{penalty();const l=$("lock");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("lkmsg").innerHTML=`<div class="msg bad">Dörren är fortfarande låst. +${PEN} s.</div>`}});
 }
 
 /* ---------- MÅL ---------- */
 function winRender(){
   const t=elapsed();let newBest=false;
-  if(!S.recorded){S.recorded=true;if(!best||t<best){best=t;newBest=true;try{localStorage.setItem("julskattjakt-best",String(t))}catch(e){}}save()}
+  if(S.recorded==null){newBest=!best||t<best;RES.push({n:S.name||"Okänd",t,d:Date.now()});S.recorded=RES.length-1;best=Math.min(...RES.map(r=>r.t));try{localStorage.setItem("julskattjakt-res",JSON.stringify(RES))}catch(e){}save()}
   const mins=Math.max(1,Math.round((S.end-S.start)/60000));
   $("stage").innerHTML=`<div class="win">
-   <svg class="chest" viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="160" rx="78" ry="8" fill="#000" opacity=".15"/><rect x="34" y="70" width="132" height="86" rx="8" fill="#c8102e"/><rect x="26" y="52" width="148" height="26" rx="6" fill="#a50d26"/><rect x="90" y="52" width="20" height="104" fill="#f2c14e"/><path d="M100 52 C80 20 50 28 62 46 C70 56 92 54 100 52Z" fill="#f2c14e"/><path d="M100 52 C120 20 150 28 138 46 C130 56 108 54 100 52Z" fill="#f2c14e"/><circle cx="100" cy="50" r="7" fill="#d9a520"/><g fill="#fff" opacity=".9"><circle cx="50" cy="100" r="3"/><circle cx="66" cy="128" r="2.5"/><circle cx="140" cy="96" r="3"/><circle cx="150" cy="134" r="2.5"/><circle cx="128" cy="120" r="2"/><circle cx="58" cy="146" r="2"/></g></svg>
-   <h2>God jul! Du hittade julklappen!</h2><p class="sub" style="margin-top:6px">Tomten tackar för hjälpen.</p><p class="sub">${newBest?"Nytt personligt rekord!":"Din tid från start till mål:"}</p>
+   <svg class="chest" viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="162" rx="70" ry="7" fill="#000" opacity=".15"/><path d="M40 30 H120 L84 78 V140 H104 V150 H56 V140 H76 V78Z" fill="#e8f3f7" stroke="#9cc3cf" stroke-width="3"/><path d="M52 42 H108 L84 72 H76Z" fill="#c8102e"/><circle cx="104" cy="36" r="14" fill="#f2a33a"/><circle cx="104" cy="36" r="9" fill="#f7c873"/><path d="M97 36 H111 M104 29 V43 M99 31 L109 41 M109 31 L99 41" stroke="#f2a33a" stroke-width="1.5"/><path d="M122 140 V64 Q122 54 132 54 H160 Q170 54 170 64 V140 Q170 150 160 150 H132 Q122 150 122 140Z" fill="#8b1a2b"/><path d="M170 76 Q190 76 190 96 Q190 116 170 116" fill="none" stroke="#8b1a2b" stroke-width="8"/><path d="M128 66 H164" stroke="#f2c14e" stroke-width="4"/><path d="M134 46 Q128 36 136 28 M148 46 Q142 34 150 24 M160 46 Q154 38 160 30" fill="none" stroke="#b9c9c3" stroke-width="3" stroke-linecap="round"/><g fill="#f2c14e"><path d="M30 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/><path d="M178 26 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/></g></svg>
+   <h2>Grattis ${esc(S.name||"")}, du är i mål!</h2><p class="sub" style="margin-top:8px;color:var(--ink);font-size:18px">Nu är det dags att njuta av julen. Ta en drink, du har förtjänat den! God jul!</p><p class="sub">${newBest&&RES.length>1?"Snabbaste tiden hittills på den här enheten!":"Din tid från start till mål:"}</p>
    <div class="time">${fmt(t)}</div>
    <div class="stats" style="margin-top:14px"><div><b>${fmt(S.end-S.start)}</b><span>speltid</span></div><div><b>+${S.pen} s</b><span>straff</span></div><div><b>${best?fmt(best):"–"}</b><span>bästa tid</span></div></div>
-   <button class="go" id="again">Spela igen</button></div>`;
-  $("again").addEventListener("click",()=>{S=blank();save();dials=[0,0,0,0];render()});
+   <button class="go" id="again">Ny spelare</button>${board(S.recorded)}</div>`;
+  $("again").addEventListener("click",()=>{S=blank();save();dials=[0,0,0,0];$("name").value="";$("startbtn").disabled=true;render();$("name").focus()});
   confetti();
 }
 function confetti(){
@@ -372,11 +389,16 @@ function confetti(){
 function render(){
   trail();tick();
   const playing=S.stage>=0;$("intro").hidden=playing;$("stage").hidden=!playing;$("restart").hidden=!playing||S.stage===5;
-  if(!playing){$("bestline").textContent=best?`Din bästa tid: ${fmt(best)}`:"";return}
+  if(!playing){$("board").innerHTML=board(-1);return}
   [cwRender,sdRender,qzRender,cpRender,lkRender,winRender][S.stage]();
   window.scrollTo(0,0);
 }
-$("startbtn").addEventListener("click",()=>{S=blank();S.stage=0;S.start=Date.now();save();render()});
+let lastName="";try{lastName=localStorage.getItem("julskattjakt-name")||""}catch(e){}
+$("name").value=lastName;$("startbtn").disabled=!lastName.trim();
+$("name").addEventListener("input",()=>{$("startbtn").disabled=!$("name").value.trim()});
+$("name").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("name").value.trim()){e.preventDefault();$("startbtn").click()}});
+$("startbtn").addEventListener("click",()=>{const n=$("name").value.trim().slice(0,30);if(!n){$("name").focus();return}
+  try{localStorage.setItem("julskattjakt-name",n)}catch(e){}S=blank();S.name=n;S.stage=0;S.start=Date.now();save();render()});
 let rt;$("restart").addEventListener("click",()=>{const b=$("restart");
   if(b.classList.contains("arm")){clearTimeout(rt);b.classList.remove("arm");b.textContent="Börja om";S=blank();save();dials=[0,0,0,0];render();return}
   b.classList.add("arm");b.textContent="Säker? Tryck igen för att börja om";rt=setTimeout(()=>{b.classList.remove("arm");b.textContent="Börja om"},3000)});
