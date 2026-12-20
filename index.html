@@ -154,6 +154,14 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 <style>
 .ciph{font:700 clamp(28px,8vw,44px)/1.1 Fredoka,sans-serif;letter-spacing:.12em;text-align:center;padding:18px 10px;border-radius:14px;background:var(--deep);color:var(--sand);word-spacing:.3em}
 .wheel{margin:16px 0;overflow-x:auto}
+.cmsg{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;padding:14px 8px;border-radius:14px;background:var(--deep)}
+.cw2{display:flex;gap:3px}
+.cl{display:grid;gap:3px;width:30px}
+.cl b{font:700 18px Fredoka,sans-serif;color:var(--sand);text-align:center}
+.cl input{width:30px;height:36px;border:2px solid #3f6b55;border-radius:6px;background:#fff;color:#10261b;text-align:center;font:700 16px Fredoka,sans-serif;text-transform:uppercase;padding:0}
+.cl input:focus{outline:none;border-color:var(--coral);background:#fff4d6}
+.cl.wrong input{border-color:var(--bad);color:var(--bad)}
+.cl.ok input{background:#d9f2e4;border-color:var(--ok)}
 .wheel table{border-collapse:collapse;margin:0 auto;font:600 15px Fredoka,sans-serif}
 .wheel td{width:26px;text-align:center;padding:4px 0;border:1px solid var(--line)}
 .wheel tr:first-child td{background:var(--deep);color:var(--sand)}
@@ -207,7 +215,6 @@ const QUIZ=[
  ["På vilket fjäll ligger Finlands högsta punkt?","Halti",["Saana","Pallastunturi","Ylläs"]],
  ["I vilken stad utlyses julfreden i Finland?","Åbo",["Helsingfors","Borgå","Vasa"]]];
 const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
-const CIPHER="VLIIUDQ BU WYA";
 const CODE=[2,SUD.s[GOLD[0]][GOLD[1]],1,2];
 const STATIONS=["Korsord","Sudoku","Frågesport","Chiffer","Kodlåset"];
 const PEN=15;
@@ -340,22 +347,31 @@ function qzRender(){
 function qzDone(){$("qzdone").innerHTML=found(2)+nextBtn();bindNext()}
 
 /* ---------- 4 CHIFFER ---------- */
+const PLAIN="SIFFRAN DU SÖKER ÄR TVÅ",KEY=4;
+const ENC=[...PLAIN].map(ch=>{const i=ALPHA.indexOf(ch);return i<0?ch:ALPHA[(i+KEY)%29]}).join("");
 function cpRender(){
-  $("stage").innerHTML=head("Chiffer","Knäck det hemliga meddelandet","Varje bokstav har flyttats lika många steg framåt i alfabetet (A–Ö). Använd chifferhjulet för att hitta rätt förskjutning och läs meddelandet. Skriv sedan in siffran som meddelandet avslöjar.")+
-   `<div class="ciph">${esc(CIPHER)}</div>
-   <div class="wheel"><div class="shift"><button id="sm" aria-label="Minska">−</button><b id="sv"></b><button id="sp" aria-label="Öka">+</button></div><table id="wt"></table></div>
-   <div style="font-size:14px;color:var(--mute);margin-bottom:6px">Avkodat med vald förskjutning:</div><div class="ciph" id="dec" style="font-size:clamp(22px,6vw,34px);background:var(--soft);color:var(--ink)"></div>
-   <form class="ans" id="cf"><input id="ci" inputmode="text" autocomplete="off" placeholder="Siffran" aria-label="Siffran som meddelandet avslöjar" ${S.solved[3]?"disabled":""}><button class="go">Svara</button></form><div id="cpmsg"></div><div id="cpdone"></div>`;
+  if(!S.cp)S.cp={};
+  let k=0;const words=PLAIN.split(" ").map(w=>{const cells=[...w].map(()=>{const i=k++;return `<div class="cl"><b>${ENC[i]}</b><input data-i="${i}" maxlength="2" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Bokstav ${i+1}" value="${esc(S.cp[i]||"")}" ${S.solved[3]?"readonly":""}></div>`}).join("");k++;return `<div class="cw2">${cells}</div>`}).join("");
+  $("stage").innerHTML=head("Chiffer","Knäck det hemliga meddelandet","Meddelandet är krypterat med ett Caesarchiffer: varje bokstav har flyttats lika många steg framåt i alfabetet A–Ö. Hur många steg? Lika många som siffran du hittade i sudokut. Skriv rätt bokstav under varje krypterad bokstav.")+
+   `<div class="cmsg" id="cmsg">${words}</div>
+   <div class="wheel"><div class="shift"><button id="sm" aria-label="Minska">−</button><b id="sv"></b><button id="sp" aria-label="Öka">+</button></div><table id="wt"></table><p class="note" style="text-align:center;margin-top:6px">Övre raden: krypterad bokstav · nedre raden: klartext</p></div>
+   <div class="row"><button class="ghost" id="cpcheck">Kontrollera (+${PEN} s vid fel)</button></div><div id="cpmsg"></div><div id="cpdone"></div>`;
   const draw=()=>{const s=S.shift;$("sv").textContent=`Steg: ${s}`;
-    $("wt").innerHTML=`<tr>${[...ALPHA].map(a=>`<td>${a}</td>`).join("")}</tr><tr>${[...ALPHA].map((a,i)=>`<td>${ALPHA[(i-s+29)%29]}</td>`).join("")}</tr>`;
-    $("dec").textContent=[...CIPHER].map(ch=>{const i=ALPHA.indexOf(ch);return i<0?ch:ALPHA[(i-s+29)%29]}).join("")};
+    $("wt").innerHTML=`<tr>${[...ALPHA].map(a=>`<td>${a}</td>`).join("")}</tr><tr>${[...ALPHA].map((a,i)=>`<td>${ALPHA[(i-s+29)%29]}</td>`).join("")}</tr>`};
   $("sm").addEventListener("click",()=>{S.shift=(S.shift+28)%29;save();draw()});
   $("sp").addEventListener("click",()=>{S.shift=(S.shift+1)%29;save();draw()});
-  $("cf").addEventListener("submit",e=>{e.preventDefault();if(S.solved[3])return;const v=$("ci").value.trim().toUpperCase();
-    if(v==="2"||v==="TVÅ"){S.solved[3]=true;save();cpDone()}else{penalty();$("cpmsg").innerHTML=`<div class="msg bad">Inte rätt, +${PEN} s. Läs det avkodade meddelandet en gång till.</div>`}});
+  const box=$("cmsg"),inputs=()=>[...box.querySelectorAll("input")];
+  const move=(i,d)=>{const all=inputs(),pos=all.findIndex(x=>+x.dataset.i===i)+d;if(all[pos])all[pos].focus()};
+  box.addEventListener("input",e=>{const inp=e.target;if(S.solved[3])return;let v=inp.value.toUpperCase().replace(/[^A-ZÅÄÖ]/g,"").slice(-1);inp.value=v;S.cp[inp.dataset.i]=v;save();inp.parentElement.classList.remove("wrong");if(v)move(+inp.dataset.i,1);cpTry()});
+  box.addEventListener("keydown",e=>{const inp=e.target;if(!inp.dataset.i)return;if(e.key==="Backspace"&&!inp.value){e.preventDefault();move(+inp.dataset.i,-1)}});
+  $("cpcheck").addEventListener("click",()=>{if(S.solved[3])return;let wrong=0,empty=0;
+    inputs().forEach(x=>{const i=+x.dataset.i,v=S.cp[i];const bad=v&&v!==PLAIN[i];if(!v)empty++;if(bad)wrong++;x.parentElement.classList.toggle("wrong",!!bad)});
+    if(wrong)penalty();
+    $("cpmsg").innerHTML=`<div class="msg ${wrong?"bad":""}">${wrong?`${wrong} bokstäver är fel och har markerats i rött. +${PEN} s.`:empty?"Inga fel hittills. Fortsätt avkoda.":""}</div>`});
   draw();if(S.solved[3])cpDone();
 }
-function cpDone(){$("ci").value="2";$("ci").disabled=true;$("cpmsg").innerHTML=`<div class="msg ok">Meddelandet lyder: SIFFRAN ÄR TVÅ.</div>`;$("cpdone").innerHTML=found(3)+nextBtn();bindNext()}
+function cpTry(){if([...PLAIN].every((ch,i)=>ch===" "||S.cp[i]===ch)){S.solved[3]=true;save();cpDone()}}
+function cpDone(){$("cmsg").querySelectorAll("input").forEach(x=>{x.readOnly=true;x.blur();x.parentElement.classList.add("ok")});$("cpcheck").hidden=true;$("cpmsg").innerHTML=`<div class="msg ok">Meddelandet lyder: SIFFRAN DU SÖKER ÄR TVÅ.</div>`;$("cpdone").innerHTML=found(3)+nextBtn();bindNext();$("cpdone").scrollIntoView({behavior:"smooth",block:"nearest"})}
 
 /* ---------- 5 KODLÅS ---------- */
 let dials=[0,0,0,0];
