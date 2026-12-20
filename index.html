@@ -326,13 +326,16 @@ function sdDone(){$("pad").hidden=true;$("sdmsg").innerHTML=`<div class="msg ok"
 let qOpts=null;
 function qzRender(){
   if(S.solved[2]){$("stage").innerHTML=head("Frågesport","Frågesporten är klar","Bra jobbat!")+`<div id="qzdone"></div>`;qzDone();return}
-  const q=QUIZ[S.qi];qOpts=qOpts&&qOpts.q===S.qi?qOpts:{q:S.qi,o:sh([q[1],...q[2]])};
-  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Blandade frågor om allt mellan himmel och jord. Varje fel svar ger ${PEN} sekunders straff, men du får försöka igen.`)+
+  if(!S.qorder)S.qorder=sh(QUIZ.map((_,i)=>i));
+  const q=QUIZ[S.qorder[S.qi]];qOpts=qOpts&&qOpts.q===S.qi?qOpts:{q:S.qi,o:sh([q[1],...q[2]])};
+  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Blandade frågor om allt mellan himmel och jord. Svara rätt på alla i rad: ett enda fel svar ger ${PEN} sekunders straff och skickar dig tillbaka till fråga 1, med frågorna i ny ordning.`)+
    `<div class="qz"><div class="dots">${QUIZ.map((_,i)=>`<i class="${i<S.qi?"ok":i===S.qi?"on":""}"></i>`).join("")}</div><div class="q">${esc(q[0])}</div><div class="opts" id="qo">${qOpts.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div><div id="qzmsg"></div>`;
   $("qo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
     if(b.textContent===q[1]){b.classList.add("ok");$("qo").querySelectorAll("button").forEach(x=>x.disabled=true);
       setTimeout(()=>{S.qi++;if(S.qi>=QUIZ.length)S.solved[2]=true;save();qOpts=null;qzRender()},600)}
-    else{b.classList.add("bad");b.disabled=true;S.qmiss++;penalty();$("qzmsg").innerHTML=`<div class="msg bad">Fel svar, +${PEN} s. Försök igen.</div>`}});
+    else{b.classList.add("bad");$("qo").querySelectorAll("button").forEach(x=>x.disabled=true);S.qmiss++;penalty();
+      const back=S.qi>0;$("qzmsg").innerHTML=`<div class="msg bad">Fel svar! +${PEN} s${back?` och tillbaka till fråga 1.`:`. Frågorna blandas om.`}</div>`;
+      setTimeout(()=>{S.qi=0;S.qorder=sh(QUIZ.map((_,i)=>i));save();qOpts=null;qzRender()},1800)}});
 }
 function qzDone(){$("qzdone").innerHTML=found(2)+nextBtn();bindNext()}
 
