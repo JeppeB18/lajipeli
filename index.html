@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skattjakten</title>
-<meta name="claude:search" content="Digital skattjakt där spelaren löser fem stationer i tur och ordning: korsord, sudoku, frågesport, chiffer och ett kodlås. Varje station ger en siffra till kodlåset, och i slutet visas spelarens tid och ett grattismeddelande. Havsblå sjökortsstil med sandgul och korallröd accent, stigkarta över stationerna. Liknar ett escape room eller en tipspromenad.">
+<title>Julskattjakten</title>
+<meta name="claude:search" content="Digital julskattjakt för mobilen där spelaren löser fem stationer i tur och ordning: korsord, sudoku, frågesport, chiffer och ett kodlås. Varje station ger en siffra till kodlåset, och i slutet visas spelarens tid och ett grattismeddelande. Jultema med granskog, snöfall, rött och guld samt finländska jultraditioner i frågorna, stigkarta över stationerna. Liknar ett escape room eller en tipspromenad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef5f6,#071c22);--ink:light-dark(#0c2a33,#e6f1f2);--sea:#0f4c5c;--deep:#0a3540;--sand:#f4d58d;--coral:#e4572e;--card:light-dark(#fff,#0f2a32);--soft:light-dark(#f3f8f8,#14353e);--line:light-dark(#cfe0e2,#24474f);--mute:light-dark(#4e6a70,#93b3b8);--ok:#2a9d6f;--bad:#d64045}
+:root{color-scheme:light dark;--bg:light-dark(#eef3f0,#07150e);--ink:light-dark(#10261b,#e8f0eb);--sea:#14452f;--deep:#0c2e20;--sand:#f2c14e;--coral:#c8102e;--card:light-dark(#fff,#0f2619);--soft:light-dark(#f2f6f3,#163424);--line:light-dark(#d2e0d6,#25473a);--mute:light-dark(#4f6658,#9ab5a5);--ok:#2a8a5a;--bad:#c8102e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -27,20 +27,23 @@ header .in{max-width:760px;margin:0 auto;padding:16px 16px 18px;position:relativ
 .bar h1{font-size:26px;flex:1}
 .clock{font:700 22px Fredoka,sans-serif;background:rgba(0,0,0,.22);padding:4px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
 .pen{font-size:13px;color:var(--sand)}
-.trail{display:flex;align-items:center;margin-top:14px}
+.trail{display:flex;align-items:center;margin-top:14px;padding-bottom:22px}
 .trail .st{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#eaf6f7}
 .trail .st.done{background:var(--sand);border-color:var(--sand);color:var(--deep)}
-.trail .st.now{background:var(--coral);border-color:#fff;box-shadow:0 0 0 4px rgba(228,87,46,.35)}
+.trail .st.now{background:var(--coral);border-color:#fff;box-shadow:0 0 0 4px rgba(200,16,46,.4)}
 .trail i{flex:1;height:0;border-top:3px dashed rgba(255,255,255,.35);margin:0 4px}
 .trail i.done{border-top-color:var(--sand)}
 .trail .x{width:44px;height:44px;font-size:22px;background:transparent;border-style:dashed}
 .trail .x.done{background:var(--coral);border-color:var(--coral);border-style:solid}
-header svg{position:absolute;inset:auto 0 0 auto;height:100%;opacity:.18}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:46px;opacity:.9}
+header::before,header::after{content:"";position:absolute;inset:-120px 0 0;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 90px 70px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 150px 20px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 210px 90px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 270px 40px,#fff 50%,transparent 51%);background-size:300px 120px;opacity:.7;animation:snow 9s linear infinite}
+header::after{background-size:220px 110px;opacity:.45;animation-duration:14s}
+@keyframes snow{to{transform:translateY(120px)}}
 </style>
 <header>
-<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 90 Q40 70 80 90 T160 90 T240 90 T320 90 V120 H0Z" fill="#fff"/><path d="M0 105 Q40 85 80 105 T160 105 T240 105 T320 105 V120 H0Z" fill="#fff"/></svg>
+<svg viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 10 120 28 T240 26 T400 22 V46 H0Z" fill="light-dark(#eef3f0,#07150e)" style="fill:var(--bg)"/></svg>
 <div class="in">
-<div class="bar"><h1>Skattjakten</h1><span class="pen" id="pen"></span><span class="clock" id="clock">00:00</span></div>
+<div class="bar"><h1>Julskattjakten</h1><span class="pen" id="pen"></span><span class="clock" id="clock">00:00</span></div>
 <div class="trail" id="trail"></div>
 </div>
 </header>
@@ -72,12 +75,12 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 <main>
 <section class="card" id="intro">
 <div class="kick">5 stationer · 1 kodlås</div>
-<h2>Hitta skatten så snabbt du kan</h2>
-<p class="lead">Lös uppgifterna i tur och ordning. Varje station gömmer en siffra, och med alla siffror öppnar du skattkistans kodlås. Klockan går från start till mål.</p>
+<h2>Hjälp tomten hitta julklappen</h2>
+<p class="lead">Tomten har låst in den sista julklappen i en kista och glömt koden. Lös uppgifterna i tur och ordning: varje station gömmer en siffra, och med alla fyra öppnar du kistan. Klockan går från start till mål.</p>
 <ol class="steps">
 <li><b>1</b>Korsord</li><li><b>2</b>Sudoku</li><li><b>3</b>Frågesport</li><li><b>4</b>Chiffer</li><li><b>5</b>Kodlåset</li>
 </ol>
-<button class="go" id="startbtn">Starta skattjakten</button>
+<button class="go" id="startbtn">Starta julskattjakten</button>
 <p class="note" id="bestline"></p>
 </section>
 <section class="card" id="stage" hidden></section>
@@ -86,14 +89,14 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 .cw{display:grid;gap:3px;margin:0 auto;width:fit-content;touch-action:manipulation}
 .cw div{position:relative;width:var(--cs);height:var(--cs)}
 .cw .blk{background:transparent}
-.cw input{width:100%;height:100%;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;font:700 calc(var(--cs)*.5) Fredoka,sans-serif;text-transform:uppercase;padding:0;caret-color:transparent}
+.cw input{width:100%;height:100%;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;font:700 max(16px,calc(var(--cs)*.5)) Fredoka,sans-serif;text-transform:uppercase;padding:0;caret-color:transparent}
 .cw input:focus{outline:none}
 .cw .hl input{background:color-mix(in srgb,var(--sand) 45%,var(--card))}
 .cw .cur input{border-color:var(--coral);background:color-mix(in srgb,var(--sand) 75%,var(--card))}
 .cw .wrong input{color:var(--bad);border-color:var(--bad)}
 .cw .solved input{background:color-mix(in srgb,var(--ok) 20%,var(--card));border-color:var(--ok)}
 .cw small{position:absolute;left:3px;top:1px;font-size:9px;font-weight:600;color:var(--mute);pointer-events:none;line-height:1}
-.clue{min-height:52px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--sea);color:#fff;font-weight:600}
+.clue{position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.15);min-height:52px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--sea);color:#fff;font-weight:600}
 .clue span{color:var(--sand);margin-right:6px}
 .clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
 .clues h3{font-size:16px;margin-bottom:6px}
@@ -121,6 +124,7 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 <style>
 .qz .q{font-size:clamp(22px,5vw,28px);font-weight:600;margin:6px 0 14px;line-height:1.25}
 .qz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qz .opts button{min-height:56px}
 .qz .opts button{background:var(--soft);border-color:var(--line);font-weight:600;padding:12px}
 .qz .opts button:hover:not(:disabled){border-color:var(--coral)}
 .qz .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -173,19 +177,19 @@ canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 
 <script>
 {
-const CROSS={"h": 10, "w": 9, "words": [{"n": 1, "r": 0, "c": 2, "d": "D", "w": "ÖKEN", "clue": "Torrt landskap med mycket sand"}, {"n": 2, "r": 1, "c": 2, "d": "A", "w": "KOMPASS", "clue": "Pekar alltid mot norr"}, {"n": 3, "r": 1, "c": 5, "d": "D", "w": "PIRAT", "clue": "Sjörövare"}, {"n": 4, "r": 1, "c": 8, "d": "D", "w": "SPADE", "clue": "Behövs när man ska gräva"}, {"n": 5, "r": 3, "c": 1, "d": "A", "w": "ANKARE", "clue": "Håller fartyget på plats"}, {"n": 6, "r": 5, "c": 2, "d": "A", "w": "KISTA", "clue": "Skatten ligger ofta i en sådan"}, {"n": 7, "r": 5, "c": 4, "d": "D", "w": "SKATT", "clue": "Det man letar efter i en skattjakt"}, {"n": 8, "r": 6, "c": 7, "d": "D", "w": "GULD", "clue": "Gul ädelmetall"}, {"n": 9, "r": 7, "c": 0, "d": "A", "w": "KARTA", "clue": "Visar vägen till målet"}, {"n": 10, "r": 9, "c": 1, "d": "A", "w": "LEDTRÅD", "clue": "Hjälper dig att lösa gåtan"}]};
+const CROSS={"h": 11, "w": 10, "words": [{"n": 1, "r": 0, "c": 1, "d": "D", "w": "TOMTE", "clue": "Kommer med julklapparna"}, {"n": 2, "r": 0, "c": 3, "d": "A", "w": "BASTU", "clue": "Många finländare badar den på julafton"}, {"n": 3, "r": 0, "c": 5, "d": "D", "w": "STJÄRNA", "clue": "Sitter i toppen av granen"}, {"n": 4, "r": 2, "c": 4, "d": "A", "w": "LJUS", "clue": "Tänds i adventsljusstaken"}, {"n": 5, "r": 3, "c": 8, "d": "D", "w": "SKINKA", "clue": "Huvudrätten på det finländska julbordet"}, {"n": 6, "r": 4, "c": 0, "d": "A", "w": "PEPPARKAKA", "clue": "Kryddig kaka som bakas till jul"}, {"n": 7, "r": 6, "c": 0, "d": "A", "w": "JULGRAN", "clue": "Granen som pyntas inomhus"}, {"n": 8, "r": 6, "c": 3, "d": "D", "w": "GLÖGG", "clue": "Varm kryddad dryck"}, {"n": 9, "r": 8, "c": 1, "d": "A", "w": "SNÖ", "clue": "Vit och kall, faller från himlen"}, {"n": 10, "r": 8, "c": 5, "d": "A", "w": "RENAR", "clue": "Drar tomtens släde"}]};
 const SUD={"p": [[0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 2, 5], [3, 2, 4, 0, 5, 6], [5, 0, 1, 0, 0, 2], [0, 0, 5, 2, 3, 0], [0, 1, 0, 0, 0, 4]], "s": [[4, 5, 2, 6, 1, 3], [1, 3, 6, 4, 2, 5], [3, 2, 4, 1, 5, 6], [5, 6, 1, 3, 4, 2], [6, 4, 5, 2, 3, 1], [2, 1, 3, 5, 6, 4]]};
-const GOLD=[3,1];
+const GOLD=[0,0];
 const QUIZ=[
- ["Vad heter Finlands huvudstad på svenska?","Helsingfors",["Åbo","Tammerfors","Uleåborg"]],
- ["Hur många ben har en spindel?","8",["6","10","12"]],
- ["Vilket är jordens största hav?","Stilla havet",["Atlanten","Indiska oceanen","Norra ishavet"]],
- ["Vilket år landade människan första gången på månen?","1969",["1959","1965","1972"]],
- ["Vilket kemiskt tecken har guld?","Au",["Ag","Gd","Go"]],
- ["Vilken planet kallas den röda planeten?","Mars",["Venus","Jupiter","Merkurius"]]];
+ ["Var bor Joulupukki enligt finländsk tradition?","Korvatunturi",["Kebnekaise","Halti","Saana"]],
+ ["I vilken stad utlyses julfreden i Finland?","Åbo",["Helsingfors","Borgå","Vasa"]],
+ ["I vilken stad ligger Jultomtens by vid polcirkeln?","Rovaniemi",["Kittilä","Uleåborg","Kuopio"]],
+ ["Vilket datum firas Lucia?","13 december",["6 december","1 december","24 december"]],
+ ["Vilken av dessa lådor görs på kålrot?","Kålrotslåda",["Morotslåda","Potatislåda","Leverlåda"]],
+ ["Vilken dag firar Finland självständighetsdagen?","6 december",["13 december","1 maj","24 juni"]]];
 const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
-const CIPHER="VLIIUDQ BU AWWD";
-const CODE=[3,SUD.s[GOLD[0]][GOLD[1]],1,8];
+const CIPHER="VLIIUDQ BU WYA";
+const CODE=[2,SUD.s[GOLD[0]][GOLD[1]],1,2];
 const STATIONS=["Korsord","Sudoku","Frågesport","Chiffer","Kodlåset"];
 const PEN=15;
 const $=id=>document.getElementById(id);
@@ -194,16 +198,16 @@ const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|
 const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):String(m).padStart(2,"0"))+":"+String(x).padStart(2,"0")};
 let S={};
 const blank=()=>({stage:-1,start:0,end:0,pen:0,cw:{},sd:null,qi:0,qmiss:0,shift:0,solved:[false,false,false,false]});
-try{S=Object.assign(blank(),JSON.parse(localStorage.getItem("skattjakt")||"{}"))}catch(e){S=blank()}
-let best=null;try{best=+localStorage.getItem("skattjakt-best")||null}catch(e){}
-const save=()=>{try{localStorage.setItem("skattjakt",JSON.stringify(S))}catch(e){}};
+try{S=Object.assign(blank(),JSON.parse(localStorage.getItem("julskattjakt")||"{}"))}catch(e){S=blank()}
+let best=null;try{best=+localStorage.getItem("julskattjakt-best")||null}catch(e){}
+const save=()=>{try{localStorage.setItem("julskattjakt",JSON.stringify(S))}catch(e){}};
 const elapsed=()=>((S.end||Date.now())-S.start)+S.pen*1000;
 function tick(){if(S.stage>=0)$("clock").textContent=fmt(elapsed());$("pen").textContent=S.pen?`+${S.pen} s straff`:""}
 setInterval(tick,500);
 function trail(){
   let h="";for(let i=0;i<5;i++){const cls=i<S.stage||S.stage===5?"done":i===S.stage?"now":"";
     if(i)h+=`<i class="${i<=S.stage?"done":""}"></i>`;
-    h+=`<span class="st ${i===4?"x ":""}${cls}" title="${STATIONS[i]}">${i===4?"✕":i+1}</span>`}
+    h+=`<span class="st ${i===4?"x ":""}${cls}" title="${STATIONS[i]}">${i===4?"★":i+1}</span>`}
   $("trail").innerHTML=h;
 }
 function penalty(){S.pen+=PEN;save();tick()}
@@ -217,7 +221,7 @@ const cells={};CROSS.words.forEach((w,wi)=>{for(let i=0;i<w.w.length;i++){const 
 let cur={k:null,wi:0};
 function cwRender(){
   const solved=S.solved[0];
-  const cs=`min(36px, calc((min(100vw, 760px) - 80px) / ${CROSS.w}))`;
+  const cs=`min(36px, calc((min(100vw, 760px) - 62px) / ${CROSS.w} - 3px))`;
   let g=`<div class="cw" id="cw" style="--cs:${cs};grid-template-columns:repeat(${CROSS.w},var(--cs))">`;
   const nums={};CROSS.words.forEach(w=>nums[w.r+","+w.c]=w.n);
   for(let r=0;r<CROSS.h;r++)for(let c=0;c<CROSS.w;c++){const k=r+","+c;
@@ -225,7 +229,7 @@ function cwRender(){
     g+=`<div data-k="${k}">${nums[k]?`<small>${nums[k]}</small>`:""}<input maxlength="2" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Ruta" data-k="${k}" value="${esc(S.cw[k]||"")}" ${solved?"readonly":""}></div>`}
   g+=`</div>`;
   const list=d=>CROSS.words.map((w,i)=>[w,i]).filter(([w])=>w.d===d).map(([w,i])=>`<li data-wi="${i}"><b>${w.n}</b>${esc(w.clue)} (${w.w.length})</li>`).join("");
-  $("stage").innerHTML=head("Korsord","Lös korsordet","Tryck på en ruta och skriv. Tryck igen på samma ruta för att byta riktning. Alla ord har med skattjakter att göra.")+
+  $("stage").innerHTML=head("Korsord","Lös korsordet","Tryck på en ruta och skriv. Tryck igen på samma ruta för att byta riktning. Alla ord har med julen att göra.")+
    `<div class="clue" id="clue"></div>${g}<div class="clues"><div><h3>Vågrätt</h3><ol>${list("A")}</ol></div><div><h3>Lodrätt</h3><ol>${list("D")}</ol></div></div>
    <div class="row" style="margin-top:14px"><button class="ghost" id="cwcheck">Kontrollera</button></div><div id="cwmsg"></div><div id="cwdone"></div>`;
   const cw=$("cw");
@@ -261,7 +265,7 @@ function cwCheck(show){
 function cwDone(){
   $("cw").querySelectorAll("div[data-k]").forEach(d=>{d.classList.remove("hl","cur","wrong");d.classList.add("solved")});
   $("cw").querySelectorAll("input").forEach(i=>{i.readOnly=true;i.blur()});
-  $("clue").innerHTML="<span>Klart!</span>Korsordet är löst.";$("cwmsg").innerHTML="";$("cwcheck").hidden=true;
+  $("clue").innerHTML="<span>Klart!</span>Korsordet är löst.";$("clue").style.position="static";$("cwmsg").innerHTML="";$("cwcheck").hidden=true;
   $("stage").querySelectorAll(".clues li").forEach(li=>{li.classList.add("ok");li.classList.remove("on")});
   $("cwdone").innerHTML=found(0)+nextBtn();bindNext();$("cwdone").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -270,7 +274,7 @@ function cwDone(){
 let sel=null;
 function sdRender(){
   if(!S.sd)S.sd=SUD.p.map(r=>r.slice());
-  $("stage").innerHTML=head("Sudoku","Fyll i sudokut","Varje rad, kolumn och ruta med 2 × 3 fält ska innehålla siffrorna 1–6 exakt en gång. Siffran i den korallröda rutan är nästa siffra till kodlåset.")+
+  $("stage").innerHTML=head("Sudoku","Fyll i sudokut","Varje rad, kolumn och ruta med 2 × 3 fält ska innehålla siffrorna 1–6 exakt en gång. Siffran i den röda rutan är nästa siffra till kodlåset.")+
    `<div class="sd" id="sd"></div><div class="pad" id="pad">${[1,2,3,4,5,6].map(n=>`<button data-n="${n}">${n}</button>`).join("")}<button data-n="0">Sudda</button></div><div id="sdmsg"></div><div id="sddone"></div>`;
   $("sd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||S.solved[1])return;sel=[+b.dataset.r,+b.dataset.c];sdDraw()});
   $("pad").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sdSet(+b.dataset.n)});
@@ -292,14 +296,14 @@ function sdSet(n){if(!sel||S.solved[1])return;const [r,c]=sel;if(SUD.p[r][c])ret
   if(S.sd.every((row,r)=>row.every((v,c)=>v===SUD.s[r][c]))){S.solved[1]=true;save();sel=null;sdDraw();sdDone()}
   else if(S.sd.every(row=>row.every(v=>v)))$("sdmsg").innerHTML=`<div class="msg bad">Alla rutor är ifyllda, men någon siffra krockar. Röda siffror bryter mot reglerna.</div>`;
   else $("sdmsg").innerHTML="";}
-function sdDone(){$("pad").hidden=true;$("sdmsg").innerHTML=`<div class="msg ok">Sudokut är löst! Titta på den korallröda rutan.</div>`;$("sddone").innerHTML=found(1)+nextBtn();bindNext()}
+function sdDone(){$("pad").hidden=true;$("sdmsg").innerHTML=`<div class="msg ok">Sudokut är löst! Titta på den röda rutan.</div>`;$("sddone").innerHTML=found(1)+nextBtn();bindNext()}
 
 /* ---------- 3 FRÅGESPORT ---------- */
 let qOpts=null;
 function qzRender(){
   if(S.solved[2]){$("stage").innerHTML=head("Frågesport","Frågesporten är klar","Bra jobbat!")+`<div id="qzdone"></div>`;qzDone();return}
   const q=QUIZ[S.qi];qOpts=qOpts&&qOpts.q===S.qi?qOpts:{q:S.qi,o:sh([q[1],...q[2]])};
-  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Svara rätt på alla frågor. Varje fel svar ger ${PEN} sekunders straff, men du får försöka igen.`)+
+  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Frågor om julen i Finland. Varje fel svar ger ${PEN} sekunders straff, men du får försöka igen.`)+
    `<div class="qz"><div class="dots">${QUIZ.map((_,i)=>`<i class="${i<S.qi?"ok":i===S.qi?"on":""}"></i>`).join("")}</div><div class="q">${esc(q[0])}</div><div class="opts" id="qo">${qOpts.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div><div id="qzmsg"></div>`;
   $("qo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
     if(b.textContent===q[1]){b.classList.add("ok");$("qo").querySelectorAll("button").forEach(x=>x.disabled=true);
@@ -321,15 +325,15 @@ function cpRender(){
   $("sm").addEventListener("click",()=>{S.shift=(S.shift+28)%29;save();draw()});
   $("sp").addEventListener("click",()=>{S.shift=(S.shift+1)%29;save();draw()});
   $("cf").addEventListener("submit",e=>{e.preventDefault();if(S.solved[3])return;const v=$("ci").value.trim().toUpperCase();
-    if(v==="8"||v==="ÅTTA"){S.solved[3]=true;save();cpDone()}else{penalty();$("cpmsg").innerHTML=`<div class="msg bad">Inte rätt, +${PEN} s. Läs det avkodade meddelandet en gång till.</div>`}});
+    if(v==="2"||v==="TVÅ"){S.solved[3]=true;save();cpDone()}else{penalty();$("cpmsg").innerHTML=`<div class="msg bad">Inte rätt, +${PEN} s. Läs det avkodade meddelandet en gång till.</div>`}});
   draw();if(S.solved[3])cpDone();
 }
-function cpDone(){$("ci").value="8";$("ci").disabled=true;$("cpmsg").innerHTML=`<div class="msg ok">Meddelandet lyder: SIFFRAN ÄR ÅTTA.</div>`;$("cpdone").innerHTML=found(3)+nextBtn();bindNext()}
+function cpDone(){$("ci").value="2";$("ci").disabled=true;$("cpmsg").innerHTML=`<div class="msg ok">Meddelandet lyder: SIFFRAN ÄR TVÅ.</div>`;$("cpdone").innerHTML=found(3)+nextBtn();bindNext()}
 
 /* ---------- 5 KODLÅS ---------- */
 let dials=[0,0,0,0];
 function lkRender(){
-  $("stage").innerHTML=head("Kodlås","Öppna skattkistan","Ställ in de fyra siffrorna du hittat, i stationernas ordning. Fel kod ger "+PEN+" sekunders straff.")+
+  $("stage").innerHTML=head("Kodlås","Öppna skattkistan","Ställ in de fyra siffrorna du hittat, i stationernas ordning. Fel kod ger "+PEN+" sekunders straff. Psst: koden är ett datum som alla barn väntar på.")+
    `<div class="bag" id="bag">${STATIONS.slice(0,4).map((n,i)=>`<button data-i="${i}" ${S.rev&&S.rev[i]?"disabled":""}>${i+1}. ${n}<b>${S.rev&&S.rev[i]?CODE[i]:"?"}</b></button>`).join("")}</div>
    <div class="lock" id="lock">${dials.map((d,i)=>`<div class="dial"><button data-i="${i}" data-d="1" aria-label="Siffra ${i+1} upp">▲</button><b id="d${i}">${d}</b><button data-i="${i}" data-d="-1" aria-label="Siffra ${i+1} ner">▼</button></div>`).join("")}</div>
    <button class="go" id="open">Öppna kistan</button><div id="lkmsg"></div>
@@ -344,11 +348,11 @@ function lkRender(){
 /* ---------- MÅL ---------- */
 function winRender(){
   const t=elapsed();let newBest=false;
-  if(!S.recorded){S.recorded=true;if(!best||t<best){best=t;newBest=true;try{localStorage.setItem("skattjakt-best",String(t))}catch(e){}}save()}
+  if(!S.recorded){S.recorded=true;if(!best||t<best){best=t;newBest=true;try{localStorage.setItem("julskattjakt-best",String(t))}catch(e){}}save()}
   const mins=Math.max(1,Math.round((S.end-S.start)/60000));
   $("stage").innerHTML=`<div class="win">
-   <svg class="chest" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="140" rx="80" ry="8" fill="#000" opacity=".15"/><path d="M30 70 Q30 30 100 30 Q170 30 170 70Z" fill="#a0522d"/><path d="M38 66 Q40 40 100 40 Q160 40 162 66" fill="none" stroke="#7a3d1f" stroke-width="4"/><circle cx="70" cy="62" r="10" fill="#f4d58d"/><circle cx="100" cy="56" r="12" fill="#ffd34d"/><circle cx="130" cy="62" r="10" fill="#f4d58d"/><circle cx="86" cy="66" r="8" fill="#ffe082"/><circle cx="116" cy="66" r="8" fill="#ffe082"/><rect x="30" y="70" width="140" height="64" rx="6" fill="#b5652f"/><rect x="30" y="70" width="140" height="10" fill="#7a3d1f"/><rect x="88" y="88" width="24" height="28" rx="4" fill="#f4d58d"/><circle cx="100" cy="100" r="4" fill="#7a3d1f"/><rect x="40" y="80" width="8" height="54" fill="#7a3d1f"/><rect x="152" y="80" width="8" height="54" fill="#7a3d1f"/></svg>
-   <h2>Grattis, du hittade skatten!</h2><p class="sub">${newBest?"Nytt personligt rekord!":"Din tid från start till mål:"}</p>
+   <svg class="chest" viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="160" rx="78" ry="8" fill="#000" opacity=".15"/><rect x="34" y="70" width="132" height="86" rx="8" fill="#c8102e"/><rect x="26" y="52" width="148" height="26" rx="6" fill="#a50d26"/><rect x="90" y="52" width="20" height="104" fill="#f2c14e"/><path d="M100 52 C80 20 50 28 62 46 C70 56 92 54 100 52Z" fill="#f2c14e"/><path d="M100 52 C120 20 150 28 138 46 C130 56 108 54 100 52Z" fill="#f2c14e"/><circle cx="100" cy="50" r="7" fill="#d9a520"/><g fill="#fff" opacity=".9"><circle cx="50" cy="100" r="3"/><circle cx="66" cy="128" r="2.5"/><circle cx="140" cy="96" r="3"/><circle cx="150" cy="134" r="2.5"/><circle cx="128" cy="120" r="2"/><circle cx="58" cy="146" r="2"/></g></svg>
+   <h2>God jul! Du hittade julklappen!</h2><p class="sub" style="margin-top:6px">Tomten tackar för hjälpen.</p><p class="sub">${newBest?"Nytt personligt rekord!":"Din tid från start till mål:"}</p>
    <div class="time">${fmt(t)}</div>
    <div class="stats" style="margin-top:14px"><div><b>${fmt(S.end-S.start)}</b><span>speltid</span></div><div><b>+${S.pen} s</b><span>straff</span></div><div><b>${best?fmt(best):"–"}</b><span>bästa tid</span></div></div>
    <button class="go" id="again">Spela igen</button></div>`;
@@ -358,9 +362,9 @@ function winRender(){
 function confetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const cv=$("conf"),x=cv.getContext("2d");cv.hidden=false;const W=cv.width=innerWidth,H=cv.height=innerHeight;
-  const cols=["#e4572e","#f4d58d","#2a9d6f","#0f4c5c","#ffd34d"];
+  const cols=["#c8102e","#f2c14e","#2a8a5a","#ffffff","#e8eef0"];
   const P=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6,a:Math.random()*6,c:cols[Math.random()*5|0]}));
-  let f=0;(function loop(){x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-4,-2,8+p.r,4);x.restore()}
+  let f=0;(function loop(){x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;if(p.r>3){x.beginPath();x.arc(0,0,3+p.r/2,0,7);x.fill()}else x.fillRect(-4,-2,8+p.r,4);x.restore()}
     if(++f<240)requestAnimationFrame(loop);else cv.hidden=true})();
 }
 
