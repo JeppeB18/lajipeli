@@ -1,14 +1,13 @@
-# Lajintuntemus – metsästäjätutkinto
+# Skattjakten
 
-Harjoituspeli metsästäjätutkinnon lajintuntemusosioon. Staattinen sivu: `index.html` ja kuvat kansiossa `img/`. Ei build-vaihetta eikä riippuvuuksia.
+En digital skattjakt i webbläsaren. Spelaren löser fem stationer i tur och ordning, och varje station ger en siffra till kodlåset på slutet:
 
-Pelimuodot:
+1. **Korsord** – tio ord på skattjaktstema
+2. **Sudoku** – 6 × 6, siffran i den markerade rutan är nästa kodsiffra
+3. **Frågesport** – sex frågor, fel svar ger 15 s straff
+4. **Chiffer** – knäck ett Caesarchiffer med chifferhjulet
+5. **Kodlåset** – öppna skattkistan med de fyra siffrorna
 
-- **Kuvat**: tunnista laji valokuvasta (3/2/1 p)
-- **Vihjeet**: tunnista laji vähitellen paljastuvista vihjeistä
-- **Pikavisa**: faktakysymyksiä lajien biologiasta
-- **Sekoitus**: kaikkia edellisiä
+I mål visas spelarens tid (inklusive straff) och ett grattismeddelande. Framstegen sparas i webbläsaren, så sidan kan laddas om mitt i spelet.
 
-Paikallinen esikatselu: `npx serve .` tai avaa `index.html` selaimessa.
-
-Kuvat: Wikimedia Commons, tekijät ja lisenssit tiedostossa [CREDITS.md](CREDITS.md). Metsästysajat ja rauhoitukset eivät sisälly peliin – tarkista ne osoitteesta riista.fi.
+Statisk sida: allt finns i `index.html`, utan byggsteg eller beroenden.

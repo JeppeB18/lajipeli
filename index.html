@@ -1,486 +1,383 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lajipeli</title>
-<meta name="claude:search" content="Harjoitussovellus metsästäjätutkinnon lajintuntemusosioon: lajintunnistus valokuvista ja vihjeistä, pikavisa lajien biologiasta sekä lajikohtainen tilasto, joka näyttää heikoimmat lajit. Tummanvihreä metsäteema ja oranssi huomioväri, pelimuotokortit, virheiden kertaus ja kuvien suurennus. Muistuttaa tietovisaa tai muistikortteja.">
+<title>Skattjakten</title>
+<meta name="claude:search" content="Digital skattjakt där spelaren löser fem stationer i tur och ordning: korsord, sudoku, frågesport, chiffer och ett kodlås. Varje station ger en siffra till kodlåset, och i slutet visas spelarens tid och ett grattismeddelande. Havsblå sjökortsstil med sandgul och korallröd accent, stigkarta över stationerna. Liknar ett escape room eller en tipspromenad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#0e1a14);--ink:light-dark(#14211a,#e9efe9);--deep:#173a2a;--card:light-dark(#fff,#16261d);--soft:light-dark(#f7f6f1,#1c2f24);--line:light-dark(#d9dccf,#2a3d32);--acc:#ff6a13;--accink:light-dark(#b8460a,#ff8a45);--ok:#2f8f4e;--bad:#c8372d;--mute:light-dark(#5b665e,#9fb0a5)}
+:root{color-scheme:light dark;--bg:light-dark(#eef5f6,#071c22);--ink:light-dark(#0c2a33,#e6f1f2);--sea:#0f4c5c;--deep:#0a3540;--sand:#f4d58d;--coral:#e4572e;--card:light-dark(#fff,#0f2a32);--soft:light-dark(#f3f8f8,#14353e);--line:light-dark(#cfe0e2,#24474f);--mute:light-dark(#4e6a70,#93b3b8);--ok:#2a9d6f;--bad:#d64045}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3,.f{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.1;margin:0;font-weight:700}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;color:inherit;background:none}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-      <meta name="description" content="Lajipeli" />
-      <meta name="robots" content="noindex,nofollow" />
-      <meta property="og:title" content="Lajipeli" />
-      <meta property="og:description" content="Lajipeli" />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Lajipeli" />
-      <link rel="canonical" href="https://p2h6hpykyihldopu7rfdbba5.harborweb.eu" />
-      <meta property="og:url" content="https://p2h6hpykyihldopu7rfdbba5.harborweb.eu" />
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:title" content="Lajipeli" />
-      <meta name="twitter:description" content="Lajipeli" />
-      <script id="harbor-jsonld-website" type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Lajipeli",
-  "url": "https://p2h6hpykyihldopu7rfdbba5.harborweb.eu"
-}
-  </script>
 </head>
 <body>
 <style>
-header{background:var(--deep);color:#f3f1ea;padding:22px 16px 24px;position:relative;overflow:hidden;transition:padding .2s}
-header .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
-header h1{font-size:clamp(34px,8vw,50px);font-weight:800}
-header p{margin:6px 0 0;color:#bcd0c2;max-width:50ch}
-header svg{position:absolute;right:-10px;bottom:0;height:100%;opacity:.35}
-.stats{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:#bcd0c2}
-.stats b{color:#fff;font-size:18px;margin-left:4px}
-body.playing header{padding:10px 16px}
-body.playing header h1{font-size:24px}
-body.playing header p,body.playing .stats{display:none}
+header{background:var(--sea);color:#eaf6f7;position:relative;overflow:hidden}
+header .in{max-width:760px;margin:0 auto;padding:16px 16px 18px;position:relative;z-index:1}
+.bar{display:flex;align-items:center;gap:12px}
+.bar h1{font-size:26px;flex:1}
+.clock{font:700 22px Fredoka,sans-serif;background:rgba(0,0,0,.22);padding:4px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
+.pen{font-size:13px;color:var(--sand)}
+.trail{display:flex;align-items:center;margin-top:14px}
+.trail .st{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#eaf6f7}
+.trail .st.done{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.trail .st.now{background:var(--coral);border-color:#fff;box-shadow:0 0 0 4px rgba(228,87,46,.35)}
+.trail i{flex:1;height:0;border-top:3px dashed rgba(255,255,255,.35);margin:0 4px}
+.trail i.done{border-top-color:var(--sand)}
+.trail .x{width:44px;height:44px;font-size:22px;background:transparent;border-style:dashed}
+.trail .x.done{background:var(--coral);border-color:var(--coral);border-style:solid}
+header svg{position:absolute;inset:auto 0 0 auto;height:100%;opacity:.18}
 </style>
 <header>
-<svg viewBox="0 0 200 120" aria-hidden="true"><g fill="#0b2418"><path d="M30 120 50 20 70 120Z"/><path d="M70 120 95 0 120 120Z"/><path d="M115 120 140 30 165 120Z"/><path d="M150 120 175 15 200 120Z"/></g></svg>
+<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 90 Q40 70 80 90 T160 90 T240 90 T320 90 V120 H0Z" fill="#fff"/><path d="M0 105 Q40 85 80 105 T160 105 T240 105 T320 105 V120 H0Z" fill="#fff"/></svg>
 <div class="in">
-<h1>Metsästäjätutkinto</h1>
-<p>Harjoittele tutkinnon lajintuntemusosiota: tunnista riistalajit ja niiden näköislajit kuvista ja vihjeistä.</p>
-<div class="stats"><span>Pelattu<b id="played">0</b></span></div>
+<div class="bar"><h1>Skattjakten</h1><span class="pen" id="pen"></span><span class="clock" id="clock">00:00</span></div>
+<div class="trail" id="trail"></div>
 </div>
 </header>
 
 <style>
-main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 8px}
-.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
-.modes button{display:grid;gap:2px;text-align:left;padding:12px 14px;background:var(--soft);border-color:var(--line);align-content:start}
-.modes button b{font-size:17px}
-.modes button span{font-size:13px;color:var(--mute);line-height:1.35}
-.modes button em{font-style:normal;font-size:12px;font-weight:600;color:var(--accink);margin-top:4px}
-.modes button:hover{border-color:var(--mute)}
-.modes button[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff4ec,#2a2116)}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{border-color:var(--line);padding:8px 16px;flex:1 1 auto;background:var(--soft)}
-.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
-.go{background:var(--acc);color:#1a0d04;font-weight:600;padding:12px 22px;width:100%;font-size:18px}
-.go:hover{filter:brightness(1.07)}
-.ghost{border-color:var(--line);padding:10px 16px;width:100%}
+main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.kick{font-size:13px;font-weight:600;color:var(--coral);margin-bottom:4px}
+.card h2{font-size:clamp(28px,6vw,38px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:60ch}
+.go{background:var(--coral);color:#fff;font-weight:600;font-size:18px;padding:12px 22px;width:100%}
+.go:hover{filter:brightness(1.06)}
+.go:disabled{opacity:.5;cursor:default}
+.ghost{border-color:var(--line);padding:10px 16px}
 .ghost:hover{border-color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin:14px 0 0}
-.startrow{margin-top:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:600}
+.msg.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:light-dark(#17664a,#7fe0b8)}
+.msg.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:light-dark(#9c2226,#ff9a9d)}
+.found{margin-top:16px;padding:16px;border-radius:16px;background:var(--sand);color:var(--deep);display:flex;align-items:center;gap:14px;animation:pop .4s}
+.found b{font:700 46px/1 Fredoka,sans-serif;background:var(--deep);color:var(--sand);border-radius:12px;padding:6px 16px}
+.found p{margin:0}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.steps li b{width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;flex:none}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
 <main>
-<section class="panel" id="menu">
-<h2 class="big" style="font-size:30px">Valitse harjoitus</h2>
-<div class="lbl">Pelimuoto</div>
-<div class="modes" id="mode"></div>
-<div id="grprow"><div class="lbl">Lajiryhmä</div>
-<div class="seg" id="grp"><button data-v="all">Kaikki</button><button data-v="n">Nisäkkäät</button><button data-v="l">Linnut</button></div></div>
-<div id="lenrow"><div class="lbl">Kysymyksiä</div>
-<div class="seg" id="len"><button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div></div>
-<p class="note" id="modenote"></p>
-<div class="startrow"><button class="go" id="start">Aloita</button><button class="ghost" id="openstat" style="margin-top:8px">Lajitilasto</button></div>
+<section class="card" id="intro">
+<div class="kick">5 stationer · 1 kodlås</div>
+<h2>Hitta skatten så snabbt du kan</h2>
+<p class="lead">Lös uppgifterna i tur och ordning. Varje station gömmer en siffra, och med alla siffror öppnar du skattkistans kodlås. Klockan går från start till mål.</p>
+<ol class="steps">
+<li><b>1</b>Korsord</li><li><b>2</b>Sudoku</li><li><b>3</b>Frågesport</li><li><b>4</b>Chiffer</li><li><b>5</b>Kodlåset</li>
+</ol>
+<button class="go" id="startbtn">Starta skattjakten</button>
+<p class="note" id="bestline"></p>
 </section>
+<section class="card" id="stage" hidden></section>
 
 <style>
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--mute)}
-.top .quit{min-height:36px;padding:4px 12px;border-color:var(--line);font-size:14px}
-.top .quit.arm{border-color:var(--bad);color:var(--bad)}
-.top .sp{flex:1}
-.top b{color:var(--ink)}
-.streak{color:var(--accink);font-weight:600}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accink);margin-bottom:6px}
-.q{font-size:clamp(22px,5.2vw,30px);font-weight:600;line-height:1.25;margin-bottom:14px}
-.clues{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
-.clues li{background:var(--soft);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 10px 10px 0;animation:in .3s}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.pic{position:relative;background:#0b1a12;border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin-bottom:10px}
-.pic img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
-.pic .zoom{position:absolute;right:8px;bottom:8px;min-height:36px;padding:4px 10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;border-radius:999px}
-.thumbs{display:flex;gap:6px;margin:0 0 12px}
-.thumbs button{padding:0;width:64px;height:48px;min-height:0;overflow:hidden;border-color:var(--line);background:#0b1a12}
-.thumbs button[aria-pressed=true]{border-color:var(--acc)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opts.long{grid-template-columns:minmax(0,1fr)}
-.opts button{position:relative;background:var(--soft);border-color:var(--line);padding:10px 12px;font-weight:600;text-align:center;line-height:1.3}
-.opts.long button{text-align:left;padding-left:44px}
-.opts button kbd{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;display:none}
-.opts.long button kbd{display:inline-block}
-@media (hover:hover){.opts:not(.long) button{padding-left:36px}.opts button kbd{display:inline-block}.opts button:hover:not(:disabled){border-color:var(--acc)}}
-.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
-.opts button.ok kbd,.opts button.bad kbd{color:#fff;border-color:rgba(255,255,255,.5)}
-.opts button:disabled:not(.ok):not(.bad){opacity:.55}
-.more{border-color:var(--line);padding:8px 14px;margin-top:10px;font-size:15px}
-.more:hover{border-color:var(--mute)}
-.fb{margin-top:14px;padding:14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--ok);animation:in .25s}
-.fb.no{border-left-color:var(--bad)}
-.fb h3{margin:0 0 4px;font-size:17px}
-.fb p{margin:4px 0 0}
-.fb ul{margin:6px 0 0;padding-left:18px;font-size:15px}
-.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0 4px;padding-bottom:4px}
-.gal figure{flex:0 0 min(78%,300px);margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0b1a12;cursor:zoom-in}
-.gal figcaption{font-size:12px;color:var(--mute);line-height:1.35;margin-top:4px}
-.gal a{color:inherit}
-.nextbar{position:sticky;bottom:0;margin:14px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 18px 18px}
-.next{background:var(--deep);color:#fff;padding:10px 20px;width:100%;font-weight:600}
-.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:6px;display:none}
-@media (hover:hover) and (min-width:700px){.hint{display:block}}
+.cw{display:grid;gap:3px;margin:0 auto;width:fit-content;touch-action:manipulation}
+.cw div{position:relative;width:var(--cs);height:var(--cs)}
+.cw .blk{background:transparent}
+.cw input{width:100%;height:100%;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;font:700 calc(var(--cs)*.5) Fredoka,sans-serif;text-transform:uppercase;padding:0;caret-color:transparent}
+.cw input:focus{outline:none}
+.cw .hl input{background:color-mix(in srgb,var(--sand) 45%,var(--card))}
+.cw .cur input{border-color:var(--coral);background:color-mix(in srgb,var(--sand) 75%,var(--card))}
+.cw .wrong input{color:var(--bad);border-color:var(--bad)}
+.cw .solved input{background:color-mix(in srgb,var(--ok) 20%,var(--card));border-color:var(--ok)}
+.cw small{position:absolute;left:3px;top:1px;font-size:9px;font-weight:600;color:var(--mute);pointer-events:none;line-height:1}
+.clue{min-height:52px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--sea);color:#fff;font-weight:600}
+.clue span{color:var(--sand);margin-right:6px}
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+.clues h3{font-size:16px;margin-bottom:6px}
+.clues ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.clues li{padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px}
+.clues li.on{background:color-mix(in srgb,var(--sand) 55%,var(--card))}
+.clues li.ok{color:var(--mute);text-decoration:line-through}
+.clues li b{display:inline-block;min-width:22px;color:var(--coral)}
 </style>
-<section class="panel" id="game" hidden>
-<div class="top"><button class="quit" id="quit">Lopeta</button><span id="cnt"></span><span class="sp"></span><span class="streak" id="streak"></span><span>Pisteet <b id="pts">0</b></span></div>
-<div class="bar"><i id="prog"></i></div>
-<div id="qa"></div>
-</section>
-
 <style>
-.res{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
-.score{font-size:68px;font-weight:800;color:var(--accink)}
-.pass{font-size:clamp(40px,10vw,60px);font-weight:800}
-.pass.y{color:var(--ok)}.pass.n{color:var(--bad)}
-.meter{height:12px;border-radius:6px;background:var(--line);position:relative;margin:10px 0 4px;overflow:hidden}
-.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok)}
-.meter s{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
-.btns{display:grid;gap:8px;margin:18px 0 6px}
-.miss{border-top:1px solid var(--line);padding:12px 0}
-.miss b{display:block}
-.miss small{color:var(--mute);display:block;margin-top:2px}
-.bytop{display:grid;gap:6px;margin:12px 0}
-.bytop div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
-.bytop i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.bytop i u{display:block;height:100%;background:var(--ok)}
+.sd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,380px);margin:0 auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.sd button{aspect-ratio:1;min-height:0;border-radius:0;border:1px solid var(--line);font:700 clamp(20px,6vw,28px) Fredoka,sans-serif;background:var(--card);color:var(--sea)}
+:root[data-theme=dark] .sd button,.sd button{color:light-dark(var(--sea),#8fd3e0)}
+.sd button.g{color:var(--ink);background:var(--soft)}
+.sd button.c3{border-right:3px solid var(--ink)}
+.sd button.r2{border-bottom:3px solid var(--ink)}
+.sd button.sel{background:color-mix(in srgb,var(--sand) 70%,var(--card))}
+.sd button.peer{background:color-mix(in srgb,var(--sand) 25%,var(--card))}
+.sd button.err{color:var(--bad)}
+.sd button.gold{box-shadow:inset 0 0 0 4px var(--coral)}
+.pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:min(100%,380px);margin:14px auto 0}
+.pad button{background:var(--soft);border-color:var(--line);font:700 20px Fredoka,sans-serif;padding:0}
+.pad button:last-child{font:600 13px Inter,sans-serif}
 </style>
-<section class="panel" id="end" hidden></section>
 <style>
-.sum{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0 4px}
-.sum b{display:block;font:800 34px/1 "Barlow Condensed",Impact,sans-serif}
-.sum span{font-size:13px;color:var(--mute)}
-.splist{display:grid;gap:2px;margin-top:6px}
-.sprow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.sprow img,.sprow .ph{width:48px;height:36px;border-radius:6px;object-fit:cover;background:var(--line);grid-row:span 2}
-.sprow b{font-size:15px}
-.sprow small{font-size:13px;color:var(--mute);text-align:right}
-.sprow i{grid-column:2/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.sprow i u{display:block;height:100%}
-.sprow.unseen b{color:var(--mute);font-weight:400}
-.reset.arm{border-color:var(--bad);color:var(--bad)}
+.qz .q{font-size:clamp(22px,5vw,28px);font-weight:600;margin:6px 0 14px;line-height:1.25}
+.qz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qz .opts button{background:var(--soft);border-color:var(--line);font-weight:600;padding:12px}
+.qz .opts button:hover:not(:disabled){border-color:var(--coral)}
+.qz .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.qz .opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .35s}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--coral)}.dots i.ok{background:var(--ok)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
-<section class="panel" id="spv" hidden></section>
-
 <style>
-.foot{font-size:13px;color:var(--mute);margin-top:18px}
-details.src{margin-top:10px;font-size:13px;color:var(--mute)}
-details.src summary{cursor:pointer;min-height:32px}
-details.src li{margin:2px 0}
-details.src a{color:inherit}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:50;padding:16px;cursor:zoom-out}
-.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-.lb button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;background:rgba(255,255,255,.15);color:#fff;padding:6px 14px}
+.ciph{font:700 clamp(28px,8vw,44px)/1.1 Fredoka,sans-serif;letter-spacing:.12em;text-align:center;padding:18px 10px;border-radius:14px;background:var(--deep);color:var(--sand);word-spacing:.3em}
+.wheel{margin:16px 0;overflow-x:auto}
+.wheel table{border-collapse:collapse;margin:0 auto;font:600 15px Fredoka,sans-serif}
+.wheel td{width:26px;text-align:center;padding:4px 0;border:1px solid var(--line)}
+.wheel tr:first-child td{background:var(--deep);color:var(--sand)}
+.wheel tr:last-child td{background:var(--soft)}
+.shift{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:6px}
+.shift button{width:44px;background:var(--soft);border-color:var(--line);font:700 20px Fredoka,sans-serif}
+.shift b{font:700 22px Fredoka,sans-serif;min-width:110px;text-align:center}
+.ans{display:flex;gap:8px;margin-top:10px}
+.ans input{flex:1;font:inherit;font-size:18px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-transform:uppercase}
+.ans .go{width:auto}
 </style>
-<p class="foot">Peli kattaa lajien tuntomerkit ja biologian. Metsästysajat ja rauhoitukset muuttuvat, joten tarkista ne riista.fi:stä ja Metsästäjän oppaasta. Peli ei ole Suomen riistakeskuksen virallinen materiaali.</p>
-<details class="src"><summary>Kuvalähteet (Wikimedia Commons)</summary><ul id="srcl"></ul></details>
+<style>
+.lock{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.dial{display:grid;gap:6px;justify-items:center}
+.dial button{width:58px;min-height:40px;background:var(--soft);border-color:var(--line);font-size:18px}
+.dial b{width:58px;height:74px;display:grid;place-items:center;font:700 44px Fredoka,sans-serif;border-radius:12px;background:var(--deep);color:var(--sand)}
+.lock.shake{animation:shake .4s}
+.bag{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bag button{min-height:40px;padding:6px 12px;border-radius:10px;background:var(--soft);border-color:var(--line);font-size:14px}
+.bag button:disabled{cursor:default;opacity:1}
+.bag button b{font-family:Fredoka,sans-serif;font-size:18px;color:var(--coral);margin-left:4px}
+</style>
+<style>
+.win{text-align:center}
+.win .chest{width:min(70%,220px);margin:0 auto 10px;display:block}
+.win .time{font:700 clamp(56px,16vw,84px)/1 Fredoka,sans-serif;color:var(--coral);font-variant-numeric:tabular-nums}
+.win .sub{color:var(--mute);margin:6px 0 18px}
+.stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.stats div b{display:block;font:700 26px Fredoka,sans-serif}
+.stats div span{font-size:13px;color:var(--mute)}
+canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.restart{display:block;margin:18px auto 0;font-size:14px;color:var(--mute);border-color:var(--line);padding:6px 14px;min-height:36px}
+.restart.arm{color:var(--bad);border-color:var(--bad)}
+</style>
+<button class="restart" id="restart" hidden>Börja om</button>
 </main>
-<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button id="lbx">Sulje</button></div>
+<canvas id="conf" hidden></canvas>
 
 <script>
 {
-// [nimi, ryhmä n/l, alaryhmä, [vihje1 vaikea, vihje2, vihje3 helppo], tieto]
-const S=[
-["Hirvi","n","hirvi",["Kiima on syys–lokakuussa, ja naaras synnyttää touko–kesäkuussa yleensä 1–2 poikasta.","Uros pudottaa sarvensa alkutalvella; sarvet ovat lapiomaiset tai hankomaiset.","Suomen suurin hirvieläin, jolla on kurkussa riippuva ihopussi eli kello. Uros on sonni, naaras lehmä."]],
-["Valkohäntäpeura","n","hirvi",["Tuotiin Suomeen Pohjois-Amerikasta vuonna 1934, ja kanta on vahvin Lounais-Suomessa.","Uroksen sarvien päärunko kaartuu eteenpäin, ja piikit kasvavat siitä ylöspäin.","Paetessaan se nostaa pitkän häntänsä pystyyn, jolloin valkoinen alapuoli välkkyy."]],
-["Metsäkauris","n","hirvi",["Kiima on heinä–elokuussa, mutta alkio kiinnittyy vasta talvella, ja vasat syntyvät touko–kesäkuussa.","Uroksen eli pukin sarvet ovat lyhyet ja tavallisesti kolmipiikkiset. Naaras on kuttu.","Pienin luonnonvarainen hirvieläimemme; takapäässä valkoinen peili, häntää ei käytännössä näy."]],
-["Kuusipeura","n","hirvi",["Tarhoista levinnyt laji, jota elää luonnossa lähinnä Lounais-Suomessa.","Kesäpuku on usein ruskea valkoisin täplin, ja häntä on melko pitkä.","Uroksen sarvet ovat lapiomaiset kuten hirvellä, mutta eläin on paljon pienempi."]],
-["Metsäpeura","n","hirvi",["Elää Kainuussa ja Suomenselällä, ja kanta on palautettu lähes kokonaan hävinneestä.","Raajat ovat pitkät ja sorkat leveät, joten se liikkuu hyvin lumella ja suolla.","Molemmilla sukupuolilla on sarvet, ja laji on poron luonnonvarainen sukulainen."]],
-["Villisika","n","sorkka",["Elää laumoissa, ja porsaat ovat juovikkaita.","Tonkii maata ravintoa etsiessään, ja uroksella on esiin työntyvät syöksyhampaat.","Suurikokoinen, tummaharjaksinen sorkkaeläin, joka on kesysian kantamuoto."]],
-["Karhu","n","peto",["Naaras synnyttää pesässään tammi–helmikuussa yleensä 1–4 pentua.","Takatassun jälki muistuttaa ihmisen paljaan jalan jälkeä, ja jäljissä näkyy viisi varvasta.","Suurin petoeläimemme, joka nukkuu talviunta."]],
-["Susi","n","peto",["Kiima on helmi–maaliskuussa, ja tavallisesti vain lauman johtajapari lisääntyy.","Jälki on soikeampi kuin koiralla, ja jäljet kulkevat suorana jonona.","Laumassa elävä suuri koiraeläin."]],
-["Ilves","n","peto",["Kiima on helmi–maaliskuussa, ja pennut syntyvät touko–kesäkuussa.","Jälki on pyöreä, eikä siinä näy kynsien jälkiä.","Ainoa luonnonvarainen kissaeläimemme; korvissa mustat tupsut ja lyhyt mustapäinen häntä."]],
-["Ahma","n","naata",["Elää pääosin Lapissa ja Itä-Suomessa, ja jäljet ovat usein pareittain tai kolmittain.","Tummanruskea, ja kyljissä kulkee vaalea juova.","Näätäeläinten suurin laji."]],
-["Kettu","n","koira",["Jäljet kulkevat helminauhana lähes suorassa linjassa.","Pentuja on yleensä 4–6, ja ne syntyvät keväällä luolaan.","Punaruskea koiraeläin, jonka tuuhean hännän pää on valkoinen."]],
-["Supikoira","n","koira",["Levinnyt Suomeen idästä; alkujaan Itä-Aasian laji.","Ainoa koiraeläimemme, joka viettää talven horroksessa.","Kasvoissa tumma naamio ja häntä lyhyt."]],
-["Mäyrä","n","naata",["Kaivaa laajoja luolastoja, joita käytetään sukupolvesta toiseen.","Nukkuu talviunta, ja jälkiä näkee vain sulan maan aikaan.","Kasvoissa mustavalkoiset pitkittäiset juovat."]],
-["Näätä","n","naata",["Kiima on kesällä, mutta alkio kiinnittyy vasta talvella ja poikaset syntyvät keväällä.","Taitava kiipeilijä, joka saalistaa muun muassa oravia.","Ruskea näätäeläin, jonka kurkussa on keltainen laikku."]],
-["Kärppä","n","naata",["Kesällä selkä on ruskea ja vatsa valkoinen.","Talvella väri on valkoinen, mutta yksi kohta pysyy mustana.","Hännänpää on musta myös talvella, mikä erottaa sen lumikosta."]],
-["Lumikko","n","naata",["Rauhoitettu laji, joka sekoitetaan helposti riistalajiin.","Pienin petoeläimemme; talvella valkoinen.","Muistuttaa kärppää, mutta hännänpää ei ole musta."]],
-["Minkki","n","naata",["Levinnyt turkistarhoilta; alkujaan Pohjois-Amerikan laji.","Elää vesistöjen rannoilla ja on uhka saariston pesiville linnuille.","Tummanruskea, ja leuassa on valkoinen laikku."]],
-["Saukko","n","naata",["Jättää lumeen liukumisjälkiä rantatörmiin.","Varpaiden välissä on räpylät, ja häntä on tyvestä paksu.","Kalaa syövä, vedessä viihtyvä näätäeläin."]],
-["Metsäjänis","n","janis",["Takajalat ovat leveät, ja ne kantavat hyvin hangella.","Talvella valkoinen, mutta korvien kärjet ovat mustat.","Häntä on talvella kokonaan valkoinen, toisin kuin rusakolla."]],
-["Rusakko","n","janis",["Viihtyy kulttuuriympäristössä, pelloilla ja taajamissa.","Pysyy talvellakin ruskeanharmaana, ja korvat ovat pitkät.","Hännän yläpuoli on musta."]],
-["Orava","n","jyrs",["Rakentaa puuhun risuista pallomaisen pesän eli kalun.","Talvella korvissa on tupsut.","Pieni punaruskea tai harmaa puissa kiipeilevä jyrsijä."]],
-["Majava","n","jyrs",["Suomessa elää kaksi lajia, joista toinen on tuotu Pohjois-Amerikasta.","Rakentaa patoja ja kaataa puita jyrsimällä.","Häntä on leveä, litteä ja suomuinen."]],
-["Piisami","n","jyrs",["Pohjois-Amerikasta tuotu vesijyrsijä.","Rakentaa rantaan pesäkekoja kasvinosista.","Häntä on pystysuunnassa litteä."]],
-["Harmaahylje","n","hylje",["Kutsutaan myös halliksi; elää Itämeren ulkosaaristossa.","Kuono on pitkä ja hevosmainen.","Suurin hylkeemme."]],
-["Itämerennorppa","n","hylje",["Poikaset syntyvät jäälle kaivettuun lumipesään.","Pää on pyöreä ja kuono lyhyt.","Pienempi hylkeemme, jonka turkissa on renkaita."]],
-["Metso","l","kana",["Soitimella koiras naksuttaa ja hioo vanhassa metsässä.","Naaras eli koppelo on ruskea, ja sen rinnassa on yhtenäinen ruosteenruskea laikku.","Suurin metsäkanalintumme; koiraan rinta on metallinvihreä ja nokka vaalea."]],
-["Teeri","l","kana",["Koiraat pulputtavat soitimella jäällä, soilla ja pelloilla.","Naaraan pyrstö on loveinen.","Koiras on musta, ja sen pyrstö on lyyramainen."]],
-["Pyy","l","kana",["Sitä houkutellaan korkealla vihellyksellä, jota jäljitellään pyypillillä.","Koiraalla on musta kurkku.","Pienin metsäkanalintumme."]],
-["Riekko","l","kana",["Talvella lähes kokonaan valkoinen, mutta pyrstö on musta.","Elää soilla ja tunturikoivikossa.","Muistuttaa kiirunaa, mutta koiraalta puuttuu talvella musta juova silmän ja nokan välistä."]],
-["Kiiruna","l","kana",["Elää tunturien paljakalla.","Talvella valkoinen, pyrstö musta.","Koiraalla on talvella musta juova nokasta silmän taakse."]],
-["Peltopyy","l","kana",["Elää viljelymailla ja vaeltaa talvella parvina.","Kasvot ovat oranssinruskeat.","Koiraan vatsassa on ruskea hevosenkengän muotoinen laikku."]],
-["Fasaani","l","kana",["Istutettu laji, joka elää taajamien ja peltojen liepeillä.","Koiraalla on punainen paljas iho silmän ympärillä.","Koiraan pyrstö on hyvin pitkä ja suippo."]],
-["Sinisorsa","l","sorsa",["Siipipeili on sininen ja reunustettu valkoisella.","Naaras on ruskeankirjava, ja nokka on oranssi ja tumma.","Koiraan pää on vihreä, ja kaulassa on valkoinen rengas."]],
-["Tavi","l","sorsa",["Siipipeili on vihreä.","Koiraan pää on kastanjanruskea, ja silmän kohdalla on vihreä juova.","Pienin sorsamme."]],
-["Heinätavi","l","sorsa",["Siipipeili on vihertävä, ja yläsiipi on koiraalla sinertävänharmaa.","Muistuttaa tavia ja sekoitetaan siihen helposti.","Koiraalla on leveä valkoinen kulmajuova."]],
-["Haapana","l","sorsa",["Koiraan ääni on kirkas vihellys.","Koiraan siivessä on lennossa näkyvä valkoinen laikku.","Koiraan pää on punaruskea ja otsa kellertävä."]],
-["Jouhisorsa","l","sorsa",["Hoikka ja pitkäkaulainen sorsa.","Koiraan päästä kaulalle nousee valkoinen juova.","Koiraan pyrstö on pitkä ja suippo."]],
-["Lapasorsa","l","sorsa",["Siivilöi ravintoa veden pinnalta.","Koiraan pää on vihreä, mutta kyljet ruskeat ja rinta valkoinen.","Nokka on leveä ja lapiomainen."]],
-["Telkkä","l","sorsa",["Siivet viheltävät lennossa.","Pesii puunkoloissa ja linnunpöntöissä.","Koiraan poskessa on pyöreä valkoinen laikku."]],
-["Tukkasotka","l","sorsa",["Sukeltaa ravintonsa.","Koiras on musta, ja kyljet ovat valkoiset.","Koiraan niskassa riippuu töyhtö."]],
-["Haahka","l","sorsa",["Pesii merellä saarissa, ja naaras vuoraa pesän untuvilla.","Koiras on valkomusta, ja niskassa on vihertävää.","Suurin sorsalintumme."]],
-["Alli","l","sorsa",["Muuttaa keväällä suurina parvina Suomenlahden yli.","Koiraan ääni on kauas kuuluva ja ”aallottava”.","Koiraan keskimmäiset pyrstösulat ovat hyvin pitkät."]],
-["Mustalintu","l","sorsa",["Pesii tunturijärvillä ja pohjoisen soilla.","Koiraan nokassa on keltainen laikku ja kyhmy.","Koiras on kokonaan musta."]],
-["Isokoskelo","l","sorsa",["Pesii puunkoloissa ja pöntöissä vesistöjen äärellä.","Koiraan rinta ja kyljet ovat valkeat, usein lohenpunertavat.","Nokka on kapea, punainen ja sahalaitainen; koiraan pää on tumma ilman töyhtöä."]],
-["Tukkakoskelo","l","sorsa",["Pesii maahan, usein saaristossa.","Koiraan rinnassa on ruskea vyö.","Koiraan niskatöyhtö on rosoinen ja kaksihaarainen."]],
-["Metsähanhi","l","hanhi",["Pesii pohjoisen soilla ja muuttaa syksyllä etelään.","Ruskeanharmaa hanhi, jonka jalat ovat oranssit.","Nokka on musta ja siinä on keltaoranssi vyö."]],
-["Merihanhi","l","hanhi",["Pesii rannikon saaristossa.","Jalat ovat vaaleanpunaiset.","Harmaa hanhi, jonka nokka on paksu ja oranssi."]],
-["Kanadanhanhi","l","hanhi",["Pohjois-Amerikasta tuotu laji.","Suurikokoinen hanhi, jonka kaula on musta.","Poskissa on valkoinen laikku."]],
-["Kiljuhanhi","l","hanhi",["Erittäin uhanalainen ja rauhoitettu, joten sekoittaminen metsähanheen on vakava virhe.","Pienempi ja lyhytnokkaisempi kuin metsähanhi.","Otsan valkoinen laikku ulottuu päälaelle, ja silmän ympärillä on keltainen rengas."]],
-["Lehtokurppa","l","muu",["Koiras lentää kevätiltaisin metsän yllä kurnuttaen ja psiitaten.","Silmät ovat korkealla ja kaukana pään takaosassa.","Ruskeankirjava metsän kahlaaja, jolla on pitkä nokka."]],
-["Sepelkyyhky","l","muu",["Ääni on viisitavuinen kuhertelu.","Lennossa siivissä näkyy valkoinen poikkijuova.","Kaulan sivuilla on valkoinen laikku."]],
-["Nokikana","l","muu",["Sukeltaa ja nousee vedestä juosten pitkän matkan.","Varpaissa on liuskat, ei räpylöitä.","Musta, ja otsakilpi ja nokka ovat valkoiset."]],
-["Harakka","l","muu",["Rakentaa katetun risupesän.","Pyrstö on pitkä, ja siinä on metallinkiiltoa.","Musta-valkoinen varislintu."]],
-["Varis","l","muu",["Kaikkiruokainen ja yleinen asutuksen lähellä.","Rösöinen raakkuva ääni.","Harmaa varislintu, jonka pää, siivet ja pyrstö ovat mustat."]]
-];
-// Pikavisa: [kysymys, oikea, [väärät], ryhmä]
-const F=[
-["Mikä on metson naaraan nimi?","Koppelo",["Kana","Naarasmetso","Pyy"],"l"],
-["Mikä on metsäkauriin naaraan nimi?","Kuttu",["Lehmä","Emä","Vasa"],"n"],
-["Mikä on hirven uroksen nimi?","Sonni",["Pukki","Hirvas","Uros"],"n"],
-["Millä lajilla esiintyy viivästynyt alkionkiinnittyminen?","Metsäkauris",["Hirvi","Valkohäntäpeura","Villisika"],"n"],
-["Mikä näistä nukkuu talviunta tai on horroksessa?","Supikoira",["Kettu","Ilves","Susi"],"n"],
-["Mikä näistä ei nuku talviunta?","Ilves",["Karhu","Mäyrä","Supikoira"],"n"],
-["Milloin karhun pennut syntyvät?","Tammi–helmikuussa",["Huhti–toukokuussa","Kesä–heinäkuussa","Loka–marraskuussa"],"n"],
-["Milloin hirven kiima on?","Syys–lokakuussa",["Helmi–maaliskuussa","Kesä–heinäkuussa","Joulukuussa"],"n"],
-["Milloin ilveksen kiima on?","Helmi–maaliskuussa",["Syys–lokakuussa","Kesäkuussa","Joulukuussa"],"n"],
-["Montako vasaa hirvellä on tavallisesti?","1–2",["3–4","5–6","Aina 1"],"n"],
-["Mikä näistä ei ole Pohjois-Amerikasta tuotu laji?","Supikoira",["Valkohäntäpeura","Minkki","Piisami"],"n"],
-["Mikä erottaa kärpän lumikosta talvella?","Musta hännänpää",["Valkoinen kurkku","Mustat korvat","Pidempi kuono"],"n"],
-["Mikä erottaa metsäjäniksen rusakosta talvella?","Valkoinen turkki ja kokonaan valkoinen häntä",["Lyhyemmät korvat ja musta häntä","Ruskea selkä","Mustat takajalat"],"n"],
-["Kumpi hylkeistämme synnyttää poikasensa jäälle kaivettuun lumipesään?","Itämerennorppa",["Harmaahylje","Molemmat","Ei kumpikaan"],"n"],
-["Missä ilveksen jäljessä näkyy kynsien jälki?","Ei yleensä missään",["Etutassuissa","Takatassuissa","Aina kaikissa"],"n"],
-["Millä näätäeläimellä on kurkussa keltainen laikku?","Näädällä",["Minkillä","Hillerillä","Saukolla"],"n"],
-["Mikä on Suomen pienin luonnonvarainen hirvieläin?","Metsäkauris",["Valkohäntäpeura","Kuusipeura","Japaninpeura"],"n"],
-["Millä hirvieläimellä molemmilla sukupuolilla on sarvet?","Metsäpeuralla",["Hirvellä","Metsäkauriilla","Valkohäntäpeuralla"],"n"],
-["Mikä sorsalinnuistamme pesii puunkoloissa ja pöntöissä?","Telkkä",["Haahka","Tukkasotka","Lapasorsa"],"l"],
-["Mikä on Suomen pienin sorsalaji?","Tavi",["Heinätavi","Haapana","Telkkä"],"l"],
-["Minkä sorsan koiras on kokonaan musta?","Mustalintu",["Tukkasotka","Pilkkasiipi","Alli"],"l"],
-["Mikä rauhoitettu hanhi sekoittuu helposti metsähanheen?","Kiljuhanhi",["Merihanhi","Kanadanhanhi","Valkoposkihanhi"],"l"],
-["Mikä erottaa kiljuhanhen metsähanhesta?","Keltainen silmärengas",["Oranssit jalat","Musta kaula","Valkoinen pyrstö"],"l"],
-["Mikä erottaa heinätavin koiraan tavikoiraasta?","Leveä valkoinen kulmajuova",["Vihreä siipipeili","Punainen nokka","Musta rinta"],"l"],
-["Minkä sorsan siivet viheltävät lennossa?","Telkän",["Haahkan","Sinisorsan","Lapasorsan"],"l"],
-["Mikä on Suomen pienin metsäkanalintu?","Pyy",["Riekko","Peltopyy","Teeri"],"l"],
-["Mikä erottaa kiirunakoiraan riekosta talvella?","Musta juova silmän kohdalla",["Musta pyrstö","Punainen heltta","Valkoinen pyrstö"],"l"],
-["Minkä linnun koiraan pyrstö on lyyramainen?","Teeren",["Metson","Fasaanin","Pyyn"],"l"],
-["Missä teeret tyypillisesti soivat?","Jäällä, soilla ja pelloilla",["Puiden latvoissa","Kallioilla merenrannassa","Taajamissa"],"l"],
-["Millä koskelolla on kaksihaarainen niskatöyhtö?","Tukkakoskelolla",["Isokoskelolla","Uivelolla","Ei millään"],"l"],
-["Millä hanhella on valkoinen poskilaikku ja musta kaula?","Kanadanhanhella",["Merihanhella","Metsähanhella","Kiljuhanhella"],"l"],
-["Mikä on Suomen suurin sorsalintu?","Haahka",["Isokoskelo","Sinisorsa","Alli"],"l"],
-["Millä linnulla on valkoinen otsakilpi?","Nokikanalla",["Telkällä","Mustalinnulla","Lehtokurpalla"],"l"],
-["Minkä linnun kevätlentoa kutsutaan kurnutukseksi?","Lehtokurpan",["Teeren","Sepelkyyhkyn","Pyyn"],"l"]
-];
-const IMG={"Hirvi": [["img/00a.jpg", "Badzil", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Elk-telemark.jpg"], ["img/00b.jpg", "Ryan Hagerty", "Public domain", "https://commons.wikimedia.org/wiki/File:A_male_moose_takes_a_rest_in_a_field_during_a_light_rainshower.jpg"], ["img/00c.jpg", "USDA Forest Service", "Public domain", "https://commons.wikimedia.org/wiki/File:Moose_superior.jpg"], ["img/00d.jpg", "Tony Hisgett from Birmingham, UK", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Moose_in_Grand_Teton_National_Park_3_(8007698498).jpg"]], "Valkohäntäpeura": [["img/01a.jpg", "USDA photo by Scott Bauer", "Public domain", "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg"], ["img/01b.jpg", "Paul Danese", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20250130_white_tailed_deer_cedar_hill_cemetery_PD204650.jpg"], ["img/01c.jpg", "Paul Danese", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20250130_white_tailed_deer_cedar_hill_cemetery_PD204707.jpg"], ["img/01d.jpg", "Paul Danese", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20241125_white_tailed_deer_cedar_hill_cemetery_PD204927.jpg"]], "Metsäkauris": [["img/02a.jpg", "Jerzystrzelecki", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Capreolus_(js)11.jpg"], ["img/02b.jpg", "Tjustorparn", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:R%C3%A5bock_i_n%C3%A4rbild.jpg"], ["img/02c.jpg", "No machine-readable author provided. Jojo assumed (based on ", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Capreolus_capreolus_2_Jojo.jpg"], ["img/02d.jpg", "Uoaei1", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Capreolus_capreolus_Wien_Zentralfriedhof_20221021_05.jpg"]], "Kuusipeura": [["img/03a.jpg", "Johann-Nikolaus Andreae", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Fallow_deer_in_field.jpg"], ["img/03b.jpg", "Julian Herzog (Website)", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Fallow_Deer_Dama_Dama_in_Richmond_Park_2023_02.jpg"], ["img/03c.jpg", "tuntematon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Silz_daim1.jpg"]], "Metsäpeura": [["img/04a.jpg", "Pentti Impiö", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Rangifer_tarandus_fennicus_245142390.jpg"], ["img/04b.jpg", "Petr Knotek", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Rangifer_tarandus_fennicus_279676776.jpg"], ["img/04c.jpg", "Theo Kruse Burgers' Zoo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Finnish_forest_reindeer_(Rangifer_tarandus_fennicus).jpg"]], "Villisika": [["img/05a.jpg", "Richard Bartz, Munich Makro Freak", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Wild_Boar_Habbitat_3.jpg"], ["img/05b.jpg", "Sander van der Wel", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sus_scrofa_piglet.jpg"], ["img/05c.jpg", "Byrdyak", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD_%D1%83_%D0%BB%D1%96%D1%81%D1%96.jpg"]], "Karhu": [["img/06a.jpg", "Сергій Марков", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%B9%D0%B6%D0%B5_%D0%B2%D0%BE%D0%BB%D1%8F.jpg"], ["img/06b.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg"], ["img/06c.jpg", "neusitas", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Cantabrian_brown_bear_(cropped).jpg"], ["img/06d.jpg", "Oliver Abels", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wiesbaden-Fasanerie_vordere_B%C3%A4rentatze.jpg"]], "Susi": [["img/07a.jpg", "Clément Bardot", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Loup_gris_(Canis_lupus_).jpg"], ["img/07b.jpg", "Charlie Marshall", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:A_Wolf_In_Winter.jpg"], ["img/07c.jpg", "Raoul Feignoux", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Loup_13_copie.jpg"], ["img/07d.jpg", "0eric005", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lobo-europeo.jpg"]], "Ilves": [["img/08a.jpg", "Holger Uwe Schmitt", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Winter_im_Wildpark_Bad_Mergentheim,_Luchs.jpg"], ["img/08b.jpg", "taken by Bernard Landgraf", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lynx_kitten.jpg"], ["img/08c.jpg", "This image was produced by me, David Castor (user:dcastor). ", "Public domain", "https://commons.wikimedia.org/wiki/File:Lynx_lynx-4.JPG"], ["img/08d.jpg", "JoachimKohler-HB", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Luchsfamilie_im_%22Wildpark_Schwarze_Berge%22.jpg"]], "Ahma": [["img/09a.jpg", "Zefram", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Gulo_gulo_2.jpg"], ["img/09b.jpg", "Jeffrey C. Lewis", "Public domain", "https://commons.wikimedia.org/wiki/File:Wolverine.jpg"], ["img/09c.jpg", "Musicaline", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Glouton_DSCF6836.jpg"]], "Kettu": [["img/10a.jpg", "El Golli Mohamed", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Renard_roux_Ichkeul.jpg"], ["img/10b.jpg", "Shiretoko-Shari Tourist Association", "Attribution", "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_laying_in_snow.jpg"], ["img/10c.jpg", "Bruno Liljefors", "Public domain", "https://commons.wikimedia.org/wiki/File:Bruno_Liljefors_-_Fox_in_winter_landscape_1915.jpg"]], "Supikoira": [["img/11a.jpg", "663highland", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Tanuki01_960.jpg"], ["img/11b.jpg", "Марина Садыкова", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_379771229.jpg"], ["img/11c.jpg", "Pkuczynski", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_1_(Piotr_Kuczynski).jpg"], ["img/11d.jpg", "Chris Hamby", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%E3%81%AE%E3%82%BF%E3%83%8C%E3%82%AD_Raccoon_dog,_Meiji_Shrine_(3)_Jun_9,_2008.jpg"]], "Mäyrä": [["img/12a.jpg", "Byrdyak", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D1%81%D1%83%D0%BA.jpg"], ["img/12b.jpg", "Chris. P", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Badger_25-07-09_closer.jpg"], ["img/12c.jpg", "BadgerHero", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Badger-badger.jpg"], ["img/12d.jpg", "Trond Sætre Stegarud", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Grevling_(Meles_meles).jpg"]], "Näätä": [["img/13a.jpg", "Dani Kropivnik", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Martes_martes_crop.jpg"], ["img/13b.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:European_pine_marten_(Martes_martes)_Drenthe_2.jpg"], ["img/13c.jpg", "Cody Connor 17 South Summit Ave, Newcastle, Wyoming 82701 Ev", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:American_Marten.jpg"]], "Kärppä": [["img/14a.jpg", "Marton Berntsen, crop by User:MPF", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:R%C3%B8yskatt_(Mustela_erminea_erminea),_Lista,_Norway.jpg"], ["img/14b.jpg", "Giles Laurent", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:035_Stoat_in_winter_coat_in_Parc_naturel_r%C3%A9gional_Jura_vaudois_Photo_by_Giles_Laurent.jpg"], ["img/14c.jpg", "James Lindsey", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mustela.erminea.jpg"], ["img/14d.jpg", "Steve Hillebrand, USFWS", "Public domain", "https://commons.wikimedia.org/wiki/File:Mustela_erminea.jpg"]], "Lumikko": [["img/15a.jpg", "Stormbringer76", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mustela_winter.jpg"], ["img/15b.jpg", "GG Shrike", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D1%81%D0%BA%D0%B0_%D0%B2_%D0%B7%D0%B8%D0%BC%D0%BD%D0%B5%D0%B9_%22%D0%BE%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B5%22.jpg"], ["img/15c.jpg", "Keven Law", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Mustela_nivalis_-British_Wildlife_Centre-4.jpg"], ["img/15d.jpg", "Михаил Голомысов", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Mustela_nivalis_190378205.jpg"]], "Minkki": [["img/16a.jpg", "Needsmoreritalin", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:MinkforWiki.jpg"], ["img/16b.jpg", "Patrick Reijnders", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:American_Mink.jpg"], ["img/16c.jpg", "U.S. Fish and Wildlife Service - Midwest Region", "Public domain", "https://commons.wikimedia.org/wiki/File:American_mink_(54228513176).jpg"], ["img/16d.jpg", "Marton Berntsen", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mink_med_fangst.jpg"]], "Saukko": [["img/17a.jpg", "Alexander Leisser", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:European_otter_02.jpg"], ["img/17b.jpg", "Franco Atirador", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Otter_in_winter_(cropped).jpg"], ["img/17c.jpg", "Alexander Leisser", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:European_otter_01.jpg"]], "Metsäjänis": [["img/18a.jpg", "Правительство Волгоградской области", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lepus_timidus_in_Volgograd_Oblast.jpg"], ["img/18b.jpg", "NadezhdaKhaustova", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D1%8F%D1%86-%D0%B1%D0%B5%D0%BB%D1%8F%D0%BA.jpg"]], "Rusakko": [["img/19a.jpg", "caroline legg", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:European_Brown_Hare_(50341079472).jpg"], ["img/19b.jpg", "Surffari", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lepus_europaeus_in_winter_Finland.jpg"], ["img/19c.jpg", "Iwona Kałuzińska", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Zaj%C4%85c_szarak_(Lepus_europaeus)_3.jpg"]], "Orava": [["img/20a.jpg", "Peter Trimming", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg"], ["img/20b.jpg", "Rhododendrites", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red_squirrel_(21808).jpg"], ["img/20c.jpg", "Deror_avi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Gardens_in_Sch%C3%B6nbrunn_at_wintertime_P1200842.JPG"], ["img/20d.jpg", "Сергей Неклюдов", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Sciurus_vulgaris_186868985.jpg"]], "Majava": [["img/21a.jpg", "Per Harald Olsen", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Beaver_pho34.jpg"], ["img/21b.jpg", "Asurnipal", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hohenems-Alter_Rhein-Waibelloch-Beaver_damage-01ASD.jpg"], ["img/21c.jpg", "Klaudiusz Muchowski", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Castor_fiber_vistulanus2.jpg"], ["img/21d.jpg", "Tjustorparn", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:B%C3%A4ver_n%C3%A4rbild.jpg"]], "Piisami": [["img/22a.jpg", "David Menke", "Public domain", "https://commons.wikimedia.org/wiki/File:Ondatra_zibethicus_FWS.jpg"], ["img/22b.jpg", "Cephas", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Ondatra_zibethicus_CT.jpg"], ["img/22c.jpg", "Тітаренко Михайло", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BD%D0%B4%D0%B0%D1%82%D1%80%D0%B0_(Ondatra_zibethicus)_02.jpg"]], "Harmaahylje": [["img/23a.jpg", "Lucc77", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Two_seals_in_the_water.jpg"], ["img/23b.jpg", "Andreas Trepte", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Halichoerus_grypus_male.jpg"], ["img/23c.jpg", "Maoileann", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Seal-3230,_Tralee_Bay,_Co._Kerry,_Ireland.jpg"]], "Itämerennorppa": [["img/24a.jpg", "Кирилл Уютнов", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D1%80%D0%BF%D0%B8%D1%87%D0%B8%D0%B9_%D0%B2%D0%B7%D0%B3%D0%BB%D1%8F%D0%B4.jpg"], ["img/24b.jpg", "NOAA Seal Survey", "Public domain", "https://commons.wikimedia.org/wiki/File:Pusa_hispida_hispida_NOAA_1.jpg"], ["img/24c.jpg", "Misei sen", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Pusa_hispida_in_Kamogawa_Sea_World.jpg"]], "Metso": [["img/25a.jpg", "Richard Bartz, Munich aka Makro Freak", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Tetrao_urogallus_Richard_Bartz.jpg"], ["img/25b.jpg", "sighmanb", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Capercaillie_(8751340764).jpg"], ["img/25c.jpg", "Simon Bailey", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Capercaillie_(8751311238).jpg"], ["img/25d.jpg", "DickDaniels (http://theworldbirds.org/)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Eurasian_Capercaillie_female_RWD.jpg"]], "Teeri": [["img/26a.jpg", "Vnp at de.wikipedia", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Birkhahn.jpg"], ["img/26b.jpg", "Aconcagua (talk)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Black_Grouse_Nationalpark_Bayerischer_Wald.jpg"], ["img/26c.jpg", "Spjutkastare", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Orrtuppen.jpg"], ["img/26d.jpg", "Artandryuchshenko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%BA%D0%B0_%D1%82%D0%B5%D1%82%D0%B5%D1%80%D0%B5%D0%B2%D0%B0.jpg"]], "Pyy": [["img/27a.jpg", "Scosse", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Francolino_di_monte_(cropped).jpg"], ["img/27b.jpg", "Scosse", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Francolino_di_monte.jpg"], ["img/27c.jpg", "MichaelHaeckel", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tetrastes_bonasia_3.jpg"], ["img/27d.jpg", "Lukas Kott", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Fantom_Beskyd.jpg"]], "Riekko": [["img/28a.jpg", "Yathin S Krishnappa", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lagopus_lagopus_-_adult_(Denali,_2010).jpg"], ["img/28b.jpg", "Photo (c)2005 Derek Ramsey (Ram-Man)", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Denali_National_Park_Ptarmigan.jpg"], ["img/28c.jpg", "tuntematon", "Public domain", "https://commons.wikimedia.org/wiki/File:Ptarmigan9.jpg"], ["img/28d.jpg", "no rights reserved", "CC0", "https://commons.wikimedia.org/wiki/File:Willow_Ptarmigan,_Keno_Hill,_Yukon,_Canada_303744348.jpg"]], "Kiiruna": [["img/29a.jpg", "Jan Frode Haugseth", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rock_Ptarmigan_(Lagopus_Muta).jpg"], ["img/29b.jpg", "Bjørn Christian Tørrissen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Male-Ptarmigan-Front.jpg"], ["img/29c.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Rock_ptarmigan_(Lagopus_muta_islandorum)_female_breeding_Botnsvatn_2.jpg"], ["img/29d.jpg", "Alpsdake", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lagopus_muta_japonica_male_Karamatsu.jpg"]], "Peltopyy": [["img/30a.jpg", "K.Pitk", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nurmkana_(cropped).jpg"], ["img/30b.jpg", "tuntematon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Perdix_perdix_(Marek_Szczepanek).jpg"], ["img/30c.jpg", "TRinaud", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Grey_partridge_(Perdix_perdix)_2020.jpg"], ["img/30d.jpg", "K.Pitk", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nurmkanad.jpg"]], "Fasaani": [["img/31a.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Common_pheasant_(Phasianus_colchicus)_male_Heligan.jpg"], ["img/31b.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Common_pheasant_(Phasianus_colchicus)_male_3.jpg"], ["img/31c.jpg", "Thermos", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_female_Vanhankaupunginlahti_Finland.jpg"], ["img/31d.jpg", "Panamitsu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Male_common_pheasant_missing_tail_01.jpg"]], "Sinisorsa": [["img/32a.jpg", "Commonists", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_(Male)_on_the_ground.jpg"], ["img/32b.jpg", "Giles Laurent", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:026_Female_mallard_in_the_Camargue_Photo_by_Giles_Laurent.jpg"], ["img/32c.jpg", "Giles Laurent", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:027_Male_mallard_swimming_in_the_Camargue_during_golden_hour_Photo_by_Giles_Laurent.jpg"], ["img/32d.jpg", "This picture was realized by Richard Bartz by using a Canon ", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female.jpg"]], "Tavi": [["img/33a.jpg", "Koshy Koshy from Faridabad, Haryana, India", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Common_Teal_Male_(8602525826).jpg"], ["img/33b.jpg", "Jacek Halicki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2015_Cyraneczka_zwyczajna_(samiec).jpg"], ["img/33c.jpg", "FokusNatur", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Krickente.jpg"], ["img/33d.jpg", "gailhampshire from Cradley, Malvern, U.K", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Eurasian_Teal_Anas_crecca,_RSPB_Titchwell,_Norfolk_(33675784246).jpg"]], "Heinätavi": [["img/34a.jpg", "Ferran Pestaña from Barcelona, España", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Anas_querquedula,_Llobregat_Delta,_Barcelona_5.jpg"], ["img/34b.jpg", "peterichman", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Garganey_(_Anas_querquedula_)_Drake_..._South_Yorkshire_(53695451967).jpg"], ["img/34c.jpg", "Ferran Pestaña from Barcelona, España", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Anas_querquedula,_Llobregat_Delta,_Barcelona_6.jpg"], ["img/34d.jpg", "Afsarnayakkan", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Garganey_male_3.jpg"]], "Haapana": [["img/35a.jpg", "Alpsdake", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mareca_penelope_female_wing.jpg"], ["img/35b.jpg", "Laitche", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Eurasian_wigeon_(female)_in_Sakai,_Osaka,_February_2016.jpg"], ["img/35c.jpg", "Alpsdake", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mareca_penelope_female_s2.jpg"], ["img/35d.jpg", "Kev Chapman", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Mareca_penelope_female_at_Cley,_Norfolk.jpg"]], "Jouhisorsa": [["img/36a.jpg", "Frank Schulenburg", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Male_northern_pintail_at_Llano_Seco.jpg"], ["img/36b.jpg", "Basar", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Anas_acuta15.jpg"], ["img/36c.jpg", "Frank Schulenburg", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Female_northern_pintail_in_flight-1827.jpg"], ["img/36d.jpg", "Frank Schulenburg", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Male_northern_pintail_in_flight-8276.jpg"]], "Lapasorsa": [["img/37a.jpg", "Rhododendrites", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Northern_shoveler_male_in_Marine_Park_(33296).jpg"], ["img/37b.jpg", "Frank Schulenburg", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Male_northern_shoveler_in_flight-0995.jpg"], ["img/37c.jpg", "U.S. Fish and Wildlife Service Headquarters", "Public domain", "https://commons.wikimedia.org/wiki/File:Northern_shoveler_Steve_Sinclair_outreach_use_only_(19838806616).jpg"], ["img/37d.jpg", "aissadjamelfilali", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Female_northern_sheveler_(Spatula_clypeata)_in_Algeria.jpg"]], "Telkkä": [["img/38a.jpg", "https://www.flickr.com/photos/sbern/", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Common_Goldeneye_(Bucephala_clangula).jpg"], ["img/38b.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Common_goldeneye_(Bucephala_clangula_americana)_female_Prince%27s_Island.jpg"], ["img/38c.jpg", "Francis C. Franklin", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bucephala_clangula_female.jpg"], ["img/38d.jpg", "Andrey Gulivanov", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Male_goldeneye_(52034003333).jpg"]], "Tukkasotka": [["img/39a.jpg", "Dr. Raju Kasambe", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tufted_Duck_Aythya_fuligula_Male_by_Dr._Raju_Kasambe_DSCN9795_(17).jpg"], ["img/39b.jpg", "Alexis Lours", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Aythya_fuligula_(male)_2022_03_20.jpg"], ["img/39c.jpg", "Alexis Lours", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Aythya_fuligula_(female)_(04).jpg"], ["img/39d.jpg", "Alexis Lours", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Tufted_Duck_09_05_2025_02.jpg"]], "Haahka": [["img/40a.jpg", "Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Common_eider_(Somateria_mollissima_mollissima)_male_eclipse_plumage_swimming.jpg"], ["img/40b.jpg", "Stephan Sprinz", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Portrait_einer_m%C3%A4nnlichen_Eiderente_(Somateria_mollissima)_auf_Norderney.jpg"], ["img/40c.jpg", "Andreas Trepte", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Somateria_mollissima_male..jpg"], ["img/40d.jpg", "Rhododendrites", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Common_eider_male_at_Jones_Beach_(04687).jpg"]], "Alli": [["img/41a.jpg", "Wolfgang Wander", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Long-tailed-duck.jpg"], ["img/41b.jpg", "USFWSAlaska", "Public domain", "https://commons.wikimedia.org/wiki/File:Long-tailed_duck_male_(6728257023).jpg"], ["img/41c.jpg", "No machine-readable author provided. Mdf assumed (based on c", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Clangula-hyemalis-011.jpg"], ["img/41d.jpg", "Fabian Roudra Baroi", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Clangula_Hyemalis_(Long_Tailed_Duck)_14.jpg"]], "Mustalintu": [["img/42a.jpg", "Stephan Sprinz", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:M%C3%A4nnliche_Trauerente_(Melanitta_nigra)_-_Spiekeroog,_Nationalpark_Nieders%C3%A4chsisches_Wattenmeer.jpg"], ["img/42b.jpg", "US Dept of Energy", "Public domain", "https://commons.wikimedia.org/wiki/File:Female_black_scoter_at_Fernald_Preserve.jpg"], ["img/42c.jpg", "Saadtowheed", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Common_Scoter_-_Male_01.jpg"], ["img/42d.jpg", "Sean Hartnett", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Melanitta_nigra_339774850.jpg"]], "Isokoskelo": [["img/43a.jpg", "Tony Hisgett", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Mergus_merganser_-Sandwell_-England_-male-8.jpg"], ["img/43b.jpg", "Paul Danese", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240315_common_merganser_south_meadows_PD204189.jpg"], ["img/43c.jpg", "Terragio67", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Head_of_a_Mergus_merganser_merganser_(female)_-_Geneva_lake_-_GT_2025.jpg"], ["img/43d.jpg", "Serebit", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Resting_female_common_merganser.jpg"]], "Tukkakoskelo": [["img/44a.jpg", "Rhododendrites", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red-breasted_merganser_female_in_CP_(40744).jpg"], ["img/44b.jpg", "Chuck Homler d/b/a Focus On Wildlife", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red-breasted_Merganser_female_(Mergus_serrator),_Barnegat_Inlet,_New_Jersey,_USA_2.jpg"], ["img/44c.jpg", "Needsmoreritalin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red-breasted_Merganser_male_(Mergus_serrator),_Barnegat_Inlet,_New_Jersey,_USA.jpg"], ["img/44d.jpg", "Chuck Homler d/b/a Focus On Wildlife", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red-breasted_Merganser_female_(Mergus_serrator),_Barnegat_Inlet,_New_Jersey,_USA.jpg"]], "Metsähanhi": [["img/45a.jpg", "Hobbyfotowiki", "CC0", "https://commons.wikimedia.org/wiki/File:Anser_fabalis_fabalis_(Taiga_Bean_Goose),_Naturschutzgebiet_Schellbruch,_L%C3%BCbeck,_Germany.jpg"], ["img/45b.jpg", "agulivanov", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Anser_fabalis_fabalis,_Kurortny_District,_St_Petersburg,_Russia_1.jpg"], ["img/45c.jpg", "petririntala1", "CC0", "https://commons.wikimedia.org/wiki/File:Anser_fabalis_fabalis,_Kangasala,_Suomi_-_Finland_1.jpg"]], "Merihanhi": [["img/46a.jpg", "W. Bulach", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:00_3688_Graugans_(Anser_anser).jpg"], ["img/46b.jpg", "H005, denoised by Pro2", "Public domain", "https://commons.wikimedia.org/wiki/File:Graugans_Anser_Anser.jpg"], ["img/46c.jpg", "Adrian Tync", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Anser_anser_Chorz%C3%B3w.jpg"], ["img/46d.jpg", "Imran Shah from Islamabad, Pakistan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Greylag_Goose_(Anser_anser)_(51169983175).jpg"]], "Kanadanhanhi": [["img/47a.jpg", "Laurent Bélanger", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bernache_du_Canada,_%C3%A0_l%27%C3%8Ele_Paton_(2).jpg"], ["img/47b.jpg", "Pierre5018", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bernaches_du_Canada_02.jpg"], ["img/47c.jpg", "Karrackoo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Canadagoose.jpg"]], "Kiljuhanhi": [["img/48a.jpg", "Hans Norelius from Älvsjö, Sweden", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Fj%C3%A4llg%C3%A5s,_S%C3%A4tunaviken,_%C3%96sterg%C3%B6tland,_April_2017_1.jpg"], ["img/48b.jpg", "tuntematon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Anser_erythropus.jpg"], ["img/48c.jpg", "Hans Norelius from Älvsjö, Sweden", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Fj%C3%A4llg%C3%A5s,_S%C3%A4tunaviken,_%C3%96sterg%C3%B6tland,_April_2017_small.jpg"]], "Lehtokurppa": [["img/49a.jpg", "Stephan Sprinz", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Waldschnepfe_(scolopax_rusticola)_-_Spiekeroog,_Nationalpark_Nieders%C3%A4chsisches_Wattenmeer.jpg"], ["img/49b.jpg", "Ronald Slabke", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Woodcock_earthworm.jpg"], ["img/49c.jpg", "Акутагава", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Scolopax_rusticola_in_the_city.jpg"]], "Sepelkyyhky": [["img/50a.jpg", "Florian Pépellin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pigeon_ramier_arriv%C3%A9_%C3%A0_Chamb%C3%A9ry_apr%C3%A8s_l%27hiver_(mars_2021).JPG"], ["img/50b.jpg", "Vera Buhl", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-02-17_(8)_Ringeltaube,_Woodpigeon,_Columba_palumbus.JPG"], ["img/50c.jpg", "Vera Buhl", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-02-17_(9)_Ringeltaube,_Woodpigeon,_Columba_palumbus.JPG"]], "Nokikana": [["img/51a.jpg", "Noodle snacks", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Eurasian_Coot.jpg"], ["img/51b.jpg", "Alexis Lours", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Fulica_atra_Georges-Valbon_01.jpg"], ["img/51c.jpg", "Duhon", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Fulica_atra,_Bl%C3%A4sshuhn_am_Adenauer-Weiher.jpg"], ["img/51d.jpg", "Ermell", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bl%C3%A4sshuhn_Winter_P1290397.jpg"]], "Harakka": [["img/52a.jpg", "Alexis Lours", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Eurasian_magpie_2024_03_03_02.jpg"], ["img/52b.jpg", "Anil Öztas", "FAL", "https://commons.wikimedia.org/wiki/File:P._pica,_Krefeld_(DE)_--_2023_--_0653.jpg"], ["img/52c.jpg", "Magnus Hagdorn", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Pica_pica_perched_on_branch_2.jpg"], ["img/52d.jpg", "Luis García (Zaqarbal)", "CC BY-SA 3.0 es", "https://commons.wikimedia.org/wiki/File:Magpie_in_Madrid_(Spain)_74.jpg"]], "Varis": [["img/53a.jpg", "Donald Hobern from Copenhagen, Denmark", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Corvus_cornix_(33515567265).jpg"], ["img/53b.jpg", "hedera.baltica from Wrocław, Poland", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Winter_crow_(31704561784).jpg"], ["img/53c.jpg", "Commonists", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Corvus_cornix_in_Locarno.jpg"], ["img/53d.jpg", "Francisco M. Marzoa Alonso", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:CrowHeadClosed1.jpg"]]};
+const CROSS={"h": 10, "w": 9, "words": [{"n": 1, "r": 0, "c": 2, "d": "D", "w": "ÖKEN", "clue": "Torrt landskap med mycket sand"}, {"n": 2, "r": 1, "c": 2, "d": "A", "w": "KOMPASS", "clue": "Pekar alltid mot norr"}, {"n": 3, "r": 1, "c": 5, "d": "D", "w": "PIRAT", "clue": "Sjörövare"}, {"n": 4, "r": 1, "c": 8, "d": "D", "w": "SPADE", "clue": "Behövs när man ska gräva"}, {"n": 5, "r": 3, "c": 1, "d": "A", "w": "ANKARE", "clue": "Håller fartyget på plats"}, {"n": 6, "r": 5, "c": 2, "d": "A", "w": "KISTA", "clue": "Skatten ligger ofta i en sådan"}, {"n": 7, "r": 5, "c": 4, "d": "D", "w": "SKATT", "clue": "Det man letar efter i en skattjakt"}, {"n": 8, "r": 6, "c": 7, "d": "D", "w": "GULD", "clue": "Gul ädelmetall"}, {"n": 9, "r": 7, "c": 0, "d": "A", "w": "KARTA", "clue": "Visar vägen till målet"}, {"n": 10, "r": 9, "c": 1, "d": "A", "w": "LEDTRÅD", "clue": "Hjälper dig att lösa gåtan"}]};
+const SUD={"p": [[0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 2, 5], [3, 2, 4, 0, 5, 6], [5, 0, 1, 0, 0, 2], [0, 0, 5, 2, 3, 0], [0, 1, 0, 0, 0, 4]], "s": [[4, 5, 2, 6, 1, 3], [1, 3, 6, 4, 2, 5], [3, 2, 4, 1, 5, 6], [5, 6, 1, 3, 4, 2], [6, 4, 5, 2, 3, 1], [2, 1, 3, 5, 6, 4]]};
+const GOLD=[3,1];
+const QUIZ=[
+ ["Vad heter Finlands huvudstad på svenska?","Helsingfors",["Åbo","Tammerfors","Uleåborg"]],
+ ["Hur många ben har en spindel?","8",["6","10","12"]],
+ ["Vilket är jordens största hav?","Stilla havet",["Atlanten","Indiska oceanen","Norra ishavet"]],
+ ["Vilket år landade människan första gången på månen?","1969",["1959","1965","1972"]],
+ ["Vilket kemiskt tecken har guld?","Au",["Ag","Gd","Go"]],
+ ["Vilken planet kallas den röda planeten?","Mars",["Venus","Jupiter","Merkurius"]]];
+const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
+const CIPHER="VLIIUDQ BU AWWD";
+const CODE=[3,SUD.s[GOLD[0]][GOLD[1]],1,8];
+const STATIONS=["Korsord","Sudoku","Frågesport","Chiffer","Kodlåset"];
+const PEN=15;
 const $=id=>document.getElementById(id);
-const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MODES=[
- {v:"img",n:"Kuvat",d:"Tunnista laji valokuvasta. Lisäkuva maksaa pisteen."},
- {v:"id",n:"Vihjeet",d:"Laji paljastuu vihje kerrallaan."},
- {v:"fact",n:"Pikavisa",d:"Lajien biologiaa: nimitykset, kiima-ajat, erot."},
- {v:"mix",n:"Sekoitus",d:"Kuvia, vihjeitä ja pikavisaa sekaisin."},
- {v:"weak",n:"Heikoimmat",d:"Lajit, joissa olet heikoin tai joita et ole vielä nähnyt."}];
-const NOTES={img:"Mukana on myös rauhoitettuja näköislajeja, kuten kiljuhanhi ja lumikko, koska ne sekoittuvat helposti riistalajeihin.",id:"Vastaa yhden vihjeen jälkeen 3 p, kahden 2 p ja kolmen 1 p.",fact:"Oikea vastaus 2 p.",mix:"Pisteytys kuten kussakin pelimuodossa.",weak:"Valinta perustuu lajitilastoosi. Lajit kysytään kuvina, ja eniten virheitä tuottaneet tulevat ensin."};
-const rec=(n,ok)=>{const a=store.sp[n]||[0,0];a[1]++;if(ok)a[0]++;store.sp[n]=a;save()};
-const weakScore=n=>{const a=store.sp[n];return !a||!a[1]?0.4:(a[0]+0.5)/(a[1]+1)};
-const accCol=p=>p>=.8?"var(--ok)":p>=.5?"var(--acc)":"var(--bad)";
-const LETTERS=["1","2","3","4"];
-let store={played:0,bests:{},sp:{},cfg:{mode:"img",grp:"all",len:10,topic:"all"}};
-try{const o=JSON.parse(localStorage.getItem("lajipeli")||"{}");store=Object.assign(store,o);store.bests=store.bests||{};store.sp=store.sp||{};store.cfg=Object.assign({mode:"img",grp:"all",len:10,topic:"all"},o.cfg||{})}catch(e){}
-const save=()=>{try{localStorage.setItem("lajipeli",JSON.stringify(store))}catch(e){}};
-const cfg=store.cfg;let st;
-function stats(){$("played").textContent=store.played}
-function bestTxt(v){const b=store.bests[v];return b!=null?`Paras ${b} %`:""}
-function menu(){
-  if(!MODES.some(x=>x.v===cfg.mode))cfg.mode="img";
-  $("mode").innerHTML=MODES.map(m=>`<button data-v="${m.v}" aria-pressed="${cfg.mode===m.v}"><b>${m.n}</b><span>${m.d}</span>${bestTxt(m.v)?`<em>${bestTxt(m.v)}</em>`:""}</button>`).join("");
-  for(const k of ["grp","len"])for(const b of $(k).children)b.setAttribute("aria-pressed",String(b.dataset.v)===String(cfg[k]));
-  const m=cfg.mode;
-  $("modenote").textContent=NOTES[m]||"";
-  stats();
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):String(m).padStart(2,"0"))+":"+String(x).padStart(2,"0")};
+let S={};
+const blank=()=>({stage:-1,start:0,end:0,pen:0,cw:{},sd:null,qi:0,qmiss:0,shift:0,solved:[false,false,false,false]});
+try{S=Object.assign(blank(),JSON.parse(localStorage.getItem("skattjakt")||"{}"))}catch(e){S=blank()}
+let best=null;try{best=+localStorage.getItem("skattjakt-best")||null}catch(e){}
+const save=()=>{try{localStorage.setItem("skattjakt",JSON.stringify(S))}catch(e){}};
+const elapsed=()=>((S.end||Date.now())-S.start)+S.pen*1000;
+function tick(){if(S.stage>=0)$("clock").textContent=fmt(elapsed());$("pen").textContent=S.pen?`+${S.pen} s straff`:""}
+setInterval(tick,500);
+function trail(){
+  let h="";for(let i=0;i<5;i++){const cls=i<S.stage||S.stage===5?"done":i===S.stage?"now":"";
+    if(i)h+=`<i class="${i<=S.stage?"done":""}"></i>`;
+    h+=`<span class="st ${i===4?"x ":""}${cls}" title="${STATIONS[i]}">${i===4?"✕":i+1}</span>`}
+  $("trail").innerHTML=h;
 }
-$("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cfg.mode=b.dataset.v;save();menu()});
-for(const k of ["grp","len"])$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cfg[k]=k==="len"?+b.dataset.v:b.dataset.v;save();menu()});
+function penalty(){S.pen+=PEN;save();tick()}
+function found(i){return `<div class="found"><b>${CODE[i]}</b><p><strong>Du hittade siffra ${i+1} av 4.</strong><br>Kom ihåg den, du behöver den vid kodlåset.</p></div>`}
+function nextBtn(){return `<button class="go" id="nextst" style="margin-top:14px">Vidare till station ${S.stage+2}: ${STATIONS[S.stage+1]}</button>`}
+function bindNext(){$("nextst").addEventListener("click",()=>{S.stage++;save();render()})}
+function head(k,t,l){return `<div class="kick">Station ${S.stage+1} av 5 · ${k}</div><h2>${t}</h2><p class="lead">${l}</p>`}
 
-// Näköislajit: vaihtoehdot valitaan lajeista, jotka sekoittuvat helposti kysyttyyn lajiin
-const LIKE={"Hirvi": ["Metsäpeura", "Kuusipeura", "Valkohäntäpeura"], "Valkohäntäpeura": ["Metsäkauris", "Kuusipeura", "Metsäpeura"], "Metsäkauris": ["Valkohäntäpeura", "Kuusipeura", "Metsäpeura"], "Kuusipeura": ["Valkohäntäpeura", "Metsäkauris", "Metsäpeura"], "Metsäpeura": ["Hirvi", "Valkohäntäpeura", "Kuusipeura"], "Villisika": ["Karhu", "Mäyrä", "Supikoira"], "Karhu": ["Ahma", "Villisika", "Susi"], "Susi": ["Kettu", "Supikoira", "Ilves"], "Ilves": ["Susi", "Kettu", "Ahma"], "Ahma": ["Karhu", "Mäyrä", "Näätä"], "Kettu": ["Supikoira", "Susi", "Näätä"], "Supikoira": ["Mäyrä", "Kettu", "Näätä"], "Mäyrä": ["Supikoira", "Ahma", "Villisika"], "Näätä": ["Minkki", "Kärppä", "Saukko"], "Kärppä": ["Lumikko", "Näätä", "Minkki"], "Lumikko": ["Kärppä", "Minkki", "Näätä"], "Minkki": ["Näätä", "Saukko", "Piisami"], "Saukko": ["Minkki", "Majava", "Piisami"], "Metsäjänis": ["Rusakko", "Kärppä", "Orava"], "Rusakko": ["Metsäjänis", "Metsäkauris", "Orava"], "Orava": ["Näätä", "Kärppä", "Minkki"], "Majava": ["Piisami", "Saukko", "Minkki"], "Piisami": ["Majava", "Minkki", "Saukko"], "Harmaahylje": ["Itämerennorppa", "Saukko", "Majava"], "Itämerennorppa": ["Harmaahylje", "Saukko", "Majava"], "Metso": ["Teeri", "Pyy", "Riekko"], "Teeri": ["Metso", "Pyy", "Riekko"], "Pyy": ["Teeri", "Peltopyy", "Riekko"], "Riekko": ["Kiiruna", "Pyy", "Peltopyy"], "Kiiruna": ["Riekko", "Pyy", "Peltopyy"], "Peltopyy": ["Pyy", "Riekko", "Fasaani"], "Fasaani": ["Teeri", "Peltopyy", "Metso"], "Sinisorsa": ["Lapasorsa", "Jouhisorsa", "Haapana"], "Tavi": ["Heinätavi", "Haapana", "Sinisorsa"], "Heinätavi": ["Tavi", "Lapasorsa", "Haapana"], "Haapana": ["Tavi", "Jouhisorsa", "Sinisorsa"], "Jouhisorsa": ["Sinisorsa", "Haapana", "Alli"], "Lapasorsa": ["Sinisorsa", "Heinätavi", "Tavi"], "Telkkä": ["Tukkasotka", "Isokoskelo", "Alli"], "Tukkasotka": ["Telkkä", "Mustalintu", "Haahka"], "Haahka": ["Telkkä", "Alli", "Mustalintu"], "Alli": ["Jouhisorsa", "Haahka", "Telkkä"], "Mustalintu": ["Tukkasotka", "Nokikana", "Haahka"], "Isokoskelo": ["Tukkakoskelo", "Telkkä", "Haahka"], "Tukkakoskelo": ["Isokoskelo", "Telkkä", "Haapana"], "Metsähanhi": ["Kiljuhanhi", "Merihanhi", "Kanadanhanhi"], "Merihanhi": ["Metsähanhi", "Kiljuhanhi", "Kanadanhanhi"], "Kanadanhanhi": ["Merihanhi", "Metsähanhi", "Kiljuhanhi"], "Kiljuhanhi": ["Metsähanhi", "Merihanhi", "Kanadanhanhi"], "Lehtokurppa": ["Pyy", "Peltopyy", "Sepelkyyhky"], "Sepelkyyhky": ["Varis", "Lehtokurppa", "Pyy"], "Nokikana": ["Mustalintu", "Tukkasotka", "Telkkä"], "Harakka": ["Varis", "Sepelkyyhky", "Mustalintu"], "Varis": ["Harakka", "Sepelkyyhky", "Mustalintu"]};
-function idQ(s){
-  const like=LIKE[s[0]]||[];
-  let wrong=like.slice(0,2);
-  const rest=[...like.slice(2),...S.filter(x=>x[2]===s[2]&&x[0]!==s[0]&&!like.includes(x[0])).map(x=>x[0])];
-  wrong.push(Math.random()<.7&&like[2]?like[2]:sh(rest)[0]||like[2]);
-  for(const x of sh(S.filter(x=>x[1]===s[1]&&x[0]!==s[0]))){if(wrong.length>=3)break;if(!wrong.includes(x[0]))wrong.push(x[0])}
-  return {t:"id",s,opts:sh([s[0],...wrong.slice(0,3)]),ans:s[0]};
+/* ---------- 1 KORSORD ---------- */
+const cells={};CROSS.words.forEach((w,wi)=>{for(let i=0;i<w.w.length;i++){const r=w.d==="A"?w.r:w.r+i,c=w.d==="A"?w.c+i:w.c,k=r+","+c;cells[k]=cells[k]||{ch:w.w[i],ws:[]};cells[k].ws.push(wi)}});
+let cur={k:null,wi:0};
+function cwRender(){
+  const solved=S.solved[0];
+  const cs=`min(36px, calc((min(100vw, 760px) - 80px) / ${CROSS.w}))`;
+  let g=`<div class="cw" id="cw" style="--cs:${cs};grid-template-columns:repeat(${CROSS.w},var(--cs))">`;
+  const nums={};CROSS.words.forEach(w=>nums[w.r+","+w.c]=w.n);
+  for(let r=0;r<CROSS.h;r++)for(let c=0;c<CROSS.w;c++){const k=r+","+c;
+    if(!cells[k]){g+=`<div class="blk"></div>`;continue}
+    g+=`<div data-k="${k}">${nums[k]?`<small>${nums[k]}</small>`:""}<input maxlength="2" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Ruta" data-k="${k}" value="${esc(S.cw[k]||"")}" ${solved?"readonly":""}></div>`}
+  g+=`</div>`;
+  const list=d=>CROSS.words.map((w,i)=>[w,i]).filter(([w])=>w.d===d).map(([w,i])=>`<li data-wi="${i}"><b>${w.n}</b>${esc(w.clue)} (${w.w.length})</li>`).join("");
+  $("stage").innerHTML=head("Korsord","Lös korsordet","Tryck på en ruta och skriv. Tryck igen på samma ruta för att byta riktning. Alla ord har med skattjakter att göra.")+
+   `<div class="clue" id="clue"></div>${g}<div class="clues"><div><h3>Vågrätt</h3><ol>${list("A")}</ol></div><div><h3>Lodrätt</h3><ol>${list("D")}</ol></div></div>
+   <div class="row" style="margin-top:14px"><button class="ghost" id="cwcheck">Kontrollera</button></div><div id="cwmsg"></div><div id="cwdone"></div>`;
+  const cw=$("cw");
+  cw.addEventListener("focusin",e=>{const k=e.target.dataset.k;if(!k)return;if(cur.k!==k){const ws=cells[k].ws;cur.wi=ws.includes(cur.wi)?cur.wi:ws[0];cur.k=k;cwHl()}});
+  cw.addEventListener("pointerdown",e=>{const inp=e.target.closest("input");if(inp&&inp.dataset.k===cur.k&&document.activeElement===inp){const ws=cells[cur.k].ws;if(ws.length>1){cur.wi=ws.find(x=>x!==cur.wi);cwHl()}}});
+  cw.addEventListener("input",e=>{const inp=e.target;if(solved)return;let v=inp.value.toUpperCase().replace(/[^A-ZÅÄÖ]/g,"");v=v.slice(-1);inp.value=v;S.cw[inp.dataset.k]=v;save();
+    inp.parentElement.classList.remove("wrong");if(v)cwMove(1);cwCheck(false)});
+  cw.addEventListener("keydown",e=>{const inp=e.target;if(!inp.dataset.k)return;
+    if(e.key==="Backspace"&&!inp.value){e.preventDefault();cwMove(-1,true)}
+    else if(e.key.startsWith("Arrow")){e.preventDefault();const [r,c]=inp.dataset.k.split(",").map(Number);const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];let rr=r+d[0],cc=c+d[1];
+      while(rr>=0&&cc>=0&&rr<CROSS.h&&cc<CROSS.w){if(cells[rr+","+cc]){const ws=cells[rr+","+cc].ws,want=d[0]?"D":"A";const m=ws.find(i=>CROSS.words[i].d===want);if(m!=null)cur.wi=m;focusK(rr+","+cc);break}rr+=d[0];cc+=d[1]}}});
+  $("stage").querySelectorAll(".clues li").forEach(li=>li.addEventListener("click",()=>{cur.wi=+li.dataset.wi;const w=CROSS.words[cur.wi];const ks=wordKeys(cur.wi);focusK(ks.find(k=>!S.cw[k])||ks[0])}));
+  $("cwcheck").addEventListener("click",()=>cwCheck(true));
+  if(solved)cwDone();else{cur={k:null,wi:0};cwHl()}
 }
-const hasImg=s=>IMG[s[0]]&&IMG[s[0]].length;
-function imgQ(s){const q=idQ(s);q.t="img";q.order=sh(IMG[s[0]].map((_,i)=>i));return q}
-function factQ(f){return {t:"fact",f,opts:sh([f[1],...f[2]]),ans:f[1]}}
-function build(){
-  const m=cfg.mode;
-  const g=cfg.grp,sp=S.filter(s=>g==="all"||s[1]===g),fq=F.filter(f=>g==="all"||f[3]===g);
-  let pool=[];
-  if(m==="weak")return sp.map(s=>[s,weakScore(s[0])+Math.random()*0.08]).sort((a,b)=>a[1]-b[1]).slice(0,cfg.len).map(([s])=>hasImg(s)?imgQ(s):idQ(s));
-  if(m==="img"||m==="mix")pool.push(...sp.filter(hasImg).map(imgQ));
-  if(m==="id"||m==="mix")pool.push(...sp.map(idQ));
-  if(m==="fact"||m==="mix")pool.push(...fq.map(factQ));
-  pool=sh(pool);
-  while(pool.length<cfg.len&&pool.length)pool.push(...sh(pool).slice(0,cfg.len-pool.length));
-  return pool.slice(0,cfg.len);
+function wordKeys(wi){const w=CROSS.words[wi];return [...w.w].map((_,i)=>w.d==="A"?w.r+","+(w.c+i):(w.r+i)+","+w.c)}
+function focusK(k){const inp=$("cw").querySelector(`input[data-k="${k}"]`);cur.k=k;cwHl();inp.focus({preventScroll:true})}
+function cwMove(dir,clear){const ks=wordKeys(cur.wi);let i=ks.indexOf(cur.k)+dir;if(i<0||i>=ks.length)return;const k=ks[i];if(clear){S.cw[k]="";$("cw").querySelector(`input[data-k="${k}"]`).value="";save()}focusK(k)}
+function cwHl(){
+  const ks=new Set(wordKeys(cur.wi));
+  $("cw").querySelectorAll("div[data-k]").forEach(d=>{d.classList.toggle("hl",ks.has(d.dataset.k));d.classList.toggle("cur",d.dataset.k===cur.k)});
+  const w=CROSS.words[cur.wi];$("clue").innerHTML=`<span>${w.n} ${w.d==="A"?"vågrätt":"lodrätt"}</span>${esc(w.clue)}`;
+  $("stage").querySelectorAll(".clues li").forEach(li=>{const i=+li.dataset.wi;li.classList.toggle("on",i===cur.wi);li.classList.toggle("ok",wordKeys(i).every(k=>S.cw[k]===cells[k].ch))});
 }
-function fresh(q){const n=Object.assign({},q,{opts:sh(q.opts),done:false,ok:false,shown:1,cur:0});if(n.t==="img")n.order=sh(IMG[n.s[0]].map((_,i)=>i));return n}
-function view(id){for(const v of ["menu","game","end","spv"])$(v).hidden=v!==id;document.body.classList.toggle("playing",id==="game");window.scrollTo(0,0)}
-function start(qs,review){
-  st={qs:(qs||build()).map(fresh),i:0,pts:0,max:0,miss:[],streak:0,mode:cfg.mode,review:!!review};
-  view("game");show();
+function cwCheck(show){
+  const ks=Object.keys(cells),filled=ks.every(k=>S.cw[k]),right=ks.every(k=>S.cw[k]===cells[k].ch);
+  if(right){S.solved[0]=true;save();cwDone();return}
+  cwHl();
+  if(show){let wrong=0;ks.forEach(k=>{const bad=S.cw[k]&&S.cw[k]!==cells[k].ch;if(bad)wrong++;$("cw").querySelector(`div[data-k="${k}"]`).classList.toggle("wrong",!!bad)});
+    $("cwmsg").innerHTML=`<div class="msg ${wrong?"bad":""}">${wrong?`${wrong} bokstäver är fel och har markerats i rött.`:filled?"":"Inga fel hittills. Fortsätt fylla i rutorna."}</div>`}
+  else if(filled)$("cwmsg").innerHTML=`<div class="msg bad">Alla rutor är ifyllda, men något stämmer inte. Tryck på Kontrollera.</div>`;
 }
-function show(){
-  const q=st.qs[st.i];
-  $("cnt").textContent=`${st.i+1} / ${st.qs.length}`;
-  $("pts").textContent=st.pts;
-  $("streak").textContent=st.streak>=3?`Putki ${st.streak}`:"";
-  $("prog").style.width=(st.i/st.qs.length*100)+"%";
-  render();
-  const n=st.qs[st.i+1];if(n&&n.t==="img"){const im=new Image();im.src=IMG[n.s[0]][n.order[0]][0]}
+function cwDone(){
+  $("cw").querySelectorAll("div[data-k]").forEach(d=>{d.classList.remove("hl","cur","wrong");d.classList.add("solved")});
+  $("cw").querySelectorAll("input").forEach(i=>{i.readOnly=true;i.blur()});
+  $("clue").innerHTML="<span>Klart!</span>Korsordet är löst.";$("cwmsg").innerHTML="";$("cwcheck").hidden=true;
+  $("stage").querySelectorAll(".clues li").forEach(li=>{li.classList.add("ok");li.classList.remove("on")});
+  $("cwdone").innerHTML=found(0)+nextBtn();bindNext();$("cwdone").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+
+/* ---------- 2 SUDOKU ---------- */
+let sel=null;
+function sdRender(){
+  if(!S.sd)S.sd=SUD.p.map(r=>r.slice());
+  $("stage").innerHTML=head("Sudoku","Fyll i sudokut","Varje rad, kolumn och ruta med 2 × 3 fält ska innehålla siffrorna 1–6 exakt en gång. Siffran i den korallröda rutan är nästa siffra till kodlåset.")+
+   `<div class="sd" id="sd"></div><div class="pad" id="pad">${[1,2,3,4,5,6].map(n=>`<button data-n="${n}">${n}</button>`).join("")}<button data-n="0">Sudda</button></div><div id="sdmsg"></div><div id="sddone"></div>`;
+  $("sd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||S.solved[1])return;sel=[+b.dataset.r,+b.dataset.c];sdDraw()});
+  $("pad").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sdSet(+b.dataset.n)});
+  sdDraw();if(S.solved[1])sdDone();
+}
+function conflicts(){const g=S.sd,bad=new Set();
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const v=g[r][c];if(!v)continue;
+    for(let i=0;i<6;i++){if(i!==c&&g[r][i]===v)bad.add(r+","+c);if(i!==r&&g[i][c]===v)bad.add(r+","+c)}
+    const r0=r-r%2,c0=c-c%3;for(let i=r0;i<r0+2;i++)for(let j=c0;j<c0+3;j++)if((i!==r||j!==c)&&g[i][j]===v)bad.add(r+","+c)}
+  return bad}
+function sdDraw(){
+  const bad=conflicts();let h="";
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const giv=SUD.p[r][c]!==0,v=S.sd[r][c];
+    const cls=[giv?"g":"",c===2?"c3":"",r%2===1&&r<5?"r2":"",sel&&sel[0]===r&&sel[1]===c?"sel":"",sel&&!(sel[0]===r&&sel[1]===c)&&(sel[0]===r||sel[1]===c||(Math.floor(sel[0]/2)===Math.floor(r/2)&&Math.floor(sel[1]/3)===Math.floor(c/3)))?"peer":"",bad.has(r+","+c)&&!giv?"err":"",r===GOLD[0]&&c===GOLD[1]?"gold":""].join(" ");
+    h+=`<button class="${cls}" data-r="${r}" data-c="${c}" ${giv?"disabled":""} aria-label="Rad ${r+1}, kolumn ${c+1}${v?", "+v:""}">${v||""}</button>`}
+  $("sd").innerHTML=h;
+}
+function sdSet(n){if(!sel||S.solved[1])return;const [r,c]=sel;if(SUD.p[r][c])return;S.sd[r][c]=n;save();sdDraw();
+  if(S.sd.every((row,r)=>row.every((v,c)=>v===SUD.s[r][c]))){S.solved[1]=true;save();sel=null;sdDraw();sdDone()}
+  else if(S.sd.every(row=>row.every(v=>v)))$("sdmsg").innerHTML=`<div class="msg bad">Alla rutor är ifyllda, men någon siffra krockar. Röda siffror bryter mot reglerna.</div>`;
+  else $("sdmsg").innerHTML="";}
+function sdDone(){$("pad").hidden=true;$("sdmsg").innerHTML=`<div class="msg ok">Sudokut är löst! Titta på den korallröda rutan.</div>`;$("sddone").innerHTML=found(1)+nextBtn();bindNext()}
+
+/* ---------- 3 FRÅGESPORT ---------- */
+let qOpts=null;
+function qzRender(){
+  if(S.solved[2]){$("stage").innerHTML=head("Frågesport","Frågesporten är klar","Bra jobbat!")+`<div id="qzdone"></div>`;qzDone();return}
+  const q=QUIZ[S.qi];qOpts=qOpts&&qOpts.q===S.qi?qOpts:{q:S.qi,o:sh([q[1],...q[2]])};
+  $("stage").innerHTML=head("Frågesport",`Fråga ${S.qi+1} av ${QUIZ.length}`,`Svara rätt på alla frågor. Varje fel svar ger ${PEN} sekunders straff, men du får försöka igen.`)+
+   `<div class="qz"><div class="dots">${QUIZ.map((_,i)=>`<i class="${i<S.qi?"ok":i===S.qi?"on":""}"></i>`).join("")}</div><div class="q">${esc(q[0])}</div><div class="opts" id="qo">${qOpts.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div><div id="qzmsg"></div>`;
+  $("qo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    if(b.textContent===q[1]){b.classList.add("ok");$("qo").querySelectorAll("button").forEach(x=>x.disabled=true);
+      setTimeout(()=>{S.qi++;if(S.qi>=QUIZ.length)S.solved[2]=true;save();qOpts=null;qzRender()},600)}
+    else{b.classList.add("bad");b.disabled=true;S.qmiss++;penalty();$("qzmsg").innerHTML=`<div class="msg bad">Fel svar, +${PEN} s. Försök igen.</div>`}});
+}
+function qzDone(){$("qzdone").innerHTML=found(2)+nextBtn();bindNext()}
+
+/* ---------- 4 CHIFFER ---------- */
+function cpRender(){
+  $("stage").innerHTML=head("Chiffer","Knäck det hemliga meddelandet","Varje bokstav har flyttats lika många steg framåt i alfabetet (A–Ö). Använd chifferhjulet för att hitta rätt förskjutning och läs meddelandet. Skriv sedan in siffran som meddelandet avslöjar.")+
+   `<div class="ciph">${esc(CIPHER)}</div>
+   <div class="wheel"><div class="shift"><button id="sm" aria-label="Minska">−</button><b id="sv"></b><button id="sp" aria-label="Öka">+</button></div><table id="wt"></table></div>
+   <div style="font-size:14px;color:var(--mute);margin-bottom:6px">Avkodat med vald förskjutning:</div><div class="ciph" id="dec" style="font-size:clamp(22px,6vw,34px);background:var(--soft);color:var(--ink)"></div>
+   <form class="ans" id="cf"><input id="ci" inputmode="text" autocomplete="off" placeholder="Siffran" aria-label="Siffran som meddelandet avslöjar" ${S.solved[3]?"disabled":""}><button class="go">Svara</button></form><div id="cpmsg"></div><div id="cpdone"></div>`;
+  const draw=()=>{const s=S.shift;$("sv").textContent=`Steg: ${s}`;
+    $("wt").innerHTML=`<tr>${[...ALPHA].map(a=>`<td>${a}</td>`).join("")}</tr><tr>${[...ALPHA].map((a,i)=>`<td>${ALPHA[(i-s+29)%29]}</td>`).join("")}</tr>`;
+    $("dec").textContent=[...CIPHER].map(ch=>{const i=ALPHA.indexOf(ch);return i<0?ch:ALPHA[(i-s+29)%29]}).join("")};
+  $("sm").addEventListener("click",()=>{S.shift=(S.shift+28)%29;save();draw()});
+  $("sp").addEventListener("click",()=>{S.shift=(S.shift+1)%29;save();draw()});
+  $("cf").addEventListener("submit",e=>{e.preventDefault();if(S.solved[3])return;const v=$("ci").value.trim().toUpperCase();
+    if(v==="8"||v==="ÅTTA"){S.solved[3]=true;save();cpDone()}else{penalty();$("cpmsg").innerHTML=`<div class="msg bad">Inte rätt, +${PEN} s. Läs det avkodade meddelandet en gång till.</div>`}});
+  draw();if(S.solved[3])cpDone();
+}
+function cpDone(){$("ci").value="8";$("ci").disabled=true;$("cpmsg").innerHTML=`<div class="msg ok">Meddelandet lyder: SIFFRAN ÄR ÅTTA.</div>`;$("cpdone").innerHTML=found(3)+nextBtn();bindNext()}
+
+/* ---------- 5 KODLÅS ---------- */
+let dials=[0,0,0,0];
+function lkRender(){
+  $("stage").innerHTML=head("Kodlås","Öppna skattkistan","Ställ in de fyra siffrorna du hittat, i stationernas ordning. Fel kod ger "+PEN+" sekunders straff.")+
+   `<div class="bag" id="bag">${STATIONS.slice(0,4).map((n,i)=>`<button data-i="${i}" ${S.rev&&S.rev[i]?"disabled":""}>${i+1}. ${n}<b>${S.rev&&S.rev[i]?CODE[i]:"?"}</b></button>`).join("")}</div>
+   <div class="lock" id="lock">${dials.map((d,i)=>`<div class="dial"><button data-i="${i}" data-d="1" aria-label="Siffra ${i+1} upp">▲</button><b id="d${i}">${d}</b><button data-i="${i}" data-d="-1" aria-label="Siffra ${i+1} ner">▼</button></div>`).join("")}</div>
+   <button class="go" id="open">Öppna kistan</button><div id="lkmsg"></div>
+   <p class="note">Glömt en siffra? Tryck på stationen ovan för att visa den, men det kostar ${PEN} sekunder.</p>`;
+  $("bag").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.rev=S.rev||[];S.rev[+b.dataset.i]=true;penalty();lkRender()});
+  $("lock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;dials[i]=(dials[i]+ +b.dataset.d+10)%10;$("d"+i).textContent=dials[i]});
+  $("open").addEventListener("click",()=>{
+    if(dials.every((d,i)=>d===CODE[i])){S.end=Date.now();S.stage=5;save();render()}
+    else{penalty();const l=$("lock");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("lkmsg").innerHTML=`<div class="msg bad">Kistan är fortfarande låst. +${PEN} s.</div>`}});
+}
+
+/* ---------- MÅL ---------- */
+function winRender(){
+  const t=elapsed();let newBest=false;
+  if(!S.recorded){S.recorded=true;if(!best||t<best){best=t;newBest=true;try{localStorage.setItem("skattjakt-best",String(t))}catch(e){}}save()}
+  const mins=Math.max(1,Math.round((S.end-S.start)/60000));
+  $("stage").innerHTML=`<div class="win">
+   <svg class="chest" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="140" rx="80" ry="8" fill="#000" opacity=".15"/><path d="M30 70 Q30 30 100 30 Q170 30 170 70Z" fill="#a0522d"/><path d="M38 66 Q40 40 100 40 Q160 40 162 66" fill="none" stroke="#7a3d1f" stroke-width="4"/><circle cx="70" cy="62" r="10" fill="#f4d58d"/><circle cx="100" cy="56" r="12" fill="#ffd34d"/><circle cx="130" cy="62" r="10" fill="#f4d58d"/><circle cx="86" cy="66" r="8" fill="#ffe082"/><circle cx="116" cy="66" r="8" fill="#ffe082"/><rect x="30" y="70" width="140" height="64" rx="6" fill="#b5652f"/><rect x="30" y="70" width="140" height="10" fill="#7a3d1f"/><rect x="88" y="88" width="24" height="28" rx="4" fill="#f4d58d"/><circle cx="100" cy="100" r="4" fill="#7a3d1f"/><rect x="40" y="80" width="8" height="54" fill="#7a3d1f"/><rect x="152" y="80" width="8" height="54" fill="#7a3d1f"/></svg>
+   <h2>Grattis, du hittade skatten!</h2><p class="sub">${newBest?"Nytt personligt rekord!":"Din tid från start till mål:"}</p>
+   <div class="time">${fmt(t)}</div>
+   <div class="stats" style="margin-top:14px"><div><b>${fmt(S.end-S.start)}</b><span>speltid</span></div><div><b>+${S.pen} s</b><span>straff</span></div><div><b>${best?fmt(best):"–"}</b><span>bästa tid</span></div></div>
+   <button class="go" id="again">Spela igen</button></div>`;
+  $("again").addEventListener("click",()=>{S=blank();save();dials=[0,0,0,0];render()});
+  confetti();
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("conf"),x=cv.getContext("2d");cv.hidden=false;const W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const cols=["#e4572e","#f4d58d","#2a9d6f","#0f4c5c","#ffd34d"];
+  const P=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6,a:Math.random()*6,c:cols[Math.random()*5|0]}));
+  let f=0;(function loop(){x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-4,-2,8+p.r,4);x.restore()}
+    if(++f<240)requestAnimationFrame(loop);else cv.hidden=true})();
+}
+
+/* ---------- RAM ---------- */
 function render(){
-  const q=st.qs[st.i];let h="";
-  if(q.t==="img"){
-    const ims=IMG[q.s[0]];
-    h=`<div class="q">Mikä laji?</div><div class="pic"><img src="${esc(ims[q.order[q.cur]][0])}" alt="Tunnistettava laji" data-zoom><button class="zoom" data-zoombtn>Suurenna</button></div>`;
-    if(q.shown>1)h+=`<div class="thumbs">${q.order.slice(0,q.shown).map(k=>ims[k]).map((m,i)=>`<button data-k="${i}" aria-pressed="${i===q.cur}" aria-label="Kuva ${i+1}"><img src="${esc(m[0])}" alt=""></button>`).join("")}</div>`;
-  }else if(q.t==="id"){
-    h=`<div class="q">Mikä laji?</div><ul class="clues">${q.s[3].slice(0,q.shown).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
-  }else h=`<span class="tag">Pikavisa</span><div class="q">${esc(q.f[0])}</div>`;
-  const long=q.opts.some(o=>o.length>22);
-  h+=`<div class="opts${long?" long":""}">${q.opts.map((o,i)=>`<button data-i="${i}"><kbd>${LETTERS[i]}</kbd>${esc(o)}</button>`).join("")}</div>`;
-  const canMore=!q.done&&(q.t==="id"&&q.shown<3||q.t==="img"&&q.shown<Math.min(3,IMG[q.s[0]].length));
-  if(canMore)h+=`<button class="more" id="more">${q.t==="img"?"Näytä toinen kuva":"Näytä seuraava vihje"} (−1 p)</button>`;
-  h+=`<div id="fbwrap"></div>`;
-  $("qa").innerHTML=h;
-  $("qa").querySelector(".opts").addEventListener("click",pick);
-  const m=$("more");if(m)m.addEventListener("click",more);
-  const th=$("qa").querySelector(".thumbs");if(th)th.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;q.cur=+b.dataset.k;render()});
+  trail();tick();
+  const playing=S.stage>=0;$("intro").hidden=playing;$("stage").hidden=!playing;$("restart").hidden=!playing||S.stage===5;
+  if(!playing){$("bestline").textContent=best?`Din bästa tid: ${fmt(best)}`:"";return}
+  [cwRender,sdRender,qzRender,cpRender,lkRender,winRender][S.stage]();
+  window.scrollTo(0,0);
 }
-function more(){const q=st.qs[st.i];if(q.done)return;const max=q.t==="img"?Math.min(3,IMG[q.s[0]].length):3;if(q.shown>=max)return;q.shown++;if(q.t==="img")q.cur=q.shown-1;render()}
-function pick(e){
-  const b=e.target.closest("button");if(!b)return;choose(+b.dataset.i);
-}
-function choose(i){
-  const q=st.qs[st.i];if(q.done||i>=q.opts.length)return;
-  q.done=true;const ok=q.opts[i]===q.ans;q.ok=ok;
-  const pic=q.t==="img"||q.t==="id",worth=pic?4-q.shown:2;st.max+=pic?3:2;
-  if(ok){st.pts+=worth;st.streak++}else{st.miss.push(q);st.streak=0}
-  if(q.t!=="fact")rec(q.s[0],ok);
-  for(const x of $("qa").querySelectorAll(".opts button")){x.disabled=true;const v=q.opts[+x.dataset.i];
-    if(v===q.ans)x.classList.add("ok");else if(+x.dataset.i===i)x.classList.add("bad")}
-  const m=$("more");if(m)m.remove();
-  let h=`<div class="fb${ok?"":" no"}" id="fb"><h3>${ok?`Oikein! +${worth} p`:`Väärin. Oikea vastaus: ${esc(q.ans)}`}</h3>`;
-  const s=q.t!=="fact"?q.s:S.find(x=>x[0]===q.ans||q.ans.startsWith(x[0].slice(0,-1)));
-  const ss=q.t!=="fact"&&store.sp[q.s[0]];
-  if(s)h+=`<p><b>${esc(s[0])}</b>${ss?` <span style="color:var(--mute);font-size:14px">· tilastosi ${ss[0]}/${ss[1]} oikein</span>`:""}</p>`+gal(s[0])+`<ul>${s[3].map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
-  h+=`</div><div class="nextbar"><button class="next" id="nx">${st.i+1<st.qs.length?"Seuraava":"Katso tulos"}</button><div class="hint">Näppäimet: 1–4 vastaa, Enter jatkaa, V lisävihje/kuva</div></div>`;
-  $("fbwrap").innerHTML=h;
-  $("pts").textContent=st.pts;$("streak").textContent=st.streak>=3?`Putki ${st.streak}`:"";
-  $("nx").addEventListener("click",next);
-  $("nx").focus({preventScroll:true});
-  $("fb").scrollIntoView({block:"nearest",behavior:"smooth"});
-}
-function next(){st.i++;st.i<st.qs.length?show():end()}
-function gal(n){const ims=IMG[n]||[];if(!ims.length)return "";
-  return `<div class="gal">${ims.map(m=>`<figure><img src="${esc(m[0])}" alt="${esc(n)}" loading="lazy" data-zoom><figcaption>Kuva: ${esc(m[1])} · ${esc(m[2])} · <a href="${esc(m[3])}" target="_blank" rel="noopener">Commons</a></figcaption></figure>`).join("")}</div>`}
-function topicOf(q){return q.t==="fact"?"Pikavisa":q.s[1]==="n"?"Nisäkkäät":"Linnut"}
-function end(){
-  const n=st.qs.length,wrong=st.miss.length,right=n-wrong;
-  const pct=st.max?Math.round(st.pts/st.max*100):0;
-  if(!st.review){store.played++;store.bests[st.mode]=Math.max(store.bests[st.mode]||0,pct);save()}
-  stats();
-  let h=`<h2 class="big" style="font-size:30px">${st.review?"Kertaus valmis":"Tulos"}</h2>`;
-  {
-    const msg=pct>=85?"Erinomainen!":pct>=65?"Hyvä. Kertaa alla olevat kohdat.":"Kertaa virheet ja yritä uudelleen.";
-    h+=`<div class="res"><span class="big score">${pct} %</span><span>${st.pts}/${st.max} pistettä · ${right}/${n} oikein</span></div><p>${msg}</p>`;
-  }
-  const by={};for(const q of st.qs){const k=topicOf(q);by[k]=by[k]||[0,0];by[k][1]++;if(q.ok)by[k][0]++}
-  if(Object.keys(by).length>1)h+=`<div class="lbl">Aiheittain</div><div class="bytop">${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[r,t]])=>`<div><span>${esc(k)}</span><span>${r}/${t}</span><i><u style="width:${r/t*100}%"></u></i></div>`).join("")}</div>`;
-  h+=`<div class="btns">${wrong?`<button class="go" id="rev">Kertaa virheet (${wrong})</button>`:""}<button class="${wrong?"ghost":"go"}" id="again">Pelaa uudestaan</button><button class="ghost" id="tostat">Lajitilasto</button><button class="ghost" id="back">Valikkoon</button></div>`;
-  if(wrong)h+=`<div class="lbl">Virheet</div>`+st.miss.map(q=>q.t!=="fact"?`<div class="miss"><b>${esc(q.s[0])}</b>${gal(q.s[0])}<small>${esc(q.s[3].join(" "))}</small></div>`:`<div class="miss"><b>${esc(q.f[0])}</b><small>Oikea vastaus: ${esc(q.f[1])}</small></div>`).join("");
-  $("end").innerHTML=h;view("end");
-  const missed=st.miss.slice();
-  if($("rev"))$("rev").addEventListener("click",()=>start(sh(missed),true));
-  $("again").addEventListener("click",()=>start());
-  $("back").addEventListener("click",()=>{menu();view("menu")});
-  $("tostat").addEventListener("click",()=>{spg=cfg.grp;spView();view("spv")});
-}
-let spg="all";
-function spView(){
-  const list=S.filter(s=>spg==="all"||s[1]===spg).map(s=>{const a=store.sp[s[0]]||[0,0];return {s,r:a[0],t:a[1],p:a[1]?a[0]/a[1]:null}});
-  const seen=list.filter(x=>x.t),R=seen.reduce((a,x)=>a+x.r,0),Tt=seen.reduce((a,x)=>a+x.t,0);
-  seen.sort((a,b)=>a.p-b.p||b.t-a.t);
-  const weak=seen.filter(x=>x.p<.5).length,good=seen.filter(x=>x.p>=.8&&x.t>=3).length;
-  const row=x=>{const im=IMG[x.s[0]]&&IMG[x.s[0]][0];return `<div class="sprow${x.t?"":" unseen"}">${im?`<img src="${esc(im[0])}" alt="" loading="lazy">`:`<span class="ph"></span>`}<b>${esc(x.s[0])}</b><small>${x.t?`${x.r}/${x.t} · ${Math.round(x.p*100)} %`:"Ei vielä kysytty"}</small><i>${x.t?`<u style="width:${x.p*100}%;background:${accCol(x.p)}"></u>`:""}</i></div>`};
-  let h=`<h2 class="big" style="font-size:30px">Lajitilasto</h2>
-  <div class="sum"><div><b>${seen.length}/${list.length}</b><span>lajia kysytty</span></div><div><b>${Tt?Math.round(R/Tt*100)+" %":"–"}</b><span>oikein yhteensä</span></div><div><b style="color:var(--ok)">${good}</b><span>hallussa (≥ 80 %)</span></div><div><b style="color:var(--bad)">${weak}</b><span>kerrattavaa (< 50 %)</span></div></div>
-  <div class="seg" id="spgrp" style="margin-top:12px">${[["all","Kaikki"],["n","Nisäkkäät"],["l","Linnut"]].map(([v,n])=>`<button data-v="${v}" aria-pressed="${spg===v}">${n}</button>`).join("")}</div>
-  <div class="btns"><button class="go" id="trainweak">Harjoittele heikoimpia</button><button class="ghost" id="spback">Takaisin</button></div>`;
-  if(seen.length)h+=`<div class="lbl">Heikoimmat ensin</div><div class="splist">${seen.map(row).join("")}</div>`;
-  const un=list.filter(x=>!x.t);
-  if(un.length)h+=`<div class="lbl">Ei vielä kysytty (${un.length})</div><div class="splist">${un.map(row).join("")}</div>`;
-  if(Tt)h+=`<button class="ghost reset" id="spreset" style="margin-top:16px">Nollaa lajitilasto</button>`;
-  $("spv").innerHTML=h;
-  $("spgrp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;spg=b.dataset.v;spView()});
-  $("trainweak").addEventListener("click",()=>{cfg.mode="weak";cfg.grp=spg;save();start()});
-  $("spback").addEventListener("click",()=>{menu();view("menu")});
-  const rs=$("spreset");if(rs)rs.addEventListener("click",()=>{if(rs.classList.contains("arm")){store.sp={};save();spView();return}rs.classList.add("arm");rs.textContent="Nollataanko? Paina uudelleen";setTimeout(()=>{if(rs.isConnected){rs.classList.remove("arm");rs.textContent="Nollaa lajitilasto"}},3000)});
-}
-$("openstat").addEventListener("click",()=>{spg=cfg.grp;spView();view("spv")});
-let qt;
-$("quit").addEventListener("click",()=>{const b=$("quit");
-  if(b.classList.contains("arm")){clearTimeout(qt);b.classList.remove("arm");b.textContent="Lopeta";menu();view("menu");return}
-  b.classList.add("arm");b.textContent="Lopetetaanko?";qt=setTimeout(()=>{b.classList.remove("arm");b.textContent="Lopeta"},3000)});
-function openLb(src){$("lbimg").src=src;$("lb").hidden=false;$("lbx").focus()}
-function closeLb(){$("lb").hidden=true;$("lbimg").removeAttribute("src")}
-document.addEventListener("click",e=>{
-  const z=e.target.closest("[data-zoom]");if(z){openLb(z.src);return}
-  if(e.target.closest("[data-zoombtn]")){const im=e.target.closest(".pic").querySelector("img");openLb(im.src)}
-});
-$("lb").addEventListener("click",closeLb);
-document.addEventListener("keydown",e=>{
-  if(!$("lb").hidden){if(e.key==="Escape"){e.preventDefault();closeLb()}return}
-  if($("game").hidden||e.metaKey||e.ctrlKey||e.altKey)return;
-  const q=st&&st.qs[st.i];if(!q)return;
-  if(/^[1-4]$/.test(e.key)&&!q.done){e.preventDefault();const btn=$("qa").querySelectorAll(".opts button")[+e.key-1];if(btn)choose(+btn.dataset.i)}
-  else if(e.key==="Enter"&&q.done&&document.activeElement.id!=="nx"){e.preventDefault();next()}
-  else if((e.key==="v"||e.key==="V")&&!q.done)more();
-});
-$("start").addEventListener("click",()=>start());
-$("srcl").innerHTML=Object.entries(IMG).map(([n,l])=>`<li><b>${esc(n)}:</b> ${l.map(m=>`<a href="${esc(m[3])}" target="_blank" rel="noopener">${esc(m[1])}</a> (${esc(m[2])})`).join(", ")}</li>`).join("");
-menu();
+$("startbtn").addEventListener("click",()=>{S=blank();S.stage=0;S.start=Date.now();save();render()});
+let rt;$("restart").addEventListener("click",()=>{const b=$("restart");
+  if(b.classList.contains("arm")){clearTimeout(rt);b.classList.remove("arm");b.textContent="Börja om";S=blank();save();dials=[0,0,0,0];render();return}
+  b.classList.add("arm");b.textContent="Säker? Tryck igen för att börja om";rt=setTimeout(()=>{b.classList.remove("arm");b.textContent="Börja om"},3000)});
+render();
 }
 </script>
-  <script id="harbor-credit">(function(){if(typeof document==='undefined'||typeof window==='undefined')return;var p="Website built with ",n="Harbor",u="https://hostharbor.fi/",r="noopener";function home(){var x=window.location.pathname||'/';return x==='/'||x==='/index.html';}function sync(){if(!document.body)return;var e=document.querySelector('[data-harbor-credit]');if(!home()){if(e)e.remove();return;}if(e)return;var f=document.createElement('footer');f.setAttribute('data-harbor-credit','');f.style.cssText='text-align:center;font-size:12px;padding:12px 16px;opacity:.75;';f.appendChild(document.createTextNode(p));var a=document.createElement('a');a.href=u;a.rel=r;a.textContent=n;a.style.cssText='color:inherit;text-decoration:underline;';f.appendChild(a);document.body.appendChild(f);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync,{once:true});}else{sync();}if(!window.__harborCreditWrapped){window.__harborCreditWrapped=true;window.addEventListener('popstate',sync);if(window.history){['pushState','replaceState'].forEach(function(k){var o=window.history[k];if(typeof o==='function'){window.history[k]=function(){var res=o.apply(this,arguments);sync();return res;};}});}}})();</script>
 </body>
 </html>
