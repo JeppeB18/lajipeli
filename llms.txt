@@ -1,6 +1,6 @@
-# Lajipeli
+# Julskattjakten
 
-> Lajipeli
+> Digital julskattjakt för mobilen (Joulun aarrejahti · Caza navideña · Christmas Hunt). Spelaren skriver sitt namn, väljer språk (svenska, finska, spanska eller engelska) och löser fem stationer: korsord, sudoku, frågesport, chiffer och kodlås. I mål visas tiden och en topplista.
 
 ## Canonical Site
 - https://p2h6hpykyihldopu7rfdbba5.harborweb.eu/
@@ -9,5 +9,4 @@
 - https://p2h6hpykyihldopu7rfdbba5.harborweb.eu/
 
 ## Notes
-- Keep this file in sync with the live site content and navigation.
-- This file is advisory and does not control crawler permissions.
+- Privat festspel, inte avsett för sökmotorer (se robots.txt).

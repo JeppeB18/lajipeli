@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#14452f"/>
+<circle cx="140" cy="175" r="4" fill="#fff" opacity="0.9"/><circle cx="222" cy="265" r="5" fill="#fff" opacity="0.5"/><circle cx="54" cy="30" r="7" fill="#fff" opacity="0.9"/><circle cx="489" cy="168" r="4" fill="#fff" opacity="0.5"/><circle cx="286" cy="294" r="6" fill="#fff" opacity="0.7"/><circle cx="419" cy="108" r="4" fill="#fff" opacity="0.7"/><circle cx="129" cy="33" r="6" fill="#fff" opacity="0.7"/><circle cx="119" cy="104" r="6" fill="#fff" opacity="0.7"/><circle cx="341" cy="210" r="4" fill="#fff" opacity="0.9"/><circle cx="192" cy="218" r="5" fill="#fff" opacity="0.5"/><circle cx="146" cy="262" r="6" fill="#fff" opacity="0.5"/><circle cx="438" cy="300" r="6" fill="#fff" opacity="0.5"/><circle cx="485" cy="169" r="6" fill="#fff" opacity="0.9"/><circle cx="119" cy="231" r="7" fill="#fff" opacity="0.9"/><circle cx="167" cy="240" r="7" fill="#fff" opacity="0.5"/><circle cx="139" cy="176" r="6" fill="#fff" opacity="0.5"/>
+<path d="M0 380 Q130 330 256 372 T512 360 V400 Q512 512 400 512 H112 Q0 512 0 400Z" fill="#eef3f0"/>
+<polygon points="256.0,100.0 292.4,199.8 398.7,203.6 315.0,269.2 344.2,371.4 256.0,312.0 167.8,371.4 197.0,269.2 113.3,203.6 219.6,199.8" fill="#f2c14e" stroke="#d9a520" stroke-width="10" stroke-linejoin="round"/>
+
+</svg>
