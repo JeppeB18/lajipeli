@@ -10,4 +10,6 @@ En digital julskattjakt för mobilen. Spelaren skriver sitt namn, löser fem sta
 
 Sudoku och chiffer slumpas för varje spel, så slutkoden skiljer sig mellan spelarna. I mål visas spelarens namn, tid (inklusive straff), ett grattismeddelande och en topplista för enheten. Framstegen sparas i webbläsaren, så sidan kan laddas om mitt i spelet.
 
+Spelet finns på svenska, finska, spanska och engelska – spelaren väljer språk på startsidan. Korsord, frågor och chiffer är anpassade för varje språk.
+
 Statisk sida: allt finns i `index.html`, utan byggsteg eller beroenden.
